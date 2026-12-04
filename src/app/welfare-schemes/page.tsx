@@ -1,19 +1,21 @@
 import Link from "next/link";
-import { ArrowRight, Ban, BadgeIndianRupee, Gavel, HandCoins, HeartHandshake, ListChecks, ScrollText, UserCheck } from "lucide-react";
+import { ArrowRight, Ban, BadgeIndianRupee, Gavel, HandCoins, Handshake, HeartHandshake, ListChecks, ScrollText, Sparkles, UserCheck } from "lucide-react";
 import { ButtonLink } from "@/components/shared/ButtonLink";
 import { PageHero } from "@/components/shared/PageHero";
 import { PrintButton } from "@/components/shared/PrintButton";
 import { Reveal } from "@/components/shared/Reveal";
+import { AmendedBadge } from "@/components/rules/AmendedBadge";
 import { site } from "@/data/content";
 import { latestNotice } from "@/data/notices";
-import { applicationNotesGu, feeIntroGu, finalDecisionGu, membershipFees, ruleSections, scheme, schemeHighlights } from "@/data/schemes";
+import { ruleChanges, ruleChangesMeta } from "@/data/ruleChanges";
+import { applicationNotesGu, feeChangeNoteGu, feeIntroGu, finalDecisionGu, membershipFees, ruleSections, scheme, schemeHighlights } from "@/data/schemes";
 import { asciiToGuDigits } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Social Security Scheme (Samajik Suraksha Yojana)",
   description:
-    "Complete rules of the Mevada Welfare Trust Social Security Scheme: eligibility (18–50 years), entry fees, ₹50 death-aid contribution, benefits to heirs, member responsibilities and cancellation.",
+    "Complete rules of the Mevada Welfare Trust Social Security Scheme: eligibility (18–50 years), entry fees, ₹60 death-aid contribution (from 01-01-2027), benefits to heirs, Brotherhood Fund, widow assistance, member responsibilities and cancellation.",
   path: "/welfare-schemes",
 });
 
@@ -21,6 +23,7 @@ const sectionIcons: Record<string, typeof UserCheck> = {
   eligibility: UserCheck,
   contribution: HandCoins,
   benefit: HeartHandshake,
+  "welfare-funds": Handshake,
   responsibilities: ListChecks,
   cancellation: Ban,
 };
@@ -31,13 +34,14 @@ const toc = [
   { id: "entry-fee", label: "Entry fee", gu: "સભાસદની દાખલ ફી" },
   { id: "contribution", label: "Contribution", gu: "મૃત્યુ સહાય ફાળો" },
   { id: "benefit", label: "Benefit to heirs", gu: "મળવા પાત્ર રકમ" },
+  { id: "welfare-funds", label: "Funds & widow aid", gu: "ભાઈચારા ફંડ · વિધવા સહાય" },
   { id: "responsibilities", label: "Responsibilities", gu: "સભાસદની જવાબદારી" },
   { id: "cancellation", label: "Cancellation", gu: "સભ્યપદ રદ" },
   { id: "application", label: "Application & final decision", gu: "અરજી" },
 ];
 
 export default function WelfareSchemesPage() {
-  const ordered = ["eligibility", "contribution", "benefit", "responsibilities", "cancellation"];
+  const ordered = ["eligibility", "contribution", "benefit", "welfare-funds", "responsibilities", "cancellation"];
   return (
     <>
       <PageHero
@@ -63,6 +67,22 @@ export default function WelfareSchemesPage() {
               <p className="mt-1 text-xs text-muted">{h.note}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Amendment notice */}
+      <section className="border-b border-gold/30 bg-pale-cream/60" aria-label="Rule changes">
+        <div className="container-page flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-start gap-2.5 text-sm leading-relaxed text-navy">
+            <Sparkles className="mt-0.5 size-4.5 shrink-0 text-gold" aria-hidden="true" />
+            <span>
+              <strong>Rules amended from {ruleChangesMeta.effectiveLabel}.</strong> {ruleChanges.length} changes approved at the
+              General Assembly — {ruleChanges.map((c) => c.titleEn.toLowerCase()).join(", ")}. Amended rules are marked below.
+            </span>
+          </p>
+          <ButtonLink href={ruleChangesMeta.path} size="sm" variant="primary" arrow className="no-print self-start sm:self-auto">
+            See what changed
+          </ButtonLink>
         </div>
       </section>
 
@@ -123,20 +143,31 @@ export default function WelfareSchemesPage() {
                     <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-pale-teal text-deep-teal">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
-                    <h2 id={id} className="text-xl font-bold sm:text-2xl text-navy">
-                      <span lang="gu">{section.title}</span>{" "}
-                      <span className="block text-sm font-semibold text-muted sm:inline">· {section.titleEn}</span>
-                    </h2>
+                    <div>
+                      <h2 id={id} className="text-xl font-bold sm:text-2xl text-navy">
+                        <span lang="gu">{section.title}</span>{" "}
+                        <span className="block text-sm font-semibold text-muted sm:inline">· {section.titleEn}</span>
+                      </h2>
+                      {section.isNew && <AmendedBadge label="New section" className="mt-2" />}
+                    </div>
                   </div>
                   <ol lang="gu" className="mt-6 space-y-4">
-                    {section.points.map((p, i) => (
-                      <li key={i} className="flex gap-4">
-                        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-pale-teal text-xs font-bold text-deep-teal">
-                          {asciiToGuDigits(i + 1)}
-                        </span>
-                        <p className="pt-0.5 text-xs leading-relaxed text-navy">{p}</p>
-                      </li>
-                    ))}
+                    {section.points.map((p, i) => {
+                      const amended = section.amendedPoints?.includes(i);
+                      return (
+                        <li key={i} className="flex gap-4">
+                          <span
+                            className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold ${amended ? "bg-gold text-navy" : "bg-pale-teal text-deep-teal"}`}
+                          >
+                            {asciiToGuDigits(i + 1)}
+                          </span>
+                          <div className="pt-0.5">
+                            <p className="text-xs leading-relaxed text-navy">{p}</p>
+                            {amended && <AmendedBadge className="mt-1.5" />}
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ol>
                 </Reveal>
 
@@ -153,9 +184,9 @@ export default function WelfareSchemesPage() {
                     <p lang="gu" className="mt-4 text-xs text-muted leading-relaxed">
                       {feeIntroGu}
                     </p>
-                    <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                    <div className="mt-5 grid gap-3 sm:grid-cols-3">
                       {membershipFees.map((f) => (
-                        <div key={f.age} className="flex items-center justify-between gap-4 rounded-xl bg-mist p-3.5 ring-1 ring-line">
+                        <div key={f.age} className="flex items-center justify-between gap-4 rounded-xl bg-mist p-3.5 ring-1 ring-line sm:flex-col sm:items-start sm:justify-start sm:gap-2">
                           <div>
                             <p lang="gu" className="text-xs font-bold text-navy">
                               {f.age}
@@ -167,6 +198,18 @@ export default function WelfareSchemesPage() {
                           </p>
                         </div>
                       ))}
+                    </div>
+                    <div className="mt-5 rounded-2xl border border-gold/30 bg-pale-cream/50 p-4">
+                      <AmendedBadge label="Slabs revised" />
+                      <p lang="gu" className="mt-2 text-xs leading-relaxed text-navy">
+                        {feeChangeNoteGu}
+                      </p>
+                      <Link
+                        href={`${ruleChangesMeta.path}#membership-fee`}
+                        className="no-print mt-2 inline-flex items-center gap-1 text-xs font-bold text-deep-teal hover:text-teal hover:underline"
+                      >
+                        Compare old and new slabs <ArrowRight className="size-3.5" aria-hidden="true" />
+                      </Link>
                     </div>
                   </Reveal>
                 )}

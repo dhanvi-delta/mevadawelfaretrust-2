@@ -6,8 +6,8 @@ import { purposeGu, site } from "@/data/content";
 
 const points = [
   "Any man or woman of a Ghanghar Mevada Suthar family aged 18 to 50 can join",
-  "₹50 contribution per member for each member's death; ₹40 reaches the heirs",
-  "Contributions continue for 25 years — membership and benefits continue after",
+  "₹60 contribution per member for each member's death; ₹45 reaches the heirs (from 01-01-2027)",
+  "Contributions continue for 25 years — after that the Trust pays on the member's behalf and benefits continue",
   "Run by an elected executive committee; final decisions rest with the committee",
 ];
 

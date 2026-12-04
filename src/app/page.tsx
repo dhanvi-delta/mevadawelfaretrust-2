@@ -7,6 +7,7 @@ import { Hero } from "@/components/home/Hero";
 import { MissionCards } from "@/components/home/MissionCards";
 import { NoticesPreview } from "@/components/home/NoticesPreview";
 import { ResourcesPreview } from "@/components/home/ResourcesPreview";
+import { RuleChangesHighlight } from "@/components/home/RuleChangesHighlight";
 import { Stats } from "@/components/home/Stats";
 import { TrusteesPreview } from "@/components/home/TrusteesPreview";
 
@@ -18,6 +19,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <RuleChangesHighlight />
       <AboutPreview />
       <MissionCards />
       <Activities />

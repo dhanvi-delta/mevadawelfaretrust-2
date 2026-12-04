@@ -2,6 +2,7 @@ import { ArrowUpRight, Contact, FileSearch, MapPin, Phone, ReceiptText, RefreshC
 import { ButtonLink } from "@/components/shared/ButtonLink";
 import { PageHero } from "@/components/shared/PageHero";
 import { Reveal } from "@/components/shared/Reveal";
+import { AmendedBadge } from "@/components/rules/AmendedBadge";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { contact, memberUpdateMessageGu, site } from "@/data/content";
 import { ruleSections } from "@/data/schemes";
@@ -145,7 +146,14 @@ export default function MembersPage() {
               {responsibilities.points.map((p, i) => (
                 <li key={i} className="flex gap-3 text-xs leading-relaxed text-navy">
                   <span className="font-bold text-deep-teal shrink-0">({asciiToGuDigits(i + 1)})</span>
-                  <span>{p}</span>
+                  <span>
+                    {p}
+                    {responsibilities.amendedPoints?.includes(i) && (
+                      <span className="mt-1.5 block">
+                        <AmendedBadge />
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ol>

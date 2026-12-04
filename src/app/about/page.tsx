@@ -1,11 +1,14 @@
 import Image from "next/image";
-import { BadgeCheck, Building2, FileSignature, HandCoins, HeartHandshake, Landmark, UserPlus, Users } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BadgeCheck, Building2, FileSignature, HandCoins, HeartHandshake, Landmark, UserPlus, Users } from "lucide-react";
 import { ButtonLink } from "@/components/shared/ButtonLink";
 import { PageHero } from "@/components/shared/PageHero";
 import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { contact, purposeGu, site } from "@/data/content";
-import { applicationNotesGu, feeIntroGu, membershipFees } from "@/data/schemes";
+import { AmendedBadge } from "@/components/rules/AmendedBadge";
+import { ruleChangesMeta } from "@/data/ruleChanges";
+import { applicationNotesGu, feeChangeNoteGu, feeIntroGu, membershipFees } from "@/data/schemes";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -18,7 +21,7 @@ export const metadata = pageMetadata({
 const steps = [
   { icon: UserPlus, title: "Apply", text: "Fill the prescribed form, pay the age-based entry fee and get it signed by an executive member." },
   { icon: FileSignature, title: "Get a member number", text: "After verification, the Trust allots a member number. Death-aid benefits start after this." },
-  { icon: HandCoins, title: "Contribute", text: "Pay ₹50 for every member's death, as announced twice a year, at a centre or online." },
+  { icon: HandCoins, title: "Contribute", text: "Pay ₹60 for every member's death (from 01-01-2027), as announced twice a year, at a centre or online." },
   { icon: HeartHandshake, title: "Family is supported", text: "On a member's passing, the heirs receive the death-aid amount by account-payee cheque." },
 ];
 
@@ -155,6 +158,15 @@ export default function AboutPage() {
                   ))}
                 </tbody>
               </table>
+            </div>
+            <div className="mt-4 rounded-2xl border border-gold/30 bg-pale-cream/50 p-4">
+              <AmendedBadge label="Slabs revised" />
+              <p lang="gu" className="mt-2 text-xs leading-relaxed text-navy">
+                {feeChangeNoteGu}
+              </p>
+              <Link href={`${ruleChangesMeta.path}#membership-fee`} className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-deep-teal hover:text-teal hover:underline">
+                Compare old and new slabs <ArrowRight className="size-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </Reveal>
           <Reveal delay={100}>

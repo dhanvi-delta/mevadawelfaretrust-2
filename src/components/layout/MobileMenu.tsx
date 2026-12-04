@@ -117,6 +117,11 @@ export function MobileMenu() {
                                 <span className="flex items-center gap-1 text-[0.95rem] font-medium">
                                   {child.label}
                                   {child.external && <ArrowUpRight aria-hidden="true" className="size-3.5 text-gold" />}
+                                  {child.badge && (
+                                    <span className="ml-1.5 rounded-full bg-gold px-2 py-0.5 text-[0.62rem] font-bold tracking-wider text-navy uppercase">
+                                      {child.badge}
+                                    </span>
+                                  )}
                                 </span>
                                 {child.labelGu && (
                                   <span lang="gu" className="text-xs text-muted">
