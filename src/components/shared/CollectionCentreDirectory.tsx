@@ -68,7 +68,7 @@ export function CollectionCentreDirectory({ centres, cities, pageSize = 9 }: Pro
               return (
                 <li
                   key={`${c.cityEn}-${c.serial}`}
-                  className="card flex flex-col p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift bg-gradient-to-br from-white to-pale-teal/20 border border-line"
+                  className="card flex flex-col p-6 hover-lift hover:shadow-lift bg-gradient-to-br from-white to-pale-teal/20 border border-line"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-pale-teal px-3 py-1 text-xs font-bold text-deep-teal ring-1 ring-teal/20">

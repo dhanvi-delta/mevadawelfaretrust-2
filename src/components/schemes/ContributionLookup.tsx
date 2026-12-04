@@ -101,7 +101,7 @@ export function ContributionLookup({ notices, crmUrl }: Props) {
             </div>
             <button
               type="submit"
-              className="btn-shimmer h-12 rounded-xl bg-gold px-6 text-xs font-bold text-navy shadow-md transition hover:bg-warm-gold hover:-translate-y-0.5 cursor-pointer"
+              className="btn-shimmer h-12 rounded-xl bg-gold px-6 text-xs font-bold text-navy shadow-md hover-lift-sm hover:bg-warm-gold cursor-pointer"
             >
               Check amount
             </button>

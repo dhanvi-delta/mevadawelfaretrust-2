@@ -47,7 +47,7 @@ export function NoticesPreview() {
               {sortedNotices.map((n) => (
                 <article
                   key={n.slug}
-                  className="group relative flex flex-col gap-3 rounded-[14px] border border-white/80 bg-white px-4 py-3.5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
+                  className="group relative flex flex-col gap-3 rounded-[14px] border border-white/80 bg-white px-4 py-3.5 shadow-sm hover-lift-sm hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex items-center gap-3.5">
                     {/* Rounded date/icon block on the left */}

@@ -57,7 +57,7 @@ export function RuleChangesHighlight() {
                 <li key={change.id} className={cn(isLast && "sm:col-span-2", i < 3 ? "lg:col-span-2" : "lg:col-span-3", "xl:col-span-1")}>
                   <Link
                     href={`${ruleChangesMeta.path}#${change.id}`}
-                    className="group flex h-full flex-col rounded-[18px] bg-white p-5 text-navy xl:p-4 shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift"
+                    className="group flex h-full flex-col rounded-[18px] bg-white p-5 text-navy xl:p-4 shadow-[0_10px_30px_rgba(0,0,0,0.18)] hover-lift hover:shadow-lift"
                   >
                     <div className="flex items-center justify-between">
                       <span className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-bright-teal via-teal to-deep-teal text-white shadow-[0_6px_18px_rgba(7,140,145,0.3)] transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-5deg]">

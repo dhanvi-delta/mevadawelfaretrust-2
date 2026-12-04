@@ -59,7 +59,7 @@ export function Header() {
             href={site.crmUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-shimmer hidden h-10 items-center gap-1.5 rounded-full bg-gold px-5 text-xs font-bold text-navy shadow-[0_4px_16px_rgba(213,163,79,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-warm-gold sm:inline-flex"
+            className="btn-shimmer hidden h-10 items-center gap-1.5 rounded-full bg-gold px-5 text-xs font-bold text-navy shadow-[0_4px_16px_rgba(213,163,79,0.4)] hover-lift-sm hover:bg-warm-gold sm:inline-flex"
           >
             <span>Pay Online</span>
             <ArrowUpRight className="size-3.5" aria-hidden="true" />

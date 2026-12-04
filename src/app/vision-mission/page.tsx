@@ -100,7 +100,7 @@ export default function VisionMissionPage() {
               <Reveal
                 key={v.title}
                 delay={(i % 3) * 80}
-                className={`card flex flex-col justify-between p-7 bg-gradient-to-br ${v.bg} border border-line shadow-soft hover:-translate-y-2 hover:shadow-lift transition-all duration-300`}
+                className={`card flex flex-col justify-between p-7 bg-gradient-to-br ${v.bg} border border-line shadow-soft hover-lift hover:shadow-lift`}
               >
                 <div>
                   <span className="grid size-12 place-items-center rounded-2xl bg-pale-teal text-deep-teal ring-1 ring-teal/20">
