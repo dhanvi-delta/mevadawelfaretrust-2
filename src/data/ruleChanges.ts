@@ -36,11 +36,13 @@ export interface RuleComparison {
 }
 
 export interface RuleChange {
-  id: "death-aid" | "membership-fee" | "bhaichara-fund" | "widow-aid";
+  id: "death-aid" | "membership-fee" | "corpus-fund" | "bhaichara-fund" | "widow-aid";
   titleGu: string;
   titleEn: string;
-  presentedByGu: string;
-  presentedByEn: string;
+  /** Shown for comparison only: the rule stays the same (not counted as a change) */
+  unchanged?: boolean;
+  presentedByGu?: string;
+  presentedByEn?: string;
   /** Shown on the homepage card and in the summary table */
   comparisons: RuleComparison[];
   /** One-line Gujarati summary for quick reading */
@@ -90,6 +92,25 @@ export const ruleChanges: RuleChange[] = [
       "સામાજીક સુરક્ષા યોજનામાં ૧૮ થી ૫૦ વર્ષ સુધીના ઘાનઘાર મેવાડા સુથાર સમાજના કોઈ પણ વ્યક્તિ સભાસદ બની શકે છે, જેમાં હાલમાં જે સભ્ય ફી રાખેલ છે, તેમાં નીચે મુજબ ફેરફાર કરવામાં આવ્યો.",
       "સભાસદ ફીમાં કોઈ ફેરફાર કરેલ નથી, ફક્ત તેના સ્લેબમાં ફેરફાર કરેલ છે. અગાઉ ચાર સ્લેબ હતા તે તેની જગ્યાએ હવે ત્રણ સ્લેબ મુજબ ફી લેવામાં આવશે.",
       "આમ ઉપરોકત મુજબ ફેરફાર કરવા મંત્રીશ્રીએ સભાસદોને જાણ કરી અને કરેલ ફેરફારને હાજર સભાસદોએ હાથ ઉંચો કરી મંજુર રાખવા બહાલી આપી.",
+    ],
+  },
+  {
+    id: "corpus-fund",
+    unchanged: true,
+    titleGu: "કોરપસ ફંડ (વિધવા સહાય)",
+    titleEn: "Corpus fund for active members",
+    comparisons: [
+      { labelEn: "Total taken after an active member's death", labelGu: "હયાત સભ્યના અવસાન બાદ કુલ", before: "₹15,000", after: "₹15,000" },
+    ],
+    shortGu: "હયાત સભ્યના અવસાન બાદ તેઓને ચુકવવાની થતી મૃત્યુ સહાયની રકમમાંથી રૂા.૧૫૦૦૦/- કોરપસ ફંડ (વિધવા સહાય) કપાત કરવામાં આવશે.",
+    pointsEn: [
+      "For active members (members who have not retired) nothing changes.",
+      "After an active member's death, ₹15,000 is deducted as corpus fund (widow assistance) from the death-aid amount payable to the heirs.",
+      "The ₹10,000 Brotherhood Fund does not apply to active members — it is taken only from retired members (see the next rule).",
+      "The corpus fund is used for the Trust's destitute widow assistance.",
+    ],
+    textGu: [
+      "હયાત સભ્યના અવસાન બાદ તેઓને ચુકવવાની થતી મૃત્યુ સહાયની રકમમાંથી રૂા.૧૫૦૦૦/- કોરપસ ફંડ (વિધવા સહાય) કપાત કરવામાં આવશે.",
     ],
   },
   {
@@ -149,10 +170,14 @@ export const ruleChangeSummary: (RuleComparison & { changeId: RuleChange["id"] }
   { changeId: "death-aid", labelEn: "Contribution per death", labelGu: "અવસાન દીઠ મૃત્યુ સહાય ફાળો", before: "₹50", after: "₹60" },
   { changeId: "death-aid", labelEn: "Paid to heirs, per member", labelGu: "વારસદારોને ચુકવવાની રકમ", before: "₹40", after: "₹45" },
   { changeId: "membership-fee", labelEn: "Entry-fee age slabs", labelGu: "સભાસદ ફીના સ્લેબ", before: "4 slabs (₹2,000 – ₹5,000)", after: "3 slabs (₹3,000 – ₹5,000)" },
+  { changeId: "corpus-fund", labelEn: "Total taken after an active member's death", labelGu: "હયાત સભ્યના અવસાન બાદ કુલ (કોરપસ ફંડ)", before: "₹15,000", after: "₹15,000" },
   { changeId: "bhaichara-fund", labelEn: "Brotherhood Fund (retired members only)", labelGu: "ભાઈચારા ફંડ (માત્ર રીટાયર્ડ સભાસદો)", before: "—", after: "₹10,000 once" },
   { changeId: "bhaichara-fund", labelEn: "Total taken after a retired member's death", labelGu: "રીટાયર્ડ સભાસદના અવસાન બાદ કુલ", before: "₹15,000", after: "₹25,000" },
   { changeId: "widow-aid", labelEn: "Destitute widow assistance, per year", labelGu: "નિરાધાર વિધવા સહાય (વાર્ષિક)", before: "₹15,000", after: "₹12,000" },
 ];
+
+/** Only the rules that actually change (excludes items shown for comparison). */
+export const changedRules = ruleChanges.filter((c) => !c.unchanged);
 
 export function getRuleChange(id: RuleChange["id"]) {
   return ruleChanges.find((c) => c.id === id)!;

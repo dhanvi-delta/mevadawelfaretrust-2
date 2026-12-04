@@ -7,7 +7,7 @@ import { BeforeAfter } from "@/components/rules/BeforeAfter";
 import { RuleChangeSummaryTable } from "@/components/rules/RuleChangeSummaryTable";
 import { ruleChangeIcons } from "@/components/rules/ruleChangeIcons";
 import { contact } from "@/data/content";
-import { feeSlabsBefore, ruleChanges, ruleChangesMeta } from "@/data/ruleChanges";
+import { changedRules, feeSlabsBefore, ruleChanges, ruleChangesMeta } from "@/data/ruleChanges";
 import { membershipFees } from "@/data/schemes";
 import { asciiToGuDigits } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
@@ -22,7 +22,7 @@ export const metadata = pageMetadata({
 const facts = [
   { label: "Effective from", value: ruleChangesMeta.effectiveLabel, note: `${ruleChangesMeta.effectiveLabelGu}થી લાગુ`, gu: true },
   { label: "Approved at", value: "General Assembly", note: `${ruleChangesMeta.approvedAtShort} · unanimous` },
-  { label: "Changes", value: String(ruleChanges.length), note: "Contribution, fee, funds, widow aid" },
+  { label: "Changes", value: String(changedRules.length), note: "Contribution, fee, Brotherhood Fund, widow aid" },
   { label: "Members informed", value: "By letter", note: "પત્ર દ્વારા પણ જાણ કરવામાં આવશે", gu: true },
 ];
 
@@ -127,17 +127,22 @@ export default function RuleChangesPage() {
                       <Icon className="size-5.5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-xs font-bold tracking-[0.14em] text-gold uppercase">Change {i + 1} of {ruleChanges.length}</p>
+                      <p className="text-xs font-bold tracking-[0.14em] text-gold uppercase">
+                        Rule {i + 1} of {ruleChanges.length}
+                        {change.unchanged && " · for comparison"}
+                      </p>
                       <h2 id={change.id} className="mt-0.5 text-xl font-bold text-navy sm:text-2xl">
                         <span lang="gu">{change.titleGu}</span>{" "}
                         <span className="block text-sm font-semibold text-muted sm:inline">· {change.titleEn}</span>
                       </h2>
                     </div>
                   </div>
-                  <p className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-pale-teal px-3 py-1 text-[0.7rem] font-bold text-deep-teal ring-1 ring-teal/20">
-                    <UserRound className="size-3.5" aria-hidden="true" />
-                    <span>Presented by {change.presentedByEn}</span>
-                  </p>
+                  {change.presentedByEn && (
+                    <p className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-pale-teal px-3 py-1 text-[0.7rem] font-bold text-deep-teal ring-1 ring-teal/20">
+                      <UserRound className="size-3.5" aria-hidden="true" />
+                      <span>Presented by {change.presentedByEn}</span>
+                    </p>
+                  )}
                 </div>
 
                 <div className={`mt-6 grid gap-3 ${change.comparisons.length > 1 ? "sm:grid-cols-2" : "sm:max-w-md"}`}>
@@ -163,10 +168,12 @@ export default function RuleChangesPage() {
                 <figure className="mt-7 rounded-2xl border-l-4 border-gold bg-pale-cream/50 p-5 sm:p-6">
                   <figcaption className="flex items-center gap-2 text-xs font-bold tracking-wider text-saffron-700 uppercase">
                     <Quote className="size-3.5 text-gold" aria-hidden="true" />
-                    <span>In Gujarati — as reported</span>
-                    <span lang="gu" className="normal-case tracking-normal text-muted">
-                      · {change.presentedByGu}
-                    </span>
+                    <span>{change.presentedByGu ? "In Gujarati — as reported" : "In Gujarati"}</span>
+                    {change.presentedByGu && (
+                      <span lang="gu" className="normal-case tracking-normal text-muted">
+                        · {change.presentedByGu}
+                      </span>
+                    )}
                   </figcaption>
                   <div lang="gu" className="prose-gu mt-3 text-[0.9rem] leading-relaxed text-navy">
                     {change.textGu.map((p) => (

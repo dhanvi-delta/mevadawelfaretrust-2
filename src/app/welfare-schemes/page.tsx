@@ -7,7 +7,7 @@ import { Reveal } from "@/components/shared/Reveal";
 import { AmendedBadge } from "@/components/rules/AmendedBadge";
 import { site } from "@/data/content";
 import { latestNotice } from "@/data/notices";
-import { ruleChanges, ruleChangesMeta } from "@/data/ruleChanges";
+import { changedRules, ruleChangesMeta } from "@/data/ruleChanges";
 import { applicationNotesGu, feeChangeNoteGu, feeIntroGu, finalDecisionGu, membershipFees, ruleSections, scheme, schemeHighlights } from "@/data/schemes";
 import { asciiToGuDigits } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
@@ -76,8 +76,8 @@ export default function WelfareSchemesPage() {
           <p className="flex items-start gap-2.5 text-sm leading-relaxed text-navy">
             <Sparkles className="mt-0.5 size-4.5 shrink-0 text-gold" aria-hidden="true" />
             <span>
-              <strong>Rules amended from {ruleChangesMeta.effectiveLabel}.</strong> {ruleChanges.length} changes approved at the
-              General Assembly — {ruleChanges.map((c) => c.titleEn.toLowerCase()).join(", ")}. Amended rules are marked below.
+              <strong>Rules amended from {ruleChangesMeta.effectiveLabel}.</strong> {changedRules.length} changes approved at the
+              General Assembly — {changedRules.map((c) => c.titleEn.toLowerCase()).join(", ")}. Amended rules are marked below.
             </span>
           </p>
           <ButtonLink href={ruleChangesMeta.path} size="sm" variant="primary" arrow className="no-print self-start sm:self-auto">

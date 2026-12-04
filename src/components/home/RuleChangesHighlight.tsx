@@ -5,13 +5,14 @@ import { Reveal } from "@/components/shared/Reveal";
 import { BeforeAfter } from "@/components/rules/BeforeAfter";
 import { ruleChangeIcons } from "@/components/rules/ruleChangeIcons";
 import { ruleChanges, ruleChangesMeta } from "@/data/ruleChanges";
+import { cn } from "@/lib/utils";
 
 /** Homepage "new rules" panel: the four 01-01-2027 changes at a glance, linking to the full page. */
 export function RuleChangesHighlight() {
   return (
     <section aria-labelledby="rule-changes-heading" className="relative border-b border-line/60 bg-ivory pt-6 pb-16 sm:pt-8 sm:pb-20">
       <div className="container-page">
-        <Reveal className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-navy via-deep-teal to-[#052b3b] p-6 text-white shadow-lift sm:p-9 lg:p-11">
+        <Reveal className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-navy via-deep-teal to-[#052b3b] p-6 text-white shadow-lift sm:p-9 lg:p-11 xl:p-10">
           <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-20 size-72 rounded-full bg-gold/20 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-20 size-72 rounded-full bg-bright-teal/15 blur-3xl" />
 
@@ -28,8 +29,8 @@ export function RuleChangesHighlight() {
                 {ruleChangesMeta.titleGu}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-pale-teal/90 sm:text-base">
-                Four important changes were approved unanimously at the General Assembly. Here is what changes for
-                members, at a glance.
+                Four important changes were approved unanimously at the General Assembly. Here is what changes — and
+                what stays the same — for members, at a glance.
               </p>
             </div>
 
@@ -47,14 +48,16 @@ export function RuleChangesHighlight() {
             </div>
           </div>
 
-          <ol className="relative mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 5 cards: one row on wide screens, 3 + 2 on laptops, 2 per row on tablets */}
+          <ol className="relative mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6 xl:grid-cols-5 xl:gap-3">
             {ruleChanges.map((change, i) => {
               const Icon = ruleChangeIcons[change.id];
+              const isLast = i === ruleChanges.length - 1;
               return (
-                <li key={change.id}>
+                <li key={change.id} className={cn(isLast && "sm:col-span-2", i < 3 ? "lg:col-span-2" : "lg:col-span-3", "xl:col-span-1")}>
                   <Link
                     href={`${ruleChangesMeta.path}#${change.id}`}
-                    className="group flex h-full flex-col rounded-[18px] bg-white p-5 text-navy shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift"
+                    className="group flex h-full flex-col rounded-[18px] bg-white p-5 text-navy xl:p-4 shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift"
                   >
                     <div className="flex items-center justify-between">
                       <span className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-bright-teal via-teal to-deep-teal text-white shadow-[0_6px_18px_rgba(7,140,145,0.3)] transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-5deg]">
