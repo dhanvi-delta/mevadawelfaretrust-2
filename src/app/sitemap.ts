@@ -8,6 +8,7 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/vision-mission", priority: 0.6, changeFrequency: "yearly" },
   { path: "/trustees", priority: 0.7, changeFrequency: "yearly" },
   { path: "/welfare-schemes", priority: 0.9, changeFrequency: "yearly" },
+  { path: "/rule-changes", priority: 0.9, changeFrequency: "yearly" },
   { path: "/members", priority: 0.8, changeFrequency: "monthly" },
   { path: "/death-members", priority: 0.8, changeFrequency: "monthly" },
   { path: "/collection-centers", priority: 0.8, changeFrequency: "yearly" },

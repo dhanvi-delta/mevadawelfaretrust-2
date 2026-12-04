@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, CalendarDays, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Users } from "lucide-react";
 import { ContributionTable } from "@/components/shared/ContributionTable";
 import { PageHero } from "@/components/shared/PageHero";
 import { PrintButton } from "@/components/shared/PrintButton";
+import { RuleChangeSummaryTable } from "@/components/rules/RuleChangeSummaryTable";
 import { site } from "@/data/content";
 import { getNotice, notices } from "@/data/notices";
-import { asciiToGuDigits } from "@/lib/utils";
+import { asciiToGuDigits, isExternal } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -54,7 +55,13 @@ export default async function NoticePage({ params }: PageProps<"/notices/[slug]"
   return (
     <>
       <PageHero
-        eyebrow={notice.category === "death-aid" ? "Death-aid contribution notice" : "Member update"}
+        eyebrow={
+          notice.category === "death-aid"
+            ? "Death-aid contribution notice"
+            : notice.category === "rule-change"
+              ? "Rule change notice"
+              : "Member update"
+        }
         title={notice.titleEn}
         breadcrumbs={[
           { name: "Notices", path: "/notices" },
@@ -108,6 +115,13 @@ export default async function NoticePage({ params }: PageProps<"/notices/[slug]"
                 </div>
               )}
 
+              {notice.category === "rule-change" && (
+                <div className="mt-8">
+                  <h3 className="mb-3 text-sm font-bold tracking-wider text-navy uppercase">At a glance</h3>
+                  <RuleChangeSummaryTable />
+                </div>
+              )}
+
               {notice.signatories && (
                 <div lang="gu" className="mt-10 grid gap-6 border-t border-line/80 pt-6 sm:grid-cols-2">
                   {notice.signatories.map((s) => (
@@ -119,18 +133,27 @@ export default async function NoticePage({ params }: PageProps<"/notices/[slug]"
                 </div>
               )}
 
-              {notice.link && (
-                <a
-                  href={notice.link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-shimmer no-print mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-gold px-6 text-xs font-bold text-navy shadow-md transition hover:bg-warm-gold hover:-translate-y-0.5"
-                >
-                  <span lang={/[઀-૿]/.test(notice.link.label) ? "gu" : undefined}>{notice.link.label}</span>
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              )}
+              {notice.link &&
+                (isExternal(notice.link.href) ? (
+                  <a
+                    href={notice.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-shimmer no-print mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-gold px-6 text-xs font-bold text-navy shadow-md transition hover:bg-warm-gold hover:-translate-y-0.5"
+                  >
+                    <span lang={/[઀-૿]/.test(notice.link.label) ? "gu" : undefined}>{notice.link.label}</span>
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <Link
+                    href={notice.link.href}
+                    className="btn-shimmer no-print mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-gold px-6 text-xs font-bold text-navy shadow-md transition hover:bg-warm-gold hover:-translate-y-0.5"
+                  >
+                    <span lang={/[઀-૿]/.test(notice.link.label) ? "gu" : undefined}>{notice.link.label}</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                ))}
             </div>
           </article>
 

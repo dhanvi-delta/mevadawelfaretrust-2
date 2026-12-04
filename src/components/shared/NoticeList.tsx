@@ -41,6 +41,7 @@ export function NoticeList({ notices }: { notices: Notice[] }) {
               { id: "all", label: "All notices", count: notices.length },
               { id: "death-aid", label: "Death-aid contribution", count: notices.filter((n) => n.category === "death-aid").length },
               { id: "member-update", label: "Member updates", count: notices.filter((n) => n.category === "member-update").length },
+              { id: "rule-change", label: "Rule changes", count: notices.filter((n) => n.category === "rule-change").length },
             ]}
           />
           <div className="flex items-center gap-2">

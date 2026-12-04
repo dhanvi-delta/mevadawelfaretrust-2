@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, FileText, HandHeart, UserCog } from "lucide-react";
+import { ArrowUpRight, CalendarDays, FilePenLine, FileText, HandHeart, UserCog } from "lucide-react";
 import type { Notice } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +13,11 @@ const categoryMeta = {
     label: "Member update",
     icon: UserCog,
     tone: "bg-pale-teal text-deep-teal ring-1 ring-teal/30",
+  },
+  "rule-change": {
+    label: "Rule change",
+    icon: FilePenLine,
+    tone: "bg-navy text-white ring-1 ring-navy/30",
   },
 } as const;
 

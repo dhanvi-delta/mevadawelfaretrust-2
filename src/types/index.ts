@@ -8,6 +8,8 @@ export interface NavLink {
   description?: string;
   external?: boolean;
   icon?: LucideIcon;
+  /** Small highlight pill, e.g. "New" */
+  badge?: string;
 }
 
 export interface NavItem extends Partial<NavLink> {
@@ -58,7 +60,7 @@ export interface Notice {
   date: string;
   dateLabel: string;
   period: string;
-  category: "death-aid" | "member-update";
+  category: "death-aid" | "member-update" | "rule-change";
   salutation?: string;
   body: string[];
   table?: {
@@ -100,4 +102,8 @@ export interface RuleSection {
   titleEn: string;
   intro?: string;
   points: string[];
+  /** 0-based indices of points amended with effect from 01-01-2027 */
+  amendedPoints?: number[];
+  /** Section added by the 01-01-2027 amendments */
+  isNew?: boolean;
 }

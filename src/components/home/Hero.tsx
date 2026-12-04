@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight, HandCoins, MapPin, Users, BellRing } from "lucide-react";
 import { site } from "@/data/content";
 import { latestNotice } from "@/data/notices";
+import { ruleChangesMeta } from "@/data/ruleChanges";
 
 export function Hero() {
   return (
@@ -81,13 +82,13 @@ export function Hero() {
                   <HandCoins className="size-5 text-gold" aria-hidden="true" />
                 </span>
                 <div>
-                  <dd className="font-display text-[15px] font-bold text-navy">Per death ₹50</dd>
-                  <dt className="text-[12.5px] text-muted">Contribution per member</dt>
+                  <dd className="font-display text-[15px] font-bold text-navy">Per death ₹60</dd>
+                  <dt className="text-[12.5px] text-muted">From {ruleChangesMeta.effectiveLabel} (was ₹50)</dt>
                 </div>
               </div>
               <Link
-                href="/welfare-schemes"
-                aria-label="Contribution rules"
+                href={`${ruleChangesMeta.path}#death-aid`}
+                aria-label="New death-aid contribution rule"
                 className="grid size-7 shrink-0 place-items-center rounded-full bg-deep-teal text-white transition hover:bg-navy"
               >
                 <ChevronRight className="size-4" aria-hidden="true" />

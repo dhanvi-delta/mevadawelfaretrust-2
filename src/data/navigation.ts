@@ -2,9 +2,11 @@ import {
   BadgeIndianRupee,
   Building2,
   Compass,
+  FilePenLine,
   HandHeart,
   Info,
   MapPin,
+  ScrollText,
   UserRound,
   Users,
 } from "lucide-react";
@@ -21,7 +23,13 @@ export const mainNav: NavItem[] = [
       { label: "Executive Committee", labelGu: "કારોબારી સમીતી", href: "/trustees", description: "Office bearers, members, auditors and advisors", icon: Users },
     ],
   },
-  { label: "Welfare Scheme", href: "/welfare-schemes" },
+  {
+    label: "Welfare Scheme",
+    children: [
+      { label: "Scheme Rules", labelGu: "સામાજીક સુરક્ષા યોજના", href: "/welfare-schemes", description: "Complete rules of the Social Security Scheme", icon: ScrollText },
+      { label: "Rule Changes 2027", labelGu: "નિતી-નિયમોમાં ફેરફાર", href: "/rule-changes", description: "Four changes effective from 01-01-2027", icon: FilePenLine, badge: "New" },
+    ],
+  },
   {
     label: "Members",
     children: [
@@ -42,6 +50,7 @@ export const footerQuickLinks: NavLink[] = [
   { label: "Vision & Mission", href: "/vision-mission" },
   { label: "Executive Committee", href: "/trustees" },
   { label: "Social Security Scheme", href: "/welfare-schemes" },
+  { label: "Rule Changes 2027", href: "/rule-changes" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact Us", href: "/contact" },
 ];

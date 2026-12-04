@@ -129,6 +129,11 @@ export function Navigation() {
                             )}
                           >
                             <span>{sub.label}</span>
+                            {sub.badge && (
+                              <span className="ml-3 rounded-full bg-gold px-2 py-0.5 text-[0.62rem] font-bold tracking-wider text-navy uppercase">
+                                {sub.badge}
+                              </span>
+                            )}
                           </Link>
                         </li>
                       );
