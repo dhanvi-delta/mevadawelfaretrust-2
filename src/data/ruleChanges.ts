@@ -31,7 +31,8 @@ export const ruleChangesMeta = {
 export interface RuleComparison {
   labelEn: string;
   labelGu: string;
-  before: string;
+  /** `null` when this did not exist before 01-01-2027 (shown with a "New" tag, no old value) */
+  before: string | null;
   after: string;
 }
 
@@ -120,7 +121,7 @@ export const ruleChanges: RuleChange[] = [
     presentedByGu: "પ્રમુખશ્રી ડો. શંકરભાઈ કે. મેવાડા",
     presentedByEn: "President Dr. Shankarbhai K. Mevada",
     comparisons: [
-      { labelEn: "Taken after a retired member's death", labelGu: "રીટાયર્ડ સભાસદના અવસાન બાદ", before: "₹15,000", after: "₹25,000" },
+      { labelEn: "Taken after a retired member's death", labelGu: "રીટાયર્ડ સભાસદના અવસાન બાદ", before: null, after: "₹25,000" },
     ],
     shortGu: "રીટાયર્ડ થનાર સભાસદ પાસેથી રૂ.૧૫,૦૦૦/- કોરપસ ફંડ તથા રૂ.૧૦,૦૦૦/- ભાઈચારા ફંડ એમ કુલ રૂ.૨૫,૦૦૦/- એક જ વખત લેવામાં આવશે.",
     pointsEn: [
@@ -171,8 +172,8 @@ export const ruleChangeSummary: (RuleComparison & { changeId: RuleChange["id"] }
   { changeId: "death-aid", labelEn: "Paid to heirs, per member", labelGu: "વારસદારોને ચુકવવાની રકમ", before: "₹40", after: "₹45" },
   { changeId: "membership-fee", labelEn: "Entry-fee age slabs", labelGu: "સભાસદ ફીના સ્લેબ", before: "4 slabs (₹2,000 – ₹5,000)", after: "3 slabs (₹3,000 – ₹5,000)" },
   { changeId: "corpus-fund", labelEn: "Total taken after an active member's death", labelGu: "હયાત સભ્યના અવસાન બાદ કુલ (કોરપસ ફંડ)", before: "₹15,000", after: "₹15,000" },
-  { changeId: "bhaichara-fund", labelEn: "Brotherhood Fund (retired members only)", labelGu: "ભાઈચારા ફંડ (માત્ર રીટાયર્ડ સભાસદો)", before: "—", after: "₹10,000 once" },
-  { changeId: "bhaichara-fund", labelEn: "Total taken after a retired member's death", labelGu: "રીટાયર્ડ સભાસદના અવસાન બાદ કુલ", before: "₹15,000", after: "₹25,000" },
+  { changeId: "bhaichara-fund", labelEn: "Brotherhood Fund (retired members only)", labelGu: "ભાઈચારા ફંડ (માત્ર રીટાયર્ડ સભાસદો)", before: null, after: "₹10,000 once" },
+  { changeId: "bhaichara-fund", labelEn: "Total taken after a retired member's death", labelGu: "રીટાયર્ડ સભાસદના અવસાન બાદ કુલ", before: null, after: "₹25,000" },
   { changeId: "widow-aid", labelEn: "Destitute widow assistance, per year", labelGu: "નિરાધાર વિધવા સહાય (વાર્ષિક)", before: "₹15,000", after: "₹12,000" },
 ];
 

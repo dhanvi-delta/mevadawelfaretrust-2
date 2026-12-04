@@ -6,21 +6,21 @@ import { cn, isExternal } from "@/lib/utils";
 type Variant = "primary" | "secondary" | "ghost" | "accent" | "light" | "outline";
 
 const variants: Record<Variant, string> = {
-  // Filled teal pill CTA with hover lift & shadow
+  // Filled teal pill CTA with hover lift & shadow (hover-lift-sm: see globals.css)
   primary:
-    "bg-deep-teal text-white shadow-[0_4px_16px_rgba(7,89,106,0.3)] hover:bg-navy hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(7,54,74,0.25)]",
+    "bg-deep-teal text-white shadow-[0_4px_16px_rgba(7,89,106,0.3)] hover-lift-sm hover:bg-navy hover:shadow-[0_8px_24px_rgba(7,54,74,0.25)]",
   // Gold pill CTA with shimmer
   accent:
-    "btn-shimmer bg-gold text-navy font-bold shadow-[0_4px_16px_rgba(213,163,79,0.4)] hover:bg-warm-gold hover:-translate-y-0.5",
+    "btn-shimmer hover-lift-sm bg-gold text-navy font-bold shadow-[0_4px_16px_rgba(213,163,79,0.4)] hover:bg-warm-gold",
   // Outlined pill CTA
   secondary:
-    "border border-deep-teal/30 bg-white/90 text-deep-teal hover:border-deep-teal hover:bg-pale-teal hover:-translate-y-0.5",
+    "hover-lift-sm border border-deep-teal/30 bg-white/90 text-deep-teal hover:border-deep-teal hover:bg-pale-teal",
   outline:
-    "border-2 border-deep-teal bg-transparent text-deep-teal hover:bg-deep-teal hover:text-white hover:-translate-y-0.5",
+    "hover-lift-sm border-2 border-deep-teal bg-transparent text-deep-teal hover:bg-deep-teal hover:text-white",
   ghost:
-    "text-deep-teal hover:bg-pale-teal/70 hover:text-navy",
+    "text-deep-teal transition-colors duration-200 hover:bg-pale-teal/70 hover:text-navy",
   light:
-    "bg-white/15 text-white ring-1 ring-white/30 backdrop-blur hover:bg-white/25 hover:-translate-y-0.5",
+    "hover-lift-sm bg-white/15 text-white ring-1 ring-white/30 backdrop-blur hover:bg-white/25",
 };
 
 interface ButtonLinkProps {
@@ -55,7 +55,7 @@ export function ButtonLink({
   }[size];
 
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-sans transition-all duration-200 whitespace-nowrap cursor-pointer",
+    "group inline-flex items-center justify-center gap-2 rounded-full font-sans whitespace-nowrap cursor-pointer",
     sizes,
     variants[variant],
     className,

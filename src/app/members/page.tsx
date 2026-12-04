@@ -77,7 +77,7 @@ export default function MembersPage() {
               <Reveal
                 key={s.title}
                 delay={i * 80}
-                className="card flex gap-4 p-5 bg-gradient-to-br from-white to-pale-teal/20 border border-line shadow-soft hover:-translate-y-1 hover:shadow-lift transition-all"
+                className="card flex gap-4 p-5 bg-gradient-to-br from-white to-pale-teal/20 border border-line shadow-soft hover-lift hover:shadow-lift"
               >
                 <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-deep-teal text-white shadow-soft">
                   <s.icon className="size-6" aria-hidden="true" />
@@ -119,7 +119,7 @@ export default function MembersPage() {
                 <li key={c.tel}>
                   <a
                     href={`tel:${c.tel}`}
-                    className="card flex items-center justify-between gap-4 p-4.5 bg-white border border-line shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift"
+                    className="card flex items-center justify-between gap-4 p-4.5 bg-white border border-line shadow-soft hover-lift-sm hover:shadow-lift"
                   >
                     <span className="flex items-center gap-3">
                       <span className="grid size-10 place-items-center rounded-xl bg-pale-teal text-deep-teal">

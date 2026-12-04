@@ -28,7 +28,7 @@ export function NoticeCard({ notice, featured = false }: { notice: Notice; featu
   return (
     <article
       className={cn(
-        "card group relative flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift sm:p-7 bg-gradient-to-br from-white to-pale-blue/20",
+        "card group relative flex h-full flex-col p-6 hover-lift hover:shadow-lift sm:p-7 bg-gradient-to-br from-white to-pale-blue/20",
         featured && "ring-2 ring-gold/50 shadow-md",
       )}
     >

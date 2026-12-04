@@ -6,7 +6,7 @@ import { telHref } from "@/lib/utils";
 export function OfficeBearerCard({ person, priority = false }: { person: OfficeBearer; priority?: boolean }) {
   const tel = telHref(person.phone);
   return (
-    <article className="card group relative flex h-full flex-col items-center p-6 text-center rounded-[20px] bg-gradient-to-br from-white via-white to-pale-teal/20 border border-line shadow-[0_14px_40px_rgba(7,54,74,0.08)] transition-all duration-300 hover:-translate-y-2 hover:shadow-lift">
+    <article className="card group relative flex h-full flex-col items-center p-6 text-center rounded-[20px] bg-gradient-to-br from-white via-white to-pale-teal/20 border border-line shadow-[0_14px_40px_rgba(7,54,74,0.08)] hover-lift hover:shadow-lift">
       {/* Photo frame with arch curve and decorative gold ring */}
       <div className="relative mb-4">
         <div

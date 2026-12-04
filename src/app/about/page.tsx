@@ -53,7 +53,7 @@ export default function AboutPage() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="card flex gap-3.5 rounded-2xl bg-gradient-to-br from-white to-pale-teal/15 p-4.5 shadow-soft border border-line"
+                  className="card hover-lift flex gap-3.5 rounded-2xl bg-gradient-to-br from-white to-pale-teal/15 p-4.5 shadow-soft border border-line"
                 >
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-pale-teal text-deep-teal ring-1 ring-teal/20">
                     <item.icon className="size-5" aria-hidden="true" />
@@ -112,7 +112,7 @@ export default function AboutPage() {
                 as="li"
                 key={s.title}
                 delay={i * 80}
-                className="card relative flex flex-col p-6.5 bg-gradient-to-br from-white to-pale-teal/20 border border-line shadow-soft hover:-translate-y-2 hover:shadow-lift transition-all duration-300"
+                className="card relative flex flex-col p-6.5 bg-gradient-to-br from-white to-pale-teal/20 border border-line shadow-soft hover-lift hover:shadow-lift"
               >
                 <span className="absolute top-4 right-5 font-display text-4xl font-extrabold text-teal/15">
                   0{i + 1}

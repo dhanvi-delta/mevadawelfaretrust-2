@@ -155,12 +155,75 @@
     border-radius: 1.25rem;
     box-shadow: var(--shadow-soft);
     border: 1px solid var(--color-line);
-    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
   }
+  /* A plain card only deepens its shadow on hover; cards that should rise use .hover-lift below. */
   .card:hover {
-    transform: translateY(-6px);
     box-shadow: var(--shadow-lift);
     border-color: #a9d6cd;
+  }
+
+  /*
+   * Flicker-free hover lift.
+   * When an element moves up on hover, a pointer resting near its bottom edge
+   * ends up outside it, the hover ends, the element drops back under the pointer,
+   * the hover starts again... and the element shakes. Here the element still
+   * rises, but an invisible strip (::before) fills the gap it leaves below, so the
+   * pointer stays "on" it and the motion runs once, smoothly.
+   *   .hover-lift     cards        (rises 6px)
+   *   .hover-lift-sm  buttons/rows (rises 2px)
+   *   .hover-nudge    list links   (slides 4px right)
+   */
+  .hover-lift,
+  .hover-lift-sm,
+  .hover-nudge {
+    --lift-x: 0px;
+    --lift-y: -6px;
+    position: relative;
+    transition-property: translate, box-shadow, background-color, border-color, color, opacity;
+    transition-duration: 0.35s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hover-lift-sm {
+    --lift-y: -2px;
+    transition-duration: 0.2s;
+  }
+  .hover-nudge {
+    --lift-x: 4px;
+    --lift-y: 0px;
+    transition-duration: 0.25s;
+  }
+  .hover-lift::before,
+  .hover-lift-sm::before,
+  .hover-nudge::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  .hover-lift::before,
+  .hover-lift-sm::before {
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(var(--lift-y) * -1 + 2px);
+  }
+  .hover-nudge::before {
+    top: 0;
+    bottom: 0;
+    right: 100%;
+    width: calc(var(--lift-x) + 2px);
+  }
+  @media (hover: hover) {
+    .hover-lift:hover,
+    .hover-lift-sm:hover,
+    .hover-nudge:hover {
+      translate: var(--lift-x) var(--lift-y);
+    }
+    .hover-lift:hover::before,
+    .hover-lift-sm:hover::before,
+    .hover-nudge:hover::before {
+      pointer-events: auto;
+    }
   }
 
   /* Eyebrow with gold dash */
@@ -247,37 +310,51 @@
   .table-clean tbody tr:hover { background: #f7faf9; }
 
   /* Scroll reveal */
+  /* Runs as a one-off animation (not a transition), so the stagger delay
+     never carries over to hover effects on the same element. */
   .reveal {
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--reveal-delay, 0ms);
   }
   .reveal[data-visible="true"] {
     opacity: 1;
-    transform: none;
+    animation: reveal-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
   }
 
   /* Shimmer effect for gold CTA buttons */
+  /* The light band sweeps inside the button's own shape, so the button needs
+     no overflow:hidden (which would clip the hover-lift strip). */
   .btn-shimmer {
     position: relative;
-    overflow: hidden;
   }
   .btn-shimmer::after {
     content: "";
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    transform: translateX(-100%);
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
     background-image: linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0) 0,
+      rgba(255, 255, 255, 0) 33.333%,
       rgba(255, 255, 255, 0.3) 50%,
-      rgba(255, 255, 255, 0) 100%
+      rgba(255, 255, 255, 0) 66.667%
     );
-    animation: shimmer 3s infinite;
+    background-repeat: no-repeat;
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    animation: btn-shimmer 3s ease infinite;
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes btn-shimmer {
+  to {
+    background-position: 0% 0;
   }
 }
 
@@ -288,8 +365,12 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal { opacity: 1; transform: none; }
+  .reveal,
+  .reveal[data-visible="true"] { opacity: 1; animation: none; }
   .btn-shimmer::after { display: none; }
+  .hover-lift:hover,
+  .hover-lift-sm:hover,
+  .hover-nudge:hover { translate: none; }
 }
 
 @media print {

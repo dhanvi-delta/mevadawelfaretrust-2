@@ -19,7 +19,7 @@ export function DocumentCard({ doc }: { doc: ResourceDocument }) {
   const cls = "after:absolute after:inset-0 after:rounded-2xl";
 
   return (
-    <article className="card group relative flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-lift bg-gradient-to-br from-white to-pale-teal/20 border border-line">
+    <article className="card group relative flex h-full flex-col p-6 hover-lift hover:shadow-lift bg-gradient-to-br from-white to-pale-teal/20 border border-line">
       <div className="flex items-start justify-between gap-4">
         {/* Icon led */}
         <span

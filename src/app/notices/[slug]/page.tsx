@@ -139,7 +139,7 @@ export default async function NoticePage({ params }: PageProps<"/notices/[slug]"
                     href={notice.link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-shimmer no-print mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-gold px-6 text-xs font-bold text-navy shadow-md transition hover:bg-warm-gold hover:-translate-y-0.5"
+                    className="btn-shimmer no-print mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-gold px-6 text-xs font-bold text-navy shadow-md hover-lift-sm hover:bg-warm-gold"
                   >
                     <span lang={/[઀-૿]/.test(notice.link.label) ? "gu" : undefined}>{notice.link.label}</span>
                     <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -148,7 +148,7 @@ export default async function NoticePage({ params }: PageProps<"/notices/[slug]"
                 ) : (
                   <Link
                     href={notice.link.href}
-                    className="btn-shimmer no-print mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-gold px-6 text-xs font-bold text-navy shadow-md transition hover:bg-warm-gold hover:-translate-y-0.5"
+                    className="btn-shimmer no-print mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-gold px-6 text-xs font-bold text-navy shadow-md hover-lift-sm hover:bg-warm-gold"
                   >
                     <span lang={/[઀-૿]/.test(notice.link.label) ? "gu" : undefined}>{notice.link.label}</span>
                     <ArrowRight className="size-4" aria-hidden="true" />

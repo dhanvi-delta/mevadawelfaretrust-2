@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ruleChangeSummary, ruleChangesMeta } from "@/data/ruleChanges";
-import { NoChangeTag } from "./BeforeAfter";
+import { NewTag, NoChangeTag } from "./BeforeAfter";
 
 /**
  * At-a-glance "before / from 01-01-2027" table of every rule change.
@@ -30,8 +30,8 @@ export function RuleChangeSummaryTable({ linkBase = ruleChangesMeta.path }: { li
                 </span>
               </td>
               <td className="text-sm font-semibold text-muted">
-                {row.before === "—" ? (
-                  <span aria-label="None">—</span>
+                {row.before === null ? (
+                  <span aria-label="Did not exist">—</span>
                 ) : row.before === row.after ? (
                   row.before
                 ) : (
@@ -40,6 +40,7 @@ export function RuleChangeSummaryTable({ linkBase = ruleChangesMeta.path }: { li
               </td>
               <td className="font-display text-base font-extrabold text-deep-teal">
                 {row.after}
+                {row.before === null && <NewTag className="ml-2 align-middle font-sans" />}
                 {row.before === row.after && <NoChangeTag className="ml-2 align-middle font-sans" />}
               </td>
             </tr>

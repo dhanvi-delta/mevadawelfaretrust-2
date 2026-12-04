@@ -47,7 +47,7 @@ export function MissionCards() {
             <Reveal
               key={c.title}
               delay={i * 90}
-              className={`card group relative flex flex-col justify-between p-7.5 rounded-[20px] bg-gradient-to-br ${c.bg} border border-line shadow-[0_14px_40px_rgba(7,54,74,0.08)] transition-all duration-300 hover:-translate-y-2 hover:shadow-lift`}
+              className={`card group relative flex flex-col justify-between p-7.5 rounded-[20px] bg-gradient-to-br ${c.bg} border border-line shadow-[0_14px_40px_rgba(7,54,74,0.08)] hover-lift hover:shadow-lift`}
             >
               {/* Subtle quote watermark */}
               <div className="pointer-events-none absolute right-4 top-4 text-navy/[0.04]" aria-hidden="true">

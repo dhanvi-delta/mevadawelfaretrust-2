@@ -102,7 +102,7 @@ export function Activities() {
               </>
             );
 
-            const cardClasses = `card group relative flex h-full flex-col p-6 rounded-[20px] bg-gradient-to-br ${a.gradient} border border-line shadow-[0_14px_40px_rgba(7,54,74,0.08)] transition-all duration-300 hover:-translate-y-2 hover:shadow-lift`;
+            const cardClasses = `card group relative flex h-full flex-col p-6 rounded-[20px] bg-gradient-to-br ${a.gradient} border border-line shadow-[0_14px_40px_rgba(7,54,74,0.08)] hover-lift hover:shadow-lift`;
 
             return (
               <Reveal key={a.title} delay={i * 80}>
