@@ -20,7 +20,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "ડૉ. મેવાડા શંકરલાલ કરશનદાસ",
         village: "ટાકરવાડા",
         phone: "૯૮૨૫૦ ૬૩૮૫૧",
-        photo: "/images/committee-2025/shankarlal-k-mevada.jpg",
+        photo: "/images/committee-2025/shankarlal-k-mevada-v2.jpg",
       },
       {
         slug: "vinubhai-m-mistry",
@@ -29,7 +29,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મિસ્ત્રી વિનુભાઈ મગનલાલ",
         village: "રસલુપુર",
         phone: "૯૪૨૮૩ ૮૮૯૮૮",
-        photo: "/images/committee-2025/vinubhai-m-mistry.jpg",
+        photo: "/images/committee-2025/vinubhai-m-mistry-v2.jpg",
       },
       {
         slug: "amrutlal-p-mevada",
@@ -38,7 +38,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા અમૃતલાલ પિતાંબરદાસ",
         village: "લક્ષ્મીપુરા",
         phone: "૯૮૨૫૫ ૯૭૧૧૯",
-        photo: "/images/committee-2025/amrutlal-p-mevada.jpg",
+        photo: "/images/committee-2025/amrutlal-p-mevada-v2.jpg",
       },
       {
         slug: "babulal-g-mevada",
@@ -56,7 +56,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા જયંતિલાલ કાળીદાસ",
         village: "ગઠામણ",
         phone: "૯૮૨૫૩ ૦૩૨૪૮",
-        photo: "/images/committee-2025/jayantilal-k-mevada.jpg",
+        photo: "/images/committee-2025/jayantilal-k-mevada-v2.jpg",
       },
       {
         slug: "hiteshkumar-p-mevada",
@@ -65,7 +65,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા હિતેષકુમાર પ્રહલાદભાઈ",
         village: "ટાકરવાડા",
         phone: "૯૭૨૭૭ ૯૫૯૧૮",
-        photo: "/images/committee-2025/hiteshkumar-p-mevada.jpg",
+        photo: "/images/committee-2025/hiteshkumar-p-mevada-v2.jpg",
       },
     ],
   },
@@ -81,7 +81,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા સુરેશભાઈ અમૃતભાઈ",
         village: "છાપી",
         phone: "૯૮૭૯૮ ૨૦૮૦૨",
-        photo: "/images/committee-2025/sureshbhai-a-mevada.jpg",
+        photo: "/images/committee-2025/sureshbhai-a-mevada-v2.jpg",
       },
       {
         slug: "chamanlal-k-mevada",
@@ -90,7 +90,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા ચમનલાલ કેશવલાલ",
         village: "મડાણા",
         phone: "૯૯૦૯૯ ૫૧૧૧૫",
-        photo: "/images/committee-2025/chamanlal-k-mevada.jpg",
+        photo: "/images/committee-2025/chamanlal-k-mevada-v2.jpg",
       },
       {
         slug: "jayantilal-s-mevada",
@@ -99,7 +99,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા જયંતિલાલ શંકરલાલ",
         village: "નેદ્રા",
         phone: "૯૪૨૬૪ ૧૮૩૭૦",
-        photo: "/images/committee-2025/jayantilal-s-mevada.jpg",
+        photo: "/images/committee-2025/jayantilal-s-mevada-v2.jpg",
       },
       {
         slug: "kantibhai-m-mevada",
@@ -108,7 +108,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા કાન્તીભાઈ મણીલાલ",
         village: "વરસડા",
         phone: "૯૮૭૯૭ ૯૧૪૨૫",
-        photo: "/images/committee-2025/kantibhai-m-mevada.jpg",
+        photo: "/images/committee-2025/kantibhai-m-mevada-v2.jpg",
       },
       {
         slug: "kantilal-h-mevada",
@@ -117,7 +117,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા કાન્તીલાલ હીરાલાલ",
         village: "ચડોતર",
         phone: "૯૯૭૯૭ ૮૯૧૨૨",
-        photo: "/images/committee-2025/kantilal-h-mevada.jpg",
+        photo: "/images/committee-2025/kantilal-h-mevada-v2.jpg",
       },
       {
         slug: "narendrakumar-j-mevada",
@@ -126,7 +126,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા નરેન્દ્રકુમાર જયચંદદાસ",
         village: "ટીંબાચુડી",
         phone: "૯૩૨૮૪ ૨૬૩૯૧",
-        photo: "/images/committee-2025/narendrakumar-j-mevada.jpg",
+        photo: "/images/committee-2025/narendrakumar-j-mevada-v2.jpg",
       },
       {
         slug: "natvarbhai-c-mevada",
@@ -135,7 +135,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા નટવરભાઈ ચંદુલાલ",
         village: "બસુ",
         phone: "૯૮૬૯૯ ૦૫૯૧૮",
-        photo: "/images/committee-2025/natvarbhai-c-mevada.jpg",
+        photo: "/images/committee-2025/natvarbhai-c-mevada-v2.jpg",
       },
       {
         slug: "jayantibhai-i-mevada",
@@ -144,7 +144,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા જયંતિભાઈ ઈશ્વરલાલ",
         village: "ધારેવાડા",
         phone: "૯૪૨૯૧ ૨૩૩૨૧",
-        photo: "/images/committee-2025/jayantibhai-i-mevada.jpg",
+        photo: "/images/committee-2025/jayantibhai-i-mevada-v2.jpg",
       },
       {
         slug: "dilipkumar-i-mevada",
@@ -311,7 +311,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા પોપટલાલ હરીલાલ",
         village: "જલોત્રા",
         phone: "૯૯૨૫૯ ૪૯૨૬૧",
-        photo: "/images/committee-2025/popatlal-h-mevada.jpg",
+        photo: "/images/committee-2025/popatlal-h-mevada-v2.jpg",
       },
       {
         slug: "bhikhalal-k-mevada",
@@ -320,7 +320,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા ભીખાલાલ કેશવલાલ",
         village: "વણસોલ",
         phone: "૯૪૨૬૩ ૪૩૭૭૦",
-        photo: "/images/committee-2025/bhikhalal-k-mevada.jpg",
+        photo: "/images/committee-2025/bhikhalal-k-mevada-v2.jpg",
       },
       {
         slug: "chamanlal-n-mevada",
@@ -329,7 +329,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા ચમનલાલ નરભેરામ",
         village: "મેમદપુર",
         phone: "૯૮૨૧૦ ૭૦૧૮૬",
-        photo: "/images/committee-2025/chamanlal-n-mevada.jpg",
+        photo: "/images/committee-2025/chamanlal-n-mevada-v2.jpg",
       },
       {
         slug: "rohitkumar-j-mistry",
@@ -356,7 +356,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા રમણલાલ નારાયણદાસ",
         village: "માહી",
         phone: "૯૩૭૬૯ ૪૩૦૩૦",
-        photo: "/images/committee-2025/ramanlal-n-mevada.jpg",
+        photo: "/images/committee-2025/ramanlal-n-mevada-v2.jpg",
       },
       {
         slug: "dineshbhai-h-mevada",
@@ -426,7 +426,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા સતિષકુમાર પ્રવિણચંદ્ર",
         village: "જુનાડીસા",
         phone: "૯૬૮૭૬ ૫૫૧૭૧",
-        photo: "/images/committee-2025/satishkumar-p-mevada.jpg",
+        photo: "/images/committee-2025/satishkumar-p-mevada-v2.jpg",
       },
       {
         slug: "dineshbhai-i-mevada",
