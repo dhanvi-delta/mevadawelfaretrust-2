@@ -146,17 +146,25 @@ export async function Footer() {
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
-          <p>
-            Developed by{" "}
+          <div className="flex items-center gap-2.5">
+            <span>Developed by</span>
+            {/* Developer logo on a white chip (its grey lettering needs a light ground), with the site's gentle shine */}
             <a
               href={site.developer.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-pale-teal underline underline-offset-2 transition-colors hover:text-white"
+              className="btn-shimmer hover-lift-sm inline-flex items-center rounded-xl bg-white px-3 py-1.5 shadow-[0_4px_18px_rgba(0,0,0,0.28)] ring-1 ring-gold/40 hover:shadow-[0_6px_22px_rgba(213,163,79,0.35)] hover:ring-gold focus-visible:ring-4 focus-visible:ring-warm-gold/60 focus-visible:outline-none"
             >
-              {site.developer.name}
+              <Image
+                src="/images/delta-infosoft-logo.webp"
+                alt={site.developer.name}
+                width={103}
+                height={28}
+                className="h-7 w-auto"
+              />
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
-          </p>
+          </div>
         </div>
       </div>
     </footer>
