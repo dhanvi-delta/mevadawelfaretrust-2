@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AboutPreview } from "@/components/home/AboutPreview";
 import { Activities } from "@/components/home/Activities";
 import { ContactCTA } from "@/components/home/ContactCTA";
+import { DigitalFlow } from "@/components/home/DigitalFlow";
 import { GalleryPreview } from "@/components/home/GalleryPreview";
 import { Hero } from "@/components/home/Hero";
 import { MissionCards } from "@/components/home/MissionCards";
@@ -23,6 +24,7 @@ export default function HomePage() {
       <AboutPreview />
       <MissionCards />
       <Activities />
+      <DigitalFlow />
       <Stats />
       <TrusteesPreview />
       <NoticesPreview />

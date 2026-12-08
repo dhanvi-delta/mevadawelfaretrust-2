@@ -127,8 +127,6 @@ export default function ContactPage() {
               To pay your contribution or update details yourself, use the{" "}
               <a
                 href={site.crmUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="font-bold text-deep-teal underline underline-offset-2 hover:text-teal"
               >
                 Trust CRM portal

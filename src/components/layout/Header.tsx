@@ -54,16 +54,13 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Navigation />
 
-          {/* Existing "Pay Online" link styled as the gold pill button */}
+          {/* "Pay Online": gold pill to the Trust payment portal (same tab; the portal links back) */}
           <a
             href={site.crmUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="btn-shimmer hidden h-10 items-center gap-1.5 rounded-full bg-gold px-5 text-xs font-bold text-navy shadow-[0_4px_16px_rgba(213,163,79,0.4)] hover-lift-sm hover:bg-warm-gold sm:inline-flex"
           >
             <span>Pay Online</span>
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            <span className="sr-only"> (opens the Trust CRM portal in a new tab)</span>
           </a>
 
           <MobileMenu />

@@ -103,8 +103,6 @@ export function ContactCTA() {
               {/* Secondary CTA: Make a Contribution */}
               <a
                 href={site.crmUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gold px-6 py-3.5 text-sm sm:text-[0.95rem] font-bold text-navy shadow-lg shadow-gold/25 hover-lift-sm hover:bg-warm-gold hover:shadow-gold/40 w-full text-center cursor-pointer"
               >
                 <Heart
@@ -112,7 +110,6 @@ export function ContactCTA() {
                   aria-hidden="true"
                 />
                 <span>Make a Contribution</span>
-                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
           </div>

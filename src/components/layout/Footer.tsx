@@ -5,6 +5,7 @@ import { contact, purposeGu, site } from "@/data/content";
 import { footerMemberLinks, footerQuickLinks } from "@/data/navigation";
 import type { NavLink } from "@/types";
 import { cacheLife } from "next/cache";
+import { newTabProps, opensInNewTab } from "@/lib/utils";
 
 async function currentYear() {
   "use cache";
@@ -22,13 +23,12 @@ function FooterLinks({ title, links }: { title: string; links: NavLink[] }) {
             {link.external ? (
               <a
                 href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...newTabProps(link.href)}
                 className="inline-flex items-center gap-1 text-[0.92rem] text-pale-teal/85 transition-colors duration-150 hover:text-white"
               >
                 {link.label}
                 <ArrowUpRight className="size-3.5 text-warm-gold/80" aria-hidden="true" />
-                <span className="sr-only"> (opens in a new tab)</span>
+                {opensInNewTab(link.href) && <span className="sr-only"> (opens in a new tab)</span>}
               </a>
             ) : (
               <Link

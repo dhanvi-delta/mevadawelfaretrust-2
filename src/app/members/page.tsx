@@ -55,8 +55,6 @@ export default function MembersPage() {
               </p>
               <a
                 href={site.crmUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="mt-6 flex flex-col gap-1 rounded-2xl bg-pale-teal/60 p-5 ring-1 ring-teal/20 transition hover:ring-teal/50 hover:bg-pale-teal sm:flex-row sm:items-center sm:justify-between"
               >
                 <span>
@@ -66,7 +64,6 @@ export default function MembersPage() {
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-deep-teal text-white">
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </span>
-                <span className="sr-only"> (opens in a new tab)</span>
               </a>
               <p className="mt-6 text-xs text-muted italic leading-relaxed">{memberUpdateMessageGu.closing}</p>
             </div>

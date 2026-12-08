@@ -132,12 +132,9 @@ export function ContributionLookup({ notices, crmUrl }: Props) {
               )}
               <a
                 href={crmUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="btn-shimmer mt-4 inline-flex h-10 items-center gap-1.5 rounded-full bg-deep-teal px-4 text-xs font-bold text-white shadow-sm hover:bg-navy transition"
               >
                 Pay online on CRM portal <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
           )}

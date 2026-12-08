@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import { ArrowUpRight, ChevronDown, Mail, Menu, Phone, User, X } from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { contact, site } from "@/data/content";
-import { cn } from "@/lib/utils";
+import { cn, newTabProps, opensInNewTab } from "@/lib/utils";
 
 export function MobileMenu() {
   const pathname = usePathname();
@@ -133,9 +133,9 @@ export function MobileMenu() {
                             return (
                               <li key={child.href}>
                                 {child.external ? (
-                                  <a href={child.href} target="_blank" rel="noopener noreferrer" className={cls} onClick={close}>
+                                  <a href={child.href} {...newTabProps(child.href)} className={cls} onClick={close}>
                                     {inner}
-                                    <span className="sr-only"> (opens in a new tab)</span>
+                                    {opensInNewTab(child.href) && <span className="sr-only"> (opens in a new tab)</span>}
                                   </a>
                                 ) : (
                                   <Link href={child.href} className={cls} onClick={close} aria-current={active ? "page" : undefined}>
@@ -155,17 +155,12 @@ export function MobileMenu() {
               <div className="space-y-3 border-t border-line bg-white p-5">
                 <a
                   href={site.crmUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="btn-shimmer flex h-11 items-center justify-center gap-2 rounded-full bg-gold text-sm font-bold text-navy shadow-md transition hover:bg-warm-gold"
                 >
                   Pay contribution online <ArrowUpRight className="size-4" aria-hidden="true" />
-                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 <a
                   href={site.crmUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="flex h-10 items-center justify-center gap-2 rounded-full bg-navy text-xs font-semibold text-white transition hover:bg-deep-teal"
                 >
                   <User className="size-3.5 text-warm-gold" aria-hidden="true" />

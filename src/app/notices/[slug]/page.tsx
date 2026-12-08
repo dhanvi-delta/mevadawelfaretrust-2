@@ -9,7 +9,7 @@ import { PrintButton } from "@/components/shared/PrintButton";
 import { RuleChangeSummaryTable } from "@/components/rules/RuleChangeSummaryTable";
 import { site } from "@/data/content";
 import { getNotice, notices } from "@/data/notices";
-import { asciiToGuDigits, isExternal } from "@/lib/utils";
+import { asciiToGuDigits, isExternal, newTabProps, opensInNewTab } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -34,7 +34,7 @@ function Linkify({ text }: { text: string }) {
     <>
       {parts.map((part, i) =>
         /^https?:\/\//.test(part) ? (
-          <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="font-semibold break-all text-deep-teal underline">
+          <a key={i} href={part} {...newTabProps(part)} className="font-semibold break-all text-deep-teal underline">
             {part}
           </a>
         ) : (
@@ -137,13 +137,12 @@ export default async function NoticePage({ params }: PageProps<"/notices/[slug]"
                 (isExternal(notice.link.href) ? (
                   <a
                     href={notice.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...newTabProps(notice.link.href)}
                     className="btn-shimmer no-print mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-gold px-6 text-xs font-bold text-navy shadow-md hover-lift-sm hover:bg-warm-gold"
                   >
                     <span lang={/[઀-૿]/.test(notice.link.label) ? "gu" : undefined}>{notice.link.label}</span>
                     <ArrowUpRight className="size-4" aria-hidden="true" />
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    {opensInNewTab(notice.link.href) && <span className="sr-only"> (opens in a new tab)</span>}
                   </a>
                 ) : (
                   <Link

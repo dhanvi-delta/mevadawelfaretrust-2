@@ -45,12 +45,9 @@ export default function CollectionCentresPage() {
       >
         <a
           href={site.crmUrl}
-          target="_blank"
-          rel="noopener noreferrer"
           className="btn-shimmer inline-flex h-11 items-center gap-2 rounded-full bg-gold px-5 text-xs font-bold text-navy shadow-md hover-lift-sm hover:bg-warm-gold"
         >
           <span>Collection Chart / Pay online</span> <ArrowUpRight className="size-3.5" aria-hidden="true" />
-          <span className="sr-only"> (opens in a new tab)</span>
         </a>
         <PrintButton label="Print directory" />
       </PageHero>

@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, HandHeart, Laptop, MapPinned, ShieldCheck } f
 import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { site } from "@/data/content";
+import { newTabProps, opensInNewTab } from "@/lib/utils";
 
 const activities = [
   {
@@ -107,9 +108,9 @@ export function Activities() {
             return (
               <Reveal key={a.title} delay={i * 80}>
                 {a.external ? (
-                  <a href={a.href} target="_blank" rel="noopener noreferrer" className={cardClasses}>
+                  <a href={a.href} {...newTabProps(a.href)} className={cardClasses}>
                     {body}
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    {opensInNewTab(a.href) && <span className="sr-only"> (opens in a new tab)</span>}
                   </a>
                 ) : (
                   <Link href={a.href} className={cardClasses}>

@@ -1,3 +1,5 @@
+import { site } from "@/data/content";
+
 /** Join class names, skipping falsy values. */
 export function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
@@ -40,4 +42,25 @@ export function formatINR(amount: number) {
 
 export function isExternal(href: string) {
   return /^https?:\/\//.test(href);
+}
+
+const withoutTrailingSlash = (url: string) => url.replace(/\/+$/, "");
+
+/**
+ * True for links to the Trust's own payment portal (CRM). The portal opens in
+ * the same tab: it carries this site's header and a "Main website" button back
+ * (see portal-theme/), so members never feel they have left the Trust's site.
+ */
+export function isPaymentPortal(href: string) {
+  return withoutTrailingSlash(href).startsWith(withoutTrailingSlash(site.crmUrl));
+}
+
+/** Other websites open in a new tab; this site and the payment portal open in the same one. */
+export function opensInNewTab(href: string) {
+  return isExternal(href) && !isPaymentPortal(href);
+}
+
+/** `target`/`rel` to spread on an <a>: set only for links that open in a new tab. */
+export function newTabProps(href: string) {
+  return opensInNewTab(href) ? ({ target: "_blank", rel: "noopener noreferrer" } as const) : {};
 }

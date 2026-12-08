@@ -65,6 +65,9 @@
   --animate-fade-up: fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.3s ease-out both;
   --animate-shimmer: shimmer 2.5s infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-step-progress: step-progress 4s linear both;
+  --animate-dash-flow: dash-flow 0.9s linear infinite;
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(18px); }
@@ -76,6 +79,17 @@
   }
   @keyframes shimmer {
     100% { transform: translateX(100%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes step-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes dash-flow {
+    to { stroke-dashoffset: -32; }
   }
 }
 

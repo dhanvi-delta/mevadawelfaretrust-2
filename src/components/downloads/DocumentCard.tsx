@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Building2, Download, FileText, Globe, ScrollText } from "lucide-react";
 import type { ResourceDocument } from "@/types";
-import { cn } from "@/lib/utils";
+import { cn, newTabProps, opensInNewTab } from "@/lib/utils";
 
 const kindIcon = {
   page: ScrollText,
@@ -39,9 +39,9 @@ export function DocumentCard({ doc }: { doc: ResourceDocument }) {
 
       <h3 className="mt-5 text-[1.05rem] !leading-snug font-bold text-navy group-hover:text-deep-teal transition-colors">
         {isExternal ? (
-          <a href={doc.href} target="_blank" rel="noopener noreferrer" className={cls}>
+          <a href={doc.href} {...newTabProps(doc.href)} className={cls}>
             {doc.title}
-            <span className="sr-only"> (opens in a new tab)</span>
+            {opensInNewTab(doc.href) && <span className="sr-only"> (opens in a new tab)</span>}
           </a>
         ) : isFile ? (
           <a href={doc.href} download className={cls}>

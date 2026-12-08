@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { cn, isExternal } from "@/lib/utils";
+import { cn, isExternal, newTabProps, opensInNewTab } from "@/lib/utils";
 
 type Variant = "primary" | "secondary" | "ghost" | "accent" | "light" | "outline";
 
@@ -31,7 +31,7 @@ interface ButtonLinkProps {
   className?: string;
   icon?: ReactNode;
   arrow?: boolean;
-  /** Force external behaviour (new tab + ↗ icon) */
+  /** Force external behaviour (↗ icon; new tab unless it is the Trust payment portal) */
   external?: boolean;
   ariaLabel?: string;
 }
@@ -48,6 +48,7 @@ export function ButtonLink({
   ariaLabel,
 }: ButtonLinkProps) {
   const ext = external ?? isExternal(href);
+  const newTab = ext && opensInNewTab(href);
   const sizes = {
     sm: "h-9 px-4 text-xs font-semibold",
     md: "h-11 px-5 text-sm font-semibold",
@@ -70,7 +71,7 @@ export function ButtonLink({
       ) : arrow ? (
         <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
       ) : null}
-      {ext && <span className="sr-only"> (opens in a new tab)</span>}
+      {newTab && <span className="sr-only"> (opens in a new tab)</span>}
     </>
   );
 
@@ -80,7 +81,7 @@ export function ButtonLink({
         href={href}
         className={classes}
         aria-label={ariaLabel}
-        {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...(ext ? newTabProps(href) : {})}
       >
         {content}
       </a>
