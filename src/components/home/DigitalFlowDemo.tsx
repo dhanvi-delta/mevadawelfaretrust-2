@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useReducer, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import {
   BatteryFull,
+  Check,
   ChevronLeft,
   ChevronRight,
   CircleCheck,
@@ -173,7 +174,6 @@ export function DigitalFlowDemo({ sample }: { sample: FlowSample }) {
   const [onScreen, setOnScreen] = useState(false);
   const [seen, setSeen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const phoneRef = useRef<HTMLDivElement>(null);
 
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -250,15 +250,6 @@ export function DigitalFlowDemo({ sample }: { sample: FlowSample }) {
 
   const go = (index: number) => dispatch({ type: "go", index });
 
-  /** From the step list: on small screens the phone sits above the list, so bring it back into view. */
-  const pickFromList = (index: number) => {
-    go(index);
-    const phone = phoneRef.current?.getBoundingClientRect();
-    if (phone && phone.bottom < 80) {
-      rootRef.current?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-    }
-  };
-
   let beatIndex = 0;
   plan.beats.forEach((b, i) => {
     if (state.t >= b.at) beatIndex = i;
@@ -267,20 +258,22 @@ export function DigitalFlowDemo({ sample }: { sample: FlowSample }) {
   const beat = plan.beats[beatIndex];
   const progress = reducedMotion ? 1 : Math.min(1, state.t / plan.duration);
   const isLast = state.active === STEP_COUNT - 1;
+  const StepIcon = step.icon;
 
   const entrance = (animation: string, delay = 0) => ({
     className: seen ? animation : "opacity-0",
     style: { animationDelay: `${delay}ms` } as CSSProperties,
   });
+  const guideEntrance = entrance("animate-fade-up", 150);
 
   return (
     <div
       ref={rootRef}
       id={PAY_STEPS_ID}
-      className="mt-12 grid gap-8 lg:mt-14 xl:grid-cols-[minmax(0,1fr)_38rem] xl:grid-rows-[auto_1fr] xl:gap-x-12 xl:gap-y-6"
+      className="mt-12 grid items-center gap-10 lg:mt-16 xl:grid-cols-[minmax(0,1fr)_45rem] xl:gap-10"
     >
       {/* ── Phone and the Trust systems it talks to (illustration) ── */}
-      <div aria-hidden="true" className="xl:sticky xl:top-28 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:self-start">
+      <div aria-hidden="true" className="xl:order-2">
         <FlowDiagram
           stepId={step.id}
           t={t}
@@ -289,35 +282,33 @@ export function DigitalFlowDemo({ sample }: { sample: FlowSample }) {
           plan={plan}
           reducedMotion={reducedMotion}
           entrance={entrance}
-          phoneRef={phoneRef}
         />
       </div>
 
-      {/* ── Guide: what to do now, and the controls ── */}
+      {/* ── Guide: the current step, what to do now, and the controls ── */}
       <div
         className={cn(
-          "relative mx-auto w-full max-w-2xl overflow-hidden rounded-[28px] bg-white/[0.06] p-5 ring-1 ring-white/12 backdrop-blur sm:p-6 xl:col-start-1 xl:row-start-1 xl:max-w-none",
-          entrance("animate-fade-up", 150).className,
+          "relative mx-auto w-full max-w-3xl overflow-hidden rounded-[30px] bg-gradient-to-b from-white/[0.1] to-white/[0.04] p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.65)] ring-1 ring-white/15 backdrop-blur sm:p-8 xl:order-1 xl:max-w-none",
+          guideEntrance.className,
         )}
-        style={entrance("animate-fade-up", 150).style}
+        style={guideEntrance.style}
       >
-        <div aria-hidden="true" className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full bg-bright-teal/15 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-bright-teal/15 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 size-56 rounded-full bg-gold/10 blur-3xl" />
 
+        {/* Step counter and play state */}
         <div className="relative flex flex-wrap items-center justify-between gap-3">
-          <p className="inline-flex items-baseline gap-2 rounded-full bg-gold/15 px-3.5 py-1.5 ring-1 ring-gold/35">
-            <span lang="gu" className="text-base leading-none font-bold text-warm-gold">
+          <p className="inline-flex items-baseline gap-2 rounded-full bg-gold/15 px-4 py-2 ring-1 ring-gold/35">
+            <span lang="gu" className="text-lg leading-none font-bold text-warm-gold">
               પગલું {gu(state.active + 1)} / {gu(STEP_COUNT)}
             </span>
-            <span className="text-xs leading-none font-semibold text-warm-gold/75">
+            <span className="text-sm leading-none font-semibold text-warm-gold/75">
               Step {state.active + 1} of {STEP_COUNT}
             </span>
           </p>
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-pale-teal/70">
+          <p className="inline-flex items-center gap-2 text-sm font-semibold text-pale-teal/75">
             <span
-              className={cn(
-                "size-2 rounded-full",
-                running ? "animate-pulse bg-bright-teal" : "bg-pale-teal/40",
-              )}
+              className={cn("size-2.5 rounded-full", running ? "animate-pulse bg-bright-teal" : "bg-pale-teal/40")}
               aria-hidden="true"
             />
             {playingAll ? (
@@ -332,68 +323,116 @@ export function DigitalFlowDemo({ sample }: { sample: FlowSample }) {
           </p>
         </div>
 
-        <div className="relative mt-4 min-h-[7.5rem]">
-          <p className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-bright-teal uppercase">
-            <Hand className="size-4" aria-hidden="true" />
-            <span lang="gu" className="tracking-normal normal-case">
-              હવે શું કરવું?
+        {/* The current step */}
+        <div key={step.id} className="relative mt-6 animate-fade-up">
+          <div className="flex items-center gap-4">
+            <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-bright-teal via-teal to-deep-teal text-white shadow-[0_12px_32px_rgba(24,183,176,0.35)]">
+              <StepIcon className="size-8" aria-hidden="true" />
             </span>
-            <span>· What to do now</span>
+            <div className="min-w-0">
+              <h3 lang="gu" className="text-[1.85rem] leading-tight font-extrabold text-white sm:text-[2.2rem]">
+                {step.titleGu}
+              </h3>
+              <p className="text-lg font-semibold text-bright-teal">{step.title}</p>
+            </div>
+          </div>
+          <p lang="gu" className="mt-4 text-lg leading-relaxed text-pale-teal sm:text-[1.2rem]">
+            {step.textGu}
+          </p>
+          <p className="mt-1 text-base leading-relaxed text-pale-teal/65">{step.text}</p>
+        </div>
+
+        {/* What to do now */}
+        <div className="relative mt-6 rounded-2xl bg-[#04283a]/70 p-5 ring-1 ring-warm-gold/30 sm:p-6">
+          <p className="inline-flex items-center gap-2 text-sm font-bold text-warm-gold">
+            <Hand className="size-5" aria-hidden="true" />
+            <span lang="gu">હવે શું કરવું?</span>
+            <span className="text-xs tracking-[0.12em] text-warm-gold/75 uppercase">· What to do now</span>
           </p>
 
           {reducedMotion ? (
-            <ol className="mt-2 space-y-2">
+            <ol className="mt-3 space-y-3">
               {plan.beats.map((b, i) => (
                 <li key={b.at} className="flex gap-3">
-                  <span lang="gu" className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-white/10 text-sm font-bold text-warm-gold">
+                  <span
+                    lang="gu"
+                    className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-white/10 text-base font-bold text-warm-gold"
+                  >
                     {gu(i + 1)}
                   </span>
                   <span>
-                    <span lang="gu" className="block text-lg leading-snug font-bold text-white">
+                    <span lang="gu" className="block text-xl leading-snug font-bold text-white">
                       {b.gu}
                     </span>
-                    <span className="block text-sm text-pale-teal/70">{b.en}</span>
+                    <span className="block text-base text-pale-teal/70">{b.en}</span>
                   </span>
                 </li>
               ))}
             </ol>
           ) : (
-            <div key={`${step.id}-${beatIndex}`} className="mt-1.5 animate-fade-up">
-              <p lang="gu" className="text-[1.5rem] leading-snug font-bold text-white sm:text-[1.7rem]">
-                {beat.gu}
-              </p>
-              <p className="mt-0.5 text-base text-pale-teal/75 sm:text-lg">{beat.en}</p>
-            </div>
-          )}
-
-          {!reducedMotion && (
-            <div className="mt-3 flex gap-1.5" aria-hidden="true">
-              {plan.beats.map((b, i) => (
-                <span
-                  key={b.at}
-                  className={cn(
-                    "h-1.5 rounded-full transition-all duration-500",
-                    i === beatIndex ? "w-6 bg-warm-gold" : i < beatIndex ? "w-1.5 bg-warm-gold/60" : "w-1.5 bg-white/20",
-                  )}
-                />
-              ))}
-            </div>
+            <>
+              <div key={`${step.id}-${beatIndex}`} className="mt-2 min-h-[6.5rem] animate-fade-up">
+                <p lang="gu" className="text-[1.6rem] leading-snug font-bold text-white sm:text-[1.9rem]">
+                  {beat.gu}
+                </p>
+                <p className="mt-1 text-lg text-pale-teal/75">{beat.en}</p>
+              </div>
+              <div className="mt-3 flex gap-1.5" aria-hidden="true">
+                {plan.beats.map((b, i) => (
+                  <span
+                    key={b.at}
+                    className={cn(
+                      "h-1.5 rounded-full transition-all duration-500",
+                      i === beatIndex ? "w-7 bg-warm-gold" : i < beatIndex ? "w-1.5 bg-warm-gold/60" : "w-1.5 bg-white/20",
+                    )}
+                  />
+                ))}
+              </div>
+            </>
           )}
         </div>
 
-        {/* Progress through all five steps */}
-        <div className="relative mt-5 grid grid-cols-5 gap-1.5" aria-hidden="true">
-          {flowSteps.map((s, i) => (
-            <span key={s.id} className="h-2 overflow-hidden rounded-full bg-white/12">
-              <span
-                className={cn(
-                  "block h-full rounded-full bg-gradient-to-r from-bright-teal to-warm-gold",
-                  i === state.active && !reducedMotion ? "transition-[width] duration-100 ease-linear" : "transition-[width] duration-500",
-                )}
-                style={{ width: `${i < state.active ? 100 : i === state.active ? progress * 100 : 0}%` }}
-              />
-            </span>
-          ))}
+        {/* Steps 1–5: progress, and a quick way to jump to a step */}
+        <div className="relative mt-6 grid grid-cols-5 gap-2">
+          {flowSteps.map((s, i) => {
+            const isActive = i === state.active;
+            const isDone = i < state.active;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => go(i)}
+                aria-current={isActive ? "step" : undefined}
+                aria-label={`પગલું ${gu(i + 1)}: ${s.titleGu} — Step ${i + 1}: ${s.title}`}
+                title={`${s.titleGu} · ${s.title}`}
+                className="group flex flex-col items-center gap-2 rounded-xl pt-1 pb-1.5"
+              >
+                <span aria-hidden="true" className="block h-1.5 w-full overflow-hidden rounded-full bg-white/12">
+                  <span
+                    className={cn(
+                      "block h-full rounded-full bg-gradient-to-r from-bright-teal to-warm-gold",
+                      isActive && !reducedMotion ? "transition-[width] duration-100 ease-linear" : "transition-[width] duration-500",
+                    )}
+                    style={{ width: `${isDone ? 100 : isActive ? progress * 100 : 0}%` }}
+                  />
+                </span>
+                <span
+                  aria-hidden="true"
+                  lang="gu"
+                  className={cn(
+                    "grid size-10 place-items-center rounded-full text-base leading-none font-bold transition-all duration-300",
+                    isActive
+                      ? "bg-gradient-to-br from-bright-teal to-deep-teal text-white shadow-[0_0_0_5px_rgba(24,183,176,0.18)]"
+                      : isDone
+                        ? "bg-bright-teal/20 text-bright-teal"
+                        : "bg-white/[0.07] text-pale-teal/60 group-hover:bg-white/15 group-hover:text-white",
+                  )}
+                >
+                  {isDone ? <Check className="size-5" /> : gu(i + 1)}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         <div className="relative mt-5 grid grid-cols-3 gap-2.5 sm:gap-3">
@@ -402,7 +441,7 @@ export function DigitalFlowDemo({ sample }: { sample: FlowSample }) {
             disabled={state.active === 0}
             gu="પાછળ"
             en="Back"
-            icon={<ChevronLeft className="size-5" aria-hidden="true" />}
+            icon={<ChevronLeft className="size-6" aria-hidden="true" />}
           />
           <ControlButton
             primary
@@ -410,7 +449,7 @@ export function DigitalFlowDemo({ sample }: { sample: FlowSample }) {
             gu={playingAll ? "થોભો" : "ચલાવો"}
             en={playingAll ? "Pause" : "Play"}
             icon={
-              playingAll ? <Pause className="size-5" aria-hidden="true" /> : <Play className="size-5" aria-hidden="true" />
+              playingAll ? <Pause className="size-6" aria-hidden="true" /> : <Play className="size-6" aria-hidden="true" />
             }
           />
           <ControlButton
@@ -418,7 +457,7 @@ export function DigitalFlowDemo({ sample }: { sample: FlowSample }) {
             gu={isLast ? "ફરી જુઓ" : "આગળ"}
             en={isLast ? "Watch again" : "Next"}
             icon={
-              isLast ? <RotateCcw className="size-5" aria-hidden="true" /> : <ChevronRight className="size-5" aria-hidden="true" />
+              isLast ? <RotateCcw className="size-6" aria-hidden="true" /> : <ChevronRight className="size-6" aria-hidden="true" />
             }
             iconAfter={!isLast}
           />
@@ -428,96 +467,6 @@ export function DigitalFlowDemo({ sample }: { sample: FlowSample }) {
         <p className="sr-only" aria-live="polite">
           {auto ? "" : `પગલું ${gu(state.active + 1)} / ${gu(STEP_COUNT)}: ${step.titleGu}. Step ${state.active + 1} of ${STEP_COUNT}: ${step.title}.`}
         </p>
-      </div>
-
-      {/* ── The five steps ── */}
-      <div className="mx-auto w-full max-w-2xl xl:col-start-1 xl:row-start-2 xl:max-w-none">
-        <ol aria-label="ઓનલાઇન ફાળો ભરવાનાં પગલાં — Steps to pay online" className="space-y-2">
-          {flowSteps.map((s, i) => {
-            const isActive = i === state.active;
-            const isDone = i < state.active;
-            const Icon = s.icon;
-            return (
-              <li
-                key={s.id}
-                className={cn("relative", entrance("animate-fade-up", 250 + i * 90).className)}
-                style={entrance("animate-fade-up", 250 + i * 90).style}
-              >
-                {/* Line down to the next step, filled once this step is done */}
-                {i < STEP_COUNT - 1 && (
-                  <span aria-hidden="true" className="absolute top-[3.875rem] -bottom-[1.375rem] left-[2.3rem] w-0.5 overflow-hidden rounded-full bg-white/12">
-                    <span
-                      className={cn(
-                        "block h-full origin-top bg-gradient-to-b from-bright-teal to-warm-gold transition-transform duration-700 ease-out",
-                        isDone ? "scale-y-100" : "scale-y-0",
-                      )}
-                    />
-                  </span>
-                )}
-                <button
-                  type="button"
-                  onClick={() => pickFromList(i)}
-                  aria-current={isActive ? "step" : undefined}
-                  className={cn(
-                    "relative flex w-full items-start gap-4 rounded-2xl p-3.5 text-left transition-colors duration-300",
-                    isActive ? "bg-white/[0.09] ring-1 ring-white/20" : "hover:bg-white/[0.05]",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "relative z-10 grid size-12 shrink-0 place-items-center rounded-full transition-all duration-500",
-                      isActive
-                        ? "bg-gradient-to-br from-bright-teal via-teal to-deep-teal text-white shadow-[0_0_0_6px_rgba(24,183,176,0.16),0_8px_24px_rgba(24,183,176,0.4)]"
-                        : isDone
-                          ? "bg-[#0d4a5c] text-bright-teal ring-1 ring-bright-teal/45"
-                          : "bg-[#0b3f53] text-pale-teal/70 ring-1 ring-white/15",
-                    )}
-                  >
-                    {isActive && !reducedMotion && (
-                      <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-bright-teal/25 [animation-duration:2.2s]" />
-                    )}
-                    {isDone ? <CircleCheck className="relative size-6" aria-hidden="true" /> : <Icon className="relative size-6" aria-hidden="true" />}
-                  </span>
-
-                  <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-baseline gap-x-2 text-xs font-bold text-warm-gold">
-                      <span lang="gu" className="leading-normal">
-                        પગલું {gu(i + 1)}
-                      </span>
-                      <span className="text-warm-gold/70">Step {i + 1}</span>
-                      {isDone && (
-                        <span className="rounded-full bg-bright-teal/15 px-2 py-0.5 text-[0.68rem] text-bright-teal">
-                          <span lang="gu">થઈ ગયું</span> · Done
-                        </span>
-                      )}
-                    </span>
-                    <span
-                      lang="gu"
-                      className={cn("block text-lg leading-snug font-bold sm:text-xl", isActive ? "text-white" : "text-pale-teal/90")}
-                    >
-                      {s.titleGu}
-                    </span>
-                    <span className="block text-sm font-semibold text-pale-teal/65">{s.title}</span>
-                    {/* The description opens for the current step only */}
-                    <span
-                      className={cn(
-                        "grid transition-[grid-template-rows,opacity] duration-500",
-                        isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-                      )}
-                    >
-                      <span className="overflow-hidden">
-                        <span lang="gu" className="block pt-2 text-base leading-relaxed text-pale-teal">
-                          {s.textGu}
-                        </span>
-                        <span className="block pt-0.5 text-sm leading-relaxed text-pale-teal/65">{s.text}</span>
-                      </span>
-                    </span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
       </div>
     </div>
   );
@@ -566,18 +515,18 @@ function ControlButton({
 
 /* ------------------------------------------------------------------
    Diagram: the phone on the left, the Trust systems on the right.
-   A fixed 608 × 528 canvas from the md breakpoint (where it fits), so
+   A fixed 720 × 592 canvas from the md breakpoint (where it fits), so
    the SVG connectors use the same pixel coordinates as the boxes.
    Below md only the phone shows, with a chip naming the system.
 ------------------------------------------------------------------- */
 
-const PHONE_X = 284;
-const NODE_X = 384;
+const PHONE_X = 316;
+const NODE_X = 464;
 const nodeOrder: FlowNodeId[] = ["crm", "notices", "payment"];
-const nodeY: Record<FlowNodeId, number> = { crm: 96, notices: 264, payment: 432 };
-const portY: Record<FlowNodeId, number> = { crm: 196, notices: 264, payment: 332 };
+const nodeY: Record<FlowNodeId, number> = { crm: 110, notices: 296, payment: 482 };
+const portY: Record<FlowNodeId, number> = { crm: 220, notices: 296, payment: 372 };
 const connector = (id: FlowNodeId) =>
-  `M${PHONE_X} ${portY[id]} C ${PHONE_X + 58} ${portY[id]}, ${NODE_X - 58} ${nodeY[id]}, ${NODE_X} ${nodeY[id]}`;
+  `M${PHONE_X} ${portY[id]} C ${PHONE_X + 64} ${portY[id]}, ${NODE_X - 64} ${nodeY[id]}, ${NODE_X} ${nodeY[id]}`;
 
 function FlowDiagram({
   stepId,
@@ -587,7 +536,6 @@ function FlowDiagram({
   plan,
   reducedMotion,
   entrance,
-  phoneRef,
 }: {
   stepId: FlowStepId;
   t: number;
@@ -596,18 +544,19 @@ function FlowDiagram({
   plan: StepTimeline;
   reducedMotion: boolean;
   entrance: (animation: string, delay?: number) => { className: string; style: CSSProperties };
-  phoneRef: React.RefObject<HTMLDivElement | null>;
 }) {
   const activeNode = flowSteps[active].node;
   const sent = t >= plan.send;
   const received = t >= plan.send + 900;
   const ActiveIcon = flowNodes[activeNode].icon;
+  const labelEntrance = entrance("animate-fade-in", 450);
+  const phoneEntrance = entrance("animate-rise-in", 0);
 
   return (
     <>
-      <div className="relative mx-auto h-[33rem] w-full max-w-[38rem]">
+      <div className="relative mx-auto h-[37rem] w-full max-w-[45rem]">
         {/* Connectors */}
-        <svg className="absolute inset-0 hidden h-full w-full md:block" viewBox="0 0 608 528" fill="none">
+        <svg className="absolute inset-0 hidden h-full w-full md:block" viewBox="0 0 720 592" fill="none">
           <defs>
             <linearGradient id="flow-gradient" x1={PHONE_X} y1="0" x2={NODE_X} y2="0" gradientUnits="userSpaceOnUse">
               <stop stopColor="#18b7b0" />
@@ -632,7 +581,7 @@ function FlowDiagram({
                   <path
                     d={connector(id)}
                     stroke="url(#flow-gradient)"
-                    strokeWidth="2.5"
+                    strokeWidth="3"
                     strokeDasharray="10 6"
                     strokeLinecap="round"
                     className={cn("transition-opacity duration-500", flowing ? "animate-dash-flow" : "opacity-35")}
@@ -640,7 +589,7 @@ function FlowDiagram({
                   />
                 )}
                 {flowing && !reducedMotion && (
-                  <circle r="5.5" fill="#e9bc70" filter="url(#flow-glow)">
+                  <circle r="6" fill="#e9bc70" filter="url(#flow-glow)">
                     <animateMotion
                       dur="1.3s"
                       repeatCount="indefinite"
@@ -651,8 +600,8 @@ function FlowDiagram({
                     />
                   </circle>
                 )}
-                <circle cx={PHONE_X} cy={portY[id]} r="4" fill={on ? "#18b7b0" : "rgba(255,255,255,0.22)"} />
-                <circle cx={NODE_X} cy={nodeY[id]} r="4" fill={on ? "#e9bc70" : "rgba(255,255,255,0.22)"} />
+                <circle cx={PHONE_X} cy={portY[id]} r="4.5" fill={on ? "#18b7b0" : "rgba(255,255,255,0.22)"} />
+                <circle cx={NODE_X} cy={nodeY[id]} r="4.5" fill={on ? "#e9bc70" : "rgba(255,255,255,0.22)"} />
               </g>
             );
           })}
@@ -661,12 +610,12 @@ function FlowDiagram({
         {/* Trust systems */}
         <p
           className={cn(
-            "absolute top-5 right-0 hidden w-56 text-center text-[0.68rem] font-bold tracking-[0.14em] text-pale-teal/55 uppercase md:block",
-            entrance("animate-fade-in", 450).className,
+            "absolute top-6 right-0 hidden w-64 text-center text-xs font-bold tracking-[0.14em] text-pale-teal/60 uppercase md:block",
+            labelEntrance.className,
           )}
-          style={entrance("animate-fade-in", 450).style}
+          style={labelEntrance.style}
         >
-          <span lang="gu" className="tracking-normal normal-case">
+          <span lang="gu" className="text-sm tracking-normal normal-case">
             ટ્રસ્ટની સિસ્ટમ
           </span>{" "}
           · Trust systems
@@ -677,35 +626,35 @@ function FlowDiagram({
           const on = id === activeNode;
           const { className, style } = entrance("animate-slide-left", 550 + i * 140);
           return (
-            <div key={id} className={cn("absolute right-0 hidden w-56 md:block", className)} style={{ ...style, top: nodeY[id] - 32 }}>
+            <div key={id} className={cn("absolute right-0 hidden w-64 md:block", className)} style={{ ...style, top: nodeY[id] - 38 }}>
               <div
                 className={cn(
-                  "relative flex h-16 items-center gap-3 rounded-2xl px-3 backdrop-blur transition-all duration-500",
+                  "relative flex h-[4.75rem] items-center gap-3.5 rounded-[1.25rem] px-4 backdrop-blur transition-all duration-500",
                   on
-                    ? "scale-[1.04] bg-teal/25 shadow-[0_0_36px_rgba(24,183,176,0.38)] ring-1 ring-bright-teal/65"
+                    ? "scale-[1.04] bg-teal/25 shadow-[0_0_40px_rgba(24,183,176,0.4)] ring-1 ring-bright-teal/65"
                     : "bg-white/[0.05] ring-1 ring-white/12",
                 )}
               >
                 <span
                   className={cn(
-                    "relative grid size-10 shrink-0 place-items-center rounded-xl transition-colors duration-500",
+                    "relative grid size-12 shrink-0 place-items-center rounded-2xl transition-colors duration-500",
                     on ? "bg-gradient-to-br from-bright-teal to-teal text-white" : "bg-white/10 text-pale-teal/70",
                   )}
                 >
-                  <Icon className="size-5" />
-                  {on && sent && !received && <span className="absolute -top-1 -right-1 size-3 animate-ping rounded-full bg-warm-gold" />}
+                  <Icon className="size-6" />
+                  {on && sent && !received && <span className="absolute -top-1 -right-1 size-3.5 animate-ping rounded-full bg-warm-gold" />}
                 </span>
                 <span className="min-w-0 leading-tight">
-                  <span lang="gu" className={cn("block text-[0.95rem] leading-snug font-bold", on ? "text-white" : "text-pale-teal/85")}>
+                  <span lang="gu" className={cn("block text-[1.15rem] leading-snug font-bold", on ? "text-white" : "text-pale-teal/85")}>
                     {node.titleGu}
                   </span>
-                  <span className="block text-[0.7rem] whitespace-nowrap text-pale-teal/60">
+                  <span className="block text-[0.8rem] whitespace-nowrap text-pale-teal/65">
                     <span lang="gu">{node.detailGu}</span> · {node.detail}
                   </span>
                 </span>
                 {on && received && (
-                  <span className="absolute -top-2 -right-2 grid size-6 animate-pop-in place-items-center rounded-full bg-emerald-500 text-white shadow-[0_0_0_3px_#06314a]">
-                    <CircleCheck className="size-4" />
+                  <span className="absolute -top-2.5 -right-2.5 grid size-7 animate-pop-in place-items-center rounded-full bg-emerald-500 text-white shadow-[0_0_0_3px_#06314a]">
+                    <CircleCheck className="size-[1.1rem]" />
                   </span>
                 )}
               </div>
@@ -713,60 +662,58 @@ function FlowDiagram({
           );
         })}
 
-        {/* Phone */}
+        {/* Phone: drawn at 256 × 512 and zoomed to 288 × 576, so every screen grows evenly */}
         <div
-          ref={phoneRef}
-          className={cn(
-            "absolute top-2 left-1/2 h-[32rem] w-64 -translate-x-1/2 md:left-6 md:translate-x-0",
-            entrance("animate-rise-in", 0).className,
-          )}
-          style={entrance("animate-rise-in", 0).style}
+          className={cn("absolute top-2 left-1/2 -translate-x-1/2 md:left-6 md:translate-x-0", phoneEntrance.className)}
+          style={phoneEntrance.style}
         >
-          <div className="h-full animate-soft-float">
-            <div className="absolute -inset-6 rounded-[3rem] bg-bright-teal/20 blur-2xl" />
-            <div className="relative h-full rounded-[2.7rem] bg-[#06202c] p-[7px] shadow-[0_30px_60px_rgba(0,0,0,0.45)] ring-1 ring-white/15">
-              <div className="relative flex h-full flex-col overflow-hidden rounded-[2.25rem] bg-ivory">
-                {/* Notch + status bar */}
-                <div className="absolute top-2 left-1/2 z-30 h-5 w-20 -translate-x-1/2 rounded-full bg-[#06202c]" />
-                <div className="flex items-center justify-between bg-navy px-5 pt-2.5 pb-1 text-[0.6rem] font-semibold text-white">
-                  <span>10:30</span>
-                  <span className="flex items-center gap-1">
-                    <Signal className="size-2.5" />
-                    <Wifi className="size-2.5" />
-                    <BatteryFull className="size-3" />
-                  </span>
-                </div>
-                {/* App bar */}
-                <div className="flex items-center gap-2 bg-gradient-to-r from-navy to-deep-teal px-3.5 pt-2 pb-3">
-                  <span className="grid size-8 place-items-center rounded-full bg-white p-0.5">
-                    <Image src="/logo/logo.png" alt="" width={28} height={28} className="size-7 rounded-full object-contain" />
-                  </span>
-                  <span className="leading-tight">
-                    <span lang="gu" className="block text-[0.78rem] leading-tight font-bold text-white">
-                      મેવાડા વેલફેર ટ્રસ્ટ
+          <div className="h-[32rem] w-64 [zoom:1.125]">
+            <div className="h-full animate-soft-float">
+              <div className="absolute -inset-6 rounded-[3rem] bg-bright-teal/20 blur-2xl" />
+              <div className="relative h-full rounded-[2.7rem] bg-[#06202c] p-[7px] shadow-[0_30px_60px_rgba(0,0,0,0.45)] ring-1 ring-white/15">
+                <div className="relative flex h-full flex-col overflow-hidden rounded-[2.25rem] bg-ivory">
+                  {/* Notch + status bar */}
+                  <div className="absolute top-2 left-1/2 z-30 h-5 w-20 -translate-x-1/2 rounded-full bg-[#06202c]" />
+                  <div className="flex items-center justify-between bg-navy px-5 pt-2.5 pb-1 text-[0.6rem] font-semibold text-white">
+                    <span>10:30</span>
+                    <span className="flex items-center gap-1">
+                      <Signal className="size-2.5" />
+                      <Wifi className="size-2.5" />
+                      <BatteryFull className="size-3" />
                     </span>
-                    <span className="block text-[0.58rem] font-medium text-pale-teal/80">Member CRM</span>
-                  </span>
-                </div>
+                  </div>
+                  {/* App bar */}
+                  <div className="flex items-center gap-2 bg-gradient-to-r from-navy to-deep-teal px-3.5 pt-2 pb-3">
+                    <span className="grid size-8 place-items-center rounded-full bg-white p-0.5">
+                      <Image src="/logo/logo.png" alt="" width={28} height={28} className="size-7 rounded-full object-contain" />
+                    </span>
+                    <span className="leading-tight">
+                      <span lang="gu" className="block text-[0.78rem] leading-tight font-bold text-white">
+                        મેવાડા વેલફેર ટ્રસ્ટ
+                      </span>
+                      <span className="block text-[0.58rem] font-medium text-pale-teal/80">Member CRM</span>
+                    </span>
+                  </div>
 
-                {/* Screen for the current step */}
-                <div key={stepId} className="relative flex-1 animate-screen-in overflow-hidden px-3.5 pt-3">
-                  <PhoneScreen id={stepId} t={t} sample={sample} />
-                </div>
+                  {/* Screen for the current step */}
+                  <div key={stepId} className="relative flex-1 animate-screen-in overflow-hidden px-3.5 pt-3">
+                    <PhoneScreen id={stepId} t={t} sample={sample} />
+                  </div>
 
-                {/* Footer: sample label + step dots */}
-                <div className="flex items-center justify-between px-4 pt-2 pb-4">
-                  <span className="rounded-full bg-pale-cream px-2 py-0.5 text-[0.58rem] font-bold text-saffron-700">
-                    <span lang="gu">નમૂના સ્ક્રીન</span> · Sample
-                  </span>
-                  <span className="flex gap-1">
-                    {flowSteps.map((s, i) => (
-                      <span
-                        key={s.id}
-                        className={cn("h-1.5 rounded-full transition-all duration-500", i === active ? "w-4 bg-teal" : "w-1.5 bg-line")}
-                      />
-                    ))}
-                  </span>
+                  {/* Footer: sample label + step dots */}
+                  <div className="flex items-center justify-between px-4 pt-2 pb-4">
+                    <span className="rounded-full bg-pale-cream px-2 py-0.5 text-[0.58rem] font-bold text-saffron-700">
+                      <span lang="gu">નમૂના સ્ક્રીન</span> · Sample
+                    </span>
+                    <span className="flex gap-1">
+                      {flowSteps.map((s, i) => (
+                        <span
+                          key={s.id}
+                          className={cn("h-1.5 rounded-full transition-all duration-500", i === active ? "w-4 bg-teal" : "w-1.5 bg-line")}
+                        />
+                      ))}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -776,20 +723,20 @@ function FlowDiagram({
 
       {/* Small screens: which Trust system this step talks to */}
       <div className="mt-3 flex justify-center md:hidden">
-        <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-4 py-2 ring-1 ring-white/15">
-          <span className="text-xs text-pale-teal/70">
-            <span lang="gu">{plan.fromSystem ? "માહિતી અહીંથી" : "માહિતી જાય છે"}</span>
+        <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-4 py-2.5 ring-1 ring-white/15">
+          <span lang="gu" className="text-sm text-pale-teal/75">
+            {plan.fromSystem ? "માહિતી અહીંથી" : "માહિતી જાય છે"}
           </span>
-          <span className={cn("grid size-6 place-items-center rounded-full", sent ? "bg-bright-teal text-white" : "bg-white/10 text-pale-teal")}>
-            <ActiveIcon className="size-3.5" />
+          <span className={cn("grid size-7 place-items-center rounded-full", sent ? "bg-bright-teal text-white" : "bg-white/10 text-pale-teal")}>
+            <ActiveIcon className="size-4" />
           </span>
-          <span lang="gu" className="text-sm font-bold text-white">
+          <span lang="gu" className="text-base font-bold text-white">
             {flowNodes[activeNode].titleGu}
           </span>
           {received ? (
-            <CircleCheck className="size-4 animate-pop-in text-emerald-400" />
+            <CircleCheck className="size-5 animate-pop-in text-emerald-400" />
           ) : (
-            sent && <span className="size-2 animate-ping rounded-full bg-warm-gold" />
+            sent && <span className="size-2.5 animate-ping rounded-full bg-warm-gold" />
           )}
         </span>
       </div>
