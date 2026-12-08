@@ -515,18 +515,18 @@ function ControlButton({
 
 /* ------------------------------------------------------------------
    Diagram: the phone on the left, the Trust systems on the right.
-   A fixed 720 × 592 canvas from the md breakpoint (where it fits), so
+   A fixed 720 × 688 canvas from the md breakpoint (where it fits), so
    the SVG connectors use the same pixel coordinates as the boxes.
    Below md only the phone shows, with a chip naming the system.
 ------------------------------------------------------------------- */
 
-const PHONE_X = 316;
-const NODE_X = 464;
+const PHONE_X = 348;
+const NODE_X = 480;
 const nodeOrder: FlowNodeId[] = ["crm", "notices", "payment"];
-const nodeY: Record<FlowNodeId, number> = { crm: 110, notices: 296, payment: 482 };
-const portY: Record<FlowNodeId, number> = { crm: 220, notices: 296, payment: 372 };
+const nodeY: Record<FlowNodeId, number> = { crm: 130, notices: 344, payment: 558 };
+const portY: Record<FlowNodeId, number> = { crm: 260, notices: 344, payment: 428 };
 const connector = (id: FlowNodeId) =>
-  `M${PHONE_X} ${portY[id]} C ${PHONE_X + 64} ${portY[id]}, ${NODE_X - 64} ${nodeY[id]}, ${NODE_X} ${nodeY[id]}`;
+  `M${PHONE_X} ${portY[id]} C ${PHONE_X + 56} ${portY[id]}, ${NODE_X - 56} ${nodeY[id]}, ${NODE_X} ${nodeY[id]}`;
 
 function FlowDiagram({
   stepId,
@@ -551,12 +551,17 @@ function FlowDiagram({
   const ActiveIcon = flowNodes[activeNode].icon;
   const labelEntrance = entrance("animate-fade-in", 450);
   const phoneEntrance = entrance("animate-rise-in", 0);
+  /**
+   * Once the phone has risen into place its entrance animation is removed, so
+   * nothing keeps it on a moving layer: its text then renders at full sharpness.
+   */
+  const [phoneSettled, setPhoneSettled] = useState(false);
 
   return (
     <>
-      <div className="relative mx-auto h-[37rem] w-full max-w-[45rem]">
+      <div className="relative mx-auto h-[37rem] w-full max-w-[45rem] md:h-[43rem]">
         {/* Connectors */}
-        <svg className="absolute inset-0 hidden h-full w-full md:block" viewBox="0 0 720 592" fill="none">
+        <svg className="absolute inset-0 hidden h-full w-full md:block" viewBox="0 0 720 688" fill="none">
           <defs>
             <linearGradient id="flow-gradient" x1={PHONE_X} y1="0" x2={NODE_X} y2="0" gradientUnits="userSpaceOnUse">
               <stop stopColor="#18b7b0" />
@@ -610,7 +615,7 @@ function FlowDiagram({
         {/* Trust systems */}
         <p
           className={cn(
-            "absolute top-6 right-0 hidden w-64 text-center text-xs font-bold tracking-[0.14em] text-pale-teal/60 uppercase md:block",
+            "absolute top-12 right-0 hidden w-60 text-center text-xs font-bold tracking-[0.14em] text-pale-teal/60 uppercase md:block",
             labelEntrance.className,
           )}
           style={labelEntrance.style}
@@ -626,12 +631,12 @@ function FlowDiagram({
           const on = id === activeNode;
           const { className, style } = entrance("animate-slide-left", 550 + i * 140);
           return (
-            <div key={id} className={cn("absolute right-0 hidden w-64 md:block", className)} style={{ ...style, top: nodeY[id] - 38 }}>
+            <div key={id} className={cn("absolute right-0 hidden w-60 md:block", className)} style={{ ...style, top: nodeY[id] - 42 }}>
               <div
                 className={cn(
-                  "relative flex h-[4.75rem] items-center gap-3.5 rounded-[1.25rem] px-4 backdrop-blur transition-all duration-500",
+                  "relative flex h-[5.25rem] items-center gap-3.5 rounded-[1.25rem] px-4 backdrop-blur transition-all duration-500",
                   on
-                    ? "scale-[1.04] bg-teal/25 shadow-[0_0_40px_rgba(24,183,176,0.4)] ring-1 ring-bright-teal/65"
+                    ? "bg-teal/30 shadow-[0_0_44px_rgba(24,183,176,0.45)] ring-2 ring-bright-teal/70"
                     : "bg-white/[0.05] ring-1 ring-white/12",
                 )}
               >
@@ -648,9 +653,10 @@ function FlowDiagram({
                   <span lang="gu" className={cn("block text-[1.15rem] leading-snug font-bold", on ? "text-white" : "text-pale-teal/85")}>
                     {node.titleGu}
                   </span>
-                  <span className="block text-[0.8rem] whitespace-nowrap text-pale-teal/65">
-                    <span lang="gu">{node.detailGu}</span> · {node.detail}
+                  <span lang="gu" className="block text-[0.88rem] leading-snug text-pale-teal/85">
+                    {node.detailGu}
                   </span>
+                  <span className="block text-[0.74rem] text-pale-teal/55">{node.detail}</span>
                 </span>
                 {on && received && (
                   <span className="absolute -top-2.5 -right-2.5 grid size-7 animate-pop-in place-items-center rounded-full bg-emerald-500 text-white shadow-[0_0_0_3px_#06314a]">
@@ -662,16 +668,30 @@ function FlowDiagram({
           );
         })}
 
-        {/* Phone: drawn at 256 × 512 and zoomed to 288 × 576, so every screen grows evenly */}
+        {/*
+          Phone: laid out at 256 × 512 and zoomed (288 × 576 on small screens,
+          336 × 672 from md). Zoom re-renders text and icons at the larger size,
+          so they stay crisp, unlike a scale transform.
+        */}
         <div
-          className={cn("absolute top-2 left-1/2 -translate-x-1/2 md:left-6 md:translate-x-0", phoneEntrance.className)}
-          style={phoneEntrance.style}
+          className={cn(
+            "absolute top-2 left-1/2 -translate-x-1/2 md:left-2 md:translate-x-0",
+            !phoneSettled && phoneEntrance.className,
+          )}
+          style={phoneSettled ? undefined : phoneEntrance.style}
+          onAnimationEnd={(e) => {
+            if (e.target === e.currentTarget) setPhoneSettled(true);
+          }}
         >
-          <div className="h-[32rem] w-64 [zoom:1.125]">
-            <div className="h-full animate-soft-float">
+          <div className="h-[32rem] w-64 [zoom:1.125] md:[zoom:1.3125]">
+            <div className="relative h-full">
               <div className="absolute -inset-6 rounded-[3rem] bg-bright-teal/20 blur-2xl" />
-              <div className="relative h-full rounded-[2.7rem] bg-[#06202c] p-[7px] shadow-[0_30px_60px_rgba(0,0,0,0.45)] ring-1 ring-white/15">
-                <div className="relative flex h-full flex-col overflow-hidden rounded-[2.25rem] bg-ivory">
+              {/* Side buttons */}
+              <span className="absolute top-24 -left-[3px] h-7 w-[3px] rounded-l-sm bg-gradient-to-b from-[#2a5466] to-[#0b2e3c]" />
+              <span className="absolute top-36 -left-[3px] h-12 w-[3px] rounded-l-sm bg-gradient-to-b from-[#2a5466] to-[#0b2e3c]" />
+              <span className="absolute top-32 -right-[3px] h-16 w-[3px] rounded-r-sm bg-gradient-to-b from-[#2a5466] to-[#0b2e3c]" />
+              <div className="relative h-full rounded-[2.7rem] bg-gradient-to-b from-[#1f4556] via-[#0b2a37] to-[#06202c] p-[7px] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.14)] ring-1 ring-white/20">
+                <div className="relative flex h-full flex-col overflow-hidden rounded-[2.25rem] bg-ivory ring-1 ring-black/30">
                   {/* Notch + status bar */}
                   <div className="absolute top-2 left-1/2 z-30 h-5 w-20 -translate-x-1/2 rounded-full bg-[#06202c]" />
                   <div className="flex items-center justify-between bg-navy px-5 pt-2.5 pb-1 text-[0.6rem] font-semibold text-white">
@@ -685,7 +705,7 @@ function FlowDiagram({
                   {/* App bar */}
                   <div className="flex items-center gap-2 bg-gradient-to-r from-navy to-deep-teal px-3.5 pt-2 pb-3">
                     <span className="grid size-8 place-items-center rounded-full bg-white p-0.5">
-                      <Image src="/logo/logo.png" alt="" width={28} height={28} className="size-7 rounded-full object-contain" />
+                      <Image src="/logo/logo.png" alt="" width={64} height={64} className="size-7 rounded-full object-contain" />
                     </span>
                     <span className="leading-tight">
                       <span lang="gu" className="block text-[0.78rem] leading-tight font-bold text-white">
