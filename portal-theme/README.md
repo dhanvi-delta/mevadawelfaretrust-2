@@ -13,6 +13,7 @@ It is not part of the Next.js build.
 | `header.html` | Top bar + header: Trust logo and name, the website menu, "Secure portal" badge, **Main website** button |
 | `footer.html` | Footer: Trust name and registration, member-help links, office address, Delta Infosoft credit |
 | `preview.html` | A sample "Pay contribution" page built with the kit (example data). Open it in a browser to see the result |
+| `pay-online.html`, `pay-flow.css`, `pay-flow.js` | **The new payment screens**: the whole online payment in five easy steps, Gujarati first. See [Payment flow screens](#payment-flow-screens) |
 | `assets/` | Trust logo and Delta Infosoft logo |
 
 ## Install in the portal
@@ -93,11 +94,81 @@ Mark Gujarati text with `lang="gu"` so it gets the Gujarati font and line height
 ## Before going live
 
 - Try every page on a phone (360 px wide) and on a computer: search, update details, pay, receipt, print.
+- On the payment screens, try a real payment of a small amount from start to receipt, and a cancelled
+  payment, before telling members about the new page.
 - The bank / payment gateway's own checkout page cannot be restyled from here. In the gateway's merchant
   dashboard, set the Trust logo and the colour `#07596a` so that step looks familiar too.
 - The main website's **Pay Online** links already open the portal in the same tab (`isPaymentPortal` in
   `src/lib/utils.ts`), so install this theme before that website version goes live: the portal's
   **Main website** button is how members get back.
+
+## Payment flow screens
+
+`pay-online.html` is a redesign of the portal's payment page. It follows the same five steps the main
+website's homepage animates, one step per screen, so a member always sees one thing to do and one big
+button to press:
+
+| Step | Screen | What the member does |
+| --- | --- | --- |
+| 1 | સભાસદ શોધો · Find record | Types a member number (Gujarati digits work) or a name, then taps **આ હું છું · This is me** on their record |
+| 2 | વિગત તપાસો · Check details | Sees address, mobile and e-mail; taps **સુધારો · Edit** only on what is wrong; one button saves and continues |
+| 3 | રકમ જુઓ · Amount due | Sees the amount in large figures, with the notice, number group, late fee and total |
+| 4 | ઓનલાઇન ભરો · Pay online | Chooses UPI, card or net banking; one gold button showing the amount |
+| 5 | રસીદ મેળવો · Get receipt | Sees "payment successful" and the digital receipt, with **Print / save as PDF** |
+
+Made for older members and first-time users:
+
+- Gujarati first everywhere, with English underneath.
+- Large text and buttons, and **A / A+ / A++** text-size buttons (remembered on that phone or computer).
+- A step tracker at the top, "step 2 of 5", and a "what to do" line on every screen.
+- A help column for each step (tips, office phone numbers, collection centres).
+- Clear messages in Gujarati and English: empty search, member not found, a wrong mobile number.
+- The browser's Back button goes back one step. After paying, it cannot go back to the payment screen, so
+  nobody pays twice by mistake.
+- Works with keyboard and screen readers; plays no motion when the phone asks for reduced motion.
+- Printing shows only the receipt.
+
+**Try it:** open `pay-online.html` in a browser (double-click it). It runs on sample data and no money
+moves: try member number 425, 1876 or 7160, or the name સભાસદ.
+
+### Connecting it to the CRM
+
+The screens do not talk to a server directly. Every request goes through one object, `crm`, at the top of
+`pay-flow.js`. Today each function returns sample data after a short pause. Replace the body of each
+function marked `CRM:` with a call to the portal's own code (a Web API, an `.ashx` handler or a page
+method). The rest of the file, the HTML and the CSS do not need to change.
+
+| Function | Called when | Must return (a Promise of) |
+| --- | --- | --- |
+| `searchMembers(query)` | Step 1, on Search | A list of `{ memberNo, name, village, address, mobile, email }`. `query` arrives with Gujarati digits already changed to 0–9 |
+| `saveDetails(member, details)` | Step 2, when the member edited something | The updated member. `details` is `{ address, mobile, email }`; the mobile is already checked to be 10 digits |
+| `getAmountDue(memberNo)` | Step 3 | `{ amount, lateFee, total, notice: { period, periodGu, deceasedCount, url }, slab: { from, to } }` |
+| `startPayment({ memberNo, amount, method })` | Step 4, on Pay | Usually: create the gateway order and send the browser to the bank's page (see below) |
+| `getReceipt(receiptNo)` | Page load with `?receipt=` in the address | `{ receipt, member, due }`, where `receipt` is `{ receiptNo, paidAt, method, txnId, amount }` |
+
+**Payment gateway.** A real gateway takes the member to the bank's page and back. Set the gateway's return
+URL to `pay-online.html?receipt=<receipt number>#step-5` (or the portal's equivalent page). On load the
+script calls `crm.getReceipt()` and opens the receipt screen. Before showing it, the server must confirm
+the payment with the gateway (signature or status check); never trust the return URL alone. If the payment
+failed, return to `#step-4` instead: the screen keeps the member's choice and shows a message.
+
+`method` is `upi`, `card` or `netbanking`. Change the three choices in step 4 to match what the Trust's
+gateway offers.
+
+**Server checks.** The browser checks are only there to help the member. The server must still check
+everything again: the member number, the amount (recalculate it, never take it from the browser), the
+mobile number and the e-mail.
+
+### Putting it in the portal
+
+1. Copy `pay-online.html`, `pay-flow.css`, `pay-flow.js` next to `mwt-portal.css` (for example `/mwt-theme/`).
+2. Move the content of `<main>` into the portal's payment page (or use the whole file as that page), and
+   load `pay-flow.css` after `mwt-portal.css` and `pay-flow.js` at the end of the page.
+3. ASP.NET Web Forms: forms cannot sit inside `<form runat="server">`, so there change the search box's
+   `<form class="pf-search" data-form="search">` into a `<div>` with the same class and attribute. The script
+   handles both. Every other button is `type="button"`, so nothing posts the page back.
+4. Delete the yellow "sample page" strip at the top (`pf-demo-strip`) and the sample data in `pay-flow.js`.
+5. Update the office phone numbers in the help column if they change.
 
 ## Keeping it in step with the website
 
