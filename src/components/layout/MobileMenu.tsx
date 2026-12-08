@@ -4,15 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, ChevronDown, Mail, Menu, Phone, User, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ListOrdered, Mail, Menu, Phone, User, X } from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { contact, site } from "@/data/content";
-import { cn, newTabProps, opensInNewTab } from "@/lib/utils";
+import { flowSteps, payStepHref } from "@/data/digitalFlow";
+import { openPayStep } from "@/lib/payStepLink";
+import { asciiToGuDigits, cn, newTabProps, opensInNewTab } from "@/lib/utils";
 
 export function MobileMenu() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [stepsOpen, setStepsOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -68,6 +71,58 @@ export function MobileMenu() {
               </div>
 
               <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-4 py-4">
+                {/* How to pay online: each step opens the animated guide on the homepage */}
+                <div className="mb-3 rounded-2xl bg-pale-cream ring-1 ring-gold/40">
+                  <button
+                    type="button"
+                    aria-expanded={stepsOpen}
+                    aria-controls="m-pay-steps"
+                    onClick={() => setStepsOpen((v) => !v)}
+                    className="flex min-h-14 w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left"
+                  >
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold text-navy">
+                      <ListOrdered className="size-5" aria-hidden="true" />
+                    </span>
+                    <span className="flex-1 leading-tight">
+                      <span lang="gu" className="block text-base leading-snug font-bold text-navy">
+                        ઓનલાઇન ફાળો કેવી રીતે ભરવો?
+                      </span>
+                      <span className="block text-xs text-muted">How to pay online — 5 steps</span>
+                    </span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={cn("size-5 shrink-0 text-saffron-700 transition-transform", stepsOpen && "rotate-180")}
+                    />
+                  </button>
+                  <ol id="m-pay-steps" hidden={!stepsOpen} className="space-y-1 px-2 pb-2">
+                    {flowSteps.map((step, i) => (
+                      <li key={step.id}>
+                        <Link
+                          href={payStepHref(i + 1)}
+                          onClick={(e) => {
+                            close();
+                            openPayStep(e, i + 1);
+                          }}
+                          className="flex min-h-12 items-center gap-3 rounded-xl bg-white/70 px-3 py-2 hover:bg-white"
+                        >
+                          <span
+                            lang="gu"
+                            className="grid size-8 shrink-0 place-items-center rounded-full bg-deep-teal text-sm leading-none font-bold text-white"
+                          >
+                            {asciiToGuDigits(i + 1)}
+                          </span>
+                          <span className="leading-tight">
+                            <span lang="gu" className="block text-[0.98rem] leading-snug font-semibold text-navy">
+                              {step.titleGu}
+                            </span>
+                            <span className="block text-xs text-muted">{step.title}</span>
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
                 <ul className="space-y-1">
                   {mainNav.map((item) => {
                     if (!item.children) {

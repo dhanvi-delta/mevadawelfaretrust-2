@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { site } from "@/data/content";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { Navigation } from "./Navigation";
+import { PayOnlineMenu } from "./PayOnlineMenu";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -54,14 +53,8 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Navigation />
 
-          {/* "Pay Online": gold pill to the Trust payment portal (same tab; the portal links back) */}
-          <a
-            href={site.crmUrl}
-            className="btn-shimmer hidden h-10 items-center gap-1.5 rounded-full bg-gold px-5 text-xs font-bold text-navy shadow-[0_4px_16px_rgba(213,163,79,0.4)] hover-lift-sm hover:bg-warm-gold sm:inline-flex"
-          >
-            <span>Pay Online</span>
-            <ArrowUpRight className="size-3.5" aria-hidden="true" />
-          </a>
+          {/* "Pay Online": portal link plus the five payment steps */}
+          <PayOnlineMenu />
 
           <MobileMenu />
         </div>

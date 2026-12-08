@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { CodeXml, Sparkles } from "lucide-react";
+import { ArrowRight, CodeXml, Hash, PhoneCall, Smartphone, Sparkles, Wifi, type LucideIcon } from "lucide-react";
 import { DigitalFlowDemo, type FlowSample } from "@/components/home/DigitalFlowDemo";
 import { ButtonLink } from "@/components/shared/ButtonLink";
 import { Reveal } from "@/components/shared/Reveal";
-import { site } from "@/data/content";
+import { contact, site } from "@/data/content";
+import { flowNeeds } from "@/data/digitalFlow";
 import { deathAidNotices } from "@/data/notices";
-import { formatINR } from "@/lib/utils";
 
 /** Member number used on the sample phone screens; its amount comes from the latest notice's slab table. */
 const SAMPLE_MEMBER_NO = 425;
@@ -15,10 +15,12 @@ function sampleFromLatestNotice(): FlowSample {
   const slab = notice?.table?.slabs.find((s) => SAMPLE_MEMBER_NO >= s.from && SAMPLE_MEMBER_NO <= s.to);
   return {
     memberNo: String(SAMPLE_MEMBER_NO).padStart(4, "0"),
-    amount: slab ? formatINR(slab.amount) : "—",
+    amount: slab?.amount ?? null,
     period: notice?.period ?? "",
   };
 }
+
+const needIcons: LucideIcon[] = [Hash, Smartphone, Wifi];
 
 const deltaServices = ["Website", "Member CRM", "Online payment", "Digital receipts"];
 
@@ -37,33 +39,102 @@ export function DigitalFlow() {
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 -bottom-40 size-[30rem] rounded-full bg-gold/10 blur-3xl" />
 
       <div className="container-page relative">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-3.5 py-1.5 text-xs font-bold tracking-[0.14em] text-warm-gold uppercase ring-1 ring-white/12">
-            <Sparkles className="size-3.5" aria-hidden="true" />
-            <span>Digital services</span>
-            <span lang="gu" className="font-semibold tracking-normal text-pale-teal normal-case">
-              · ડિજિટલ સેવા
-            </span>
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <p className="inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-3.5 py-1.5 text-sm font-bold text-warm-gold ring-1 ring-white/12">
+            <Sparkles className="size-4" aria-hidden="true" />
+            <span lang="gu">ડિજિટલ સેવા</span>
+            <span className="text-xs tracking-[0.14em] text-pale-teal/80 uppercase">· Digital services</span>
           </p>
           <h2
             id="digital-flow-heading"
-            className="mt-5 text-[1.95rem] font-extrabold tracking-tight text-white sm:text-[2.6rem]"
+            lang="gu"
+            className="mt-5 text-[2.1rem] font-extrabold tracking-normal text-white sm:text-[2.9rem]"
           >
-            Your contribution,{" "}
+            ઘરે બેઠા{" "}
             <span className="bg-gradient-to-r from-bright-teal via-[#7fdcd2] to-warm-gold bg-clip-text text-transparent">
-              fully digital
-            </span>
+              ઓનલાઇન ફાળો
+            </span>{" "}
+            ભરો
           </h2>
-          <p lang="gu" className="mt-2 text-lg font-semibold text-bright-teal">
-            ઘરે બેઠા ઓનલાઇન — પાંચ સરળ પગલાં
+          <p className="mt-1 text-lg font-semibold text-bright-teal sm:text-xl">
+            Pay your contribution online, from home — in 5 simple steps
           </p>
-          <p className="mt-3 text-base leading-relaxed text-pale-teal/80 sm:text-lg">
-            The Trust&apos;s CRM software links every member record, notice and payment. Follow a contribution from your
-            phone to the Trust — no paperwork, no trip to a centre.
+          <p lang="gu" className="mt-4 text-lg leading-relaxed text-pale-teal sm:text-[1.2rem]">
+            નીચે જુઓ કે ટ્રસ્ટના CRM સોફ્ટવેરમાં ફાળો કેવી રીતે ભરાય છે. દરેક પગલું ધીમે ધીમે ચાલે છે — ‘આગળ’ અને ‘પાછળ’ બટનથી તમારી
+            ઝડપે જુઓ.
+          </p>
+          <p className="mt-1.5 text-base leading-relaxed text-pale-teal/70">
+            Watch how a contribution is paid through the Trust&apos;s CRM software. Each step plays slowly — use Back and Next to
+            go at your own pace.
           </p>
         </Reveal>
 
+        {/* What to keep ready */}
+        <Reveal className="mx-auto mt-8 max-w-3xl" delay={80}>
+          <p className="text-center text-sm font-bold text-warm-gold">
+            <span lang="gu">શરૂ કરતાં પહેલાં તૈયાર રાખો</span>
+            <span className="font-semibold text-warm-gold/70"> · Keep ready</span>
+          </p>
+          <ul className="mt-3 flex flex-wrap justify-center gap-2.5">
+            {flowNeeds.map((need, i) => {
+              const Icon = needIcons[i];
+              return (
+                <li
+                  key={need.en}
+                  className="inline-flex items-center gap-2.5 rounded-2xl bg-white/[0.07] py-2 pr-4 pl-2 ring-1 ring-white/12"
+                >
+                  <span className="grid size-9 place-items-center rounded-xl bg-bright-teal/20 text-bright-teal">
+                    <Icon className="size-[1.1rem]" aria-hidden="true" />
+                  </span>
+                  <span className="text-left leading-tight">
+                    <span lang="gu" className="block text-base leading-snug font-bold text-white">
+                      {need.gu}
+                    </span>
+                    <span className="block text-xs text-pale-teal/65">{need.en}</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
+
         <DigitalFlowDemo sample={sampleFromLatestNotice()} />
+
+        {/* Ready? Go to the portal, or call for help */}
+        <Reveal className="mt-12" delay={60}>
+          <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-5 overflow-hidden rounded-[28px] bg-gradient-to-r from-gold/20 via-gold/10 to-bright-teal/15 p-6 text-center ring-1 ring-gold/35 sm:p-8 md:flex-row md:text-left">
+            <div className="flex-1">
+              <p lang="gu" className="text-2xl leading-snug font-extrabold text-white sm:text-[1.7rem]">
+                તૈયાર છો? હમણાં જ ફાળો ભરો
+              </p>
+              <p className="text-base text-pale-teal/80">Ready? Pay your contribution now.</p>
+              <a
+                href={contact.phoneHref}
+                className="mt-3 inline-flex items-center gap-2 rounded-full text-base font-semibold text-pale-teal transition-colors hover:text-white"
+              >
+                <PhoneCall className="size-5 text-warm-gold" aria-hidden="true" />
+                <span>
+                  <span lang="gu">મદદ જોઈએ? ફોન કરો</span>{" "}
+                  <span className="font-bold whitespace-nowrap text-white">{contact.phoneDisplayEn}</span>
+                </span>
+              </a>
+            </div>
+            <a
+              href={site.crmUrl}
+              className="btn-shimmer hover-lift-sm inline-flex h-16 shrink-0 items-center gap-3 rounded-full bg-gold pr-5 pl-7 text-navy shadow-[0_8px_28px_rgba(213,163,79,0.45)] hover:bg-warm-gold"
+            >
+              <span className="flex flex-col items-start leading-tight">
+                <span lang="gu" className="text-lg leading-tight font-extrabold">
+                  ઓનલાઇન ફાળો ભરો
+                </span>
+                <span className="text-xs font-bold text-navy/70">Pay online now</span>
+              </span>
+              <span className="grid size-9 place-items-center rounded-full bg-navy text-warm-gold">
+                <ArrowRight className="size-5" aria-hidden="true" />
+              </span>
+            </a>
+          </div>
+        </Reveal>
 
         {/* Developer credit */}
         <Reveal className="mt-14 lg:mt-16" delay={80}>
@@ -91,12 +162,18 @@ export function DigitalFlow() {
               </a>
 
               <div className="flex-1">
-                <p className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.16em] text-warm-gold uppercase">
+                <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-bold tracking-[0.16em] text-warm-gold uppercase">
                   <CodeXml className="size-3.5" aria-hidden="true" />
-                  Designed &amp; developed by
+                  <span lang="gu" className="tracking-normal whitespace-nowrap normal-case">
+                    સોફ્ટવેર બનાવનાર
+                  </span>
+                  <span className="whitespace-nowrap">· Designed &amp; developed by</span>
                 </p>
                 <h3 className="mt-1.5 text-xl font-bold text-white sm:text-[1.4rem]">{site.developer.name}</h3>
-                <p className="mt-1.5 max-w-2xl text-[0.94rem] leading-relaxed text-pale-teal/80">
+                <p lang="gu" className="mt-1.5 max-w-2xl text-base leading-relaxed text-pale-teal/90">
+                  આ વેબસાઇટ અને ટ્રસ્ટનું સભાસદ CRM — સભાસદ શોધથી લઈને ઓનલાઇન ચુકવણી અને ડિજિટલ રસીદ સુધી.
+                </p>
+                <p className="mt-0.5 max-w-2xl text-[0.94rem] leading-relaxed text-pale-teal/70">
                   The team behind this website and the Trust&apos;s member CRM — from searching a member record to online
                   payment and digital receipts.
                 </p>

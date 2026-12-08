@@ -69,6 +69,19 @@
   --animate-step-progress: step-progress 4s linear both;
   --animate-dash-flow: dash-flow 0.9s linear infinite;
 
+  /* Digital-flow demo (homepage) and the "Pay Online" menu */
+  --animate-screen-in: screen-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop-in: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-tap-ripple: tap-ripple 0.7s ease-out both;
+  --animate-draw: draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-confetti: confetti 1.2s cubic-bezier(0.15, 0.7, 0.3, 1) both;
+  --animate-rise-in: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-left: slide-left 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-soft-float: soft-float 6s ease-in-out infinite;
+  --animate-ring-pulse: ring-pulse 1.3s ease-out 2;
+  --animate-caret: caret 1s steps(1) infinite;
+  --animate-menu-in: menu-in 0.2s ease-out both;
+
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
@@ -90,6 +103,52 @@
   }
   @keyframes dash-flow {
     to { stroke-dashoffset: -32; }
+  }
+  @keyframes screen-in {
+    from { opacity: 0; transform: translateX(22px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes tap-ripple {
+    from { opacity: 0.8; transform: scale(0.4); }
+    to { opacity: 0; transform: scale(2.4); }
+  }
+  /* For SVG strokes with pathLength="1" and stroke-dasharray="1" */
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  /* Each piece sets --x, --y (where it lands) and --r (its spin) */
+  @keyframes confetti {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.4); }
+    12% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
+  }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(40px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-left {
+    from { opacity: 0; transform: translateX(28px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes soft-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  @keyframes ring-pulse {
+    from { box-shadow: 0 0 0 0 rgba(233, 188, 112, 0.7); }
+    to { box-shadow: 0 0 0 14px rgba(233, 188, 112, 0); }
+  }
+  @keyframes caret {
+    50% { opacity: 0; }
+  }
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    to { opacity: 1; transform: none; }
   }
 }
 
