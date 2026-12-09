@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, CodeXml, Hash, PhoneCall, Smartphone, Sparkles, Wifi, type LucideIcon } from "lucide-react";
+import { ArrowRight, CirclePlay, CodeXml, Hash, PhoneCall, Smartphone, Sparkles, Wifi, type LucideIcon } from "lucide-react";
 import { DigitalFlowDemo, type FlowSample } from "@/components/home/DigitalFlowDemo";
 import { ButtonLink } from "@/components/shared/ButtonLink";
 import { Reveal } from "@/components/shared/Reveal";
@@ -102,7 +102,7 @@ export function DigitalFlow() {
 
         <DigitalFlowDemo sample={sampleFromLatestNotice()} />
 
-        {/* Ready? Go to the portal, or call for help */}
+        {/* Ready? Go to the portal, try a practice run first, or call for help */}
         <Reveal className="mt-12" delay={60}>
           <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-5 overflow-hidden rounded-[28px] bg-gradient-to-r from-gold/20 via-gold/10 to-bright-teal/15 p-6 text-center ring-1 ring-gold/35 sm:p-8 md:flex-row md:text-left">
             <div className="flex-1">
@@ -121,20 +121,37 @@ export function DigitalFlow() {
                 </span>
               </a>
             </div>
-            <a
-              href={site.crmUrl}
-              className="btn-shimmer hover-lift-sm inline-flex h-16 shrink-0 items-center gap-3 rounded-full bg-gold pr-5 pl-7 text-navy shadow-[0_8px_28px_rgba(213,163,79,0.45)] hover:bg-warm-gold"
-            >
-              <span className="flex flex-col items-start leading-tight">
-                <span lang="gu" className="text-lg leading-tight font-extrabold">
-                  ઓનલાઇન ફાળો ભરો
+            <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto">
+              <a
+                href={site.crmUrl}
+                className="btn-shimmer hover-lift-sm inline-flex h-16 items-center justify-between gap-3 rounded-full bg-gold pr-5 pl-7 text-navy shadow-[0_8px_28px_rgba(213,163,79,0.45)] hover:bg-warm-gold"
+              >
+                <span className="flex flex-col items-start leading-tight">
+                  <span lang="gu" className="text-lg leading-tight font-extrabold">
+                    ઓનલાઇન ફાળો ભરો
+                  </span>
+                  <span className="text-xs font-bold text-navy/70">Pay online now</span>
                 </span>
-                <span className="text-xs font-bold text-navy/70">Pay online now</span>
-              </span>
-              <span className="grid size-9 place-items-center rounded-full bg-navy text-warm-gold">
-                <ArrowRight className="size-5" aria-hidden="true" />
-              </span>
-            </a>
+                <span className="grid size-9 place-items-center rounded-full bg-navy text-warm-gold">
+                  <ArrowRight className="size-5" aria-hidden="true" />
+                </span>
+              </a>
+              {/* A plain link: the practice page is a static page, not part of the app's routes. */}
+              <a
+                href={site.practicePayUrl}
+                className="hover-lift-sm inline-flex h-16 items-center justify-between gap-3 rounded-full bg-white/[0.08] pr-5 pl-7 text-white ring-1 ring-white/25 transition-colors hover:bg-white/[0.14]"
+              >
+                <span className="flex flex-col items-start leading-tight">
+                  <span lang="gu" className="text-lg leading-tight font-bold">
+                    પહેલાં પ્રેક્ટિસ કરો
+                  </span>
+                  <span className="text-xs font-semibold text-pale-teal/75">Try a practice run · no real payment</span>
+                </span>
+                <span className="grid size-9 place-items-center rounded-full bg-white/10 text-warm-gold">
+                  <CirclePlay className="size-5" aria-hidden="true" />
+                </span>
+              </a>
+            </div>
           </div>
         </Reveal>
 

@@ -16,6 +16,8 @@ export const site = {
     "Shree Mevada Suthar Samaj Welfare Trust, Palanpur runs the Samajik Suraksha Yojana — a social security scheme that supports the heirs of a registered member at the time of the member's passing.",
   /** The payment portal. `npm run dev` points it at the local preview of the new payment screens (.env.development). */
   crmUrl: process.env.NEXT_PUBLIC_CRM_URL || "https://crm.mevadawelfaretrust.com/",
+  /** Practice copy of the payment page: sample data, no real payment (public/pay-online-practice, scripts/practice-page.mjs). */
+  practicePayUrl: "/pay-online-practice",
   developer: { name: "Delta Infosoft Pvt. Ltd.", url: "http://deltainfosoft.com" },
 } as const;
 
