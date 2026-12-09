@@ -662,3 +662,11 @@ html.pf-size-xl { font-size: 20px; }
   .pf-receipt__rows dd { text-align: left; }
   .pf-member .mwt-badge { margin-left: 4.25rem; }
 }
+
+/* Size holders: every version sits in the same grid cell and only one shows,
+   so the box always has the size of its largest version (tips, button labels). */
+.pf-hold { display: grid; }
+.pf-hold > * { grid-area: 1 / 1; }
+.pf-hold > .is-off { visibility: hidden; }
+.pf .mwt-btn > .pf-hold { display: inline-grid; }
+.pf .mwt-btn > .pf-hold > span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }

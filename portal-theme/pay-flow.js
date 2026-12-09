@@ -250,6 +250,12 @@
   function hideNote(el) {
     if (el) el.hidden = true;
   }
+  /** For .pf-hold boxes: the hidden version stays in place, invisible, so the box keeps the size of the largest. */
+  function setShown(el, shown) {
+    el.classList.toggle("is-off", !shown);
+    if (shown) el.removeAttribute("aria-hidden");
+    else el.setAttribute("aria-hidden", "true");
+  }
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ----------------------------------------------------------------
@@ -316,10 +322,9 @@
     setText("stepCountGu", "પગલું " + toGuDigits(n) + " / ૫");
     setText("stepCountEn", "Step " + n + " of 5");
 
-    var tips = bindAll("tips")[0];
-    tips.innerHTML = TIPS[n].map(function (t) {
-      return '<li><span><span lang="gu">' + t[0] + "</span><small>" + t[1] + "</small></span></li>";
-    }).join("");
+    $all("[data-tips-step]", bindAll("tips")[0]).forEach(function (list) {
+      setShown(list, list.getAttribute("data-tips-step") === String(n));
+    });
 
     if (n === 2) renderDetails();
     if (n === 3) loadDue();
@@ -475,10 +480,12 @@
     return $all(".pf-detail.is-editing");
   }
 
+  // Both labels are in the button; the hidden one keeps holding its size, so the button never resizes.
   function updateDetailsButton() {
     var editing = editingRows().length > 0;
-    setText("detailsNextGu", editing ? "સુધારો સાચવો અને આગળ વધો" : "વિગત સાચી છે — આગળ વધો");
-    setText("detailsNextEn", editing ? "Save changes and continue" : "Details are correct — continue");
+    var button = $('[data-action="details-ok"]');
+    setShown($('[data-label="ok"]', button), !editing);
+    setShown($('[data-label="save"]', button), editing);
   }
 
   $all("[data-edit]").forEach(function (btn) {
@@ -741,6 +748,12 @@
   /* ----------------------------------------------------------------
      Start
   ----------------------------------------------------------------- */
+  bindAll("tips")[0].innerHTML = TIPS.slice(1).map(function (list, i) {
+    return '<ul class="pf-tips is-off" aria-hidden="true" data-tips-step="' + (i + 1) + '">' + list.map(function (t) {
+      return '<li><span><span lang="gu">' + t[0] + "</span><small>" + t[1] + "</small></span></li>";
+    }).join("") + "</ul>";
+  }).join("");
+
   var savedSize = null;
   try { savedSize = localStorage.getItem(SIZE_KEY); } catch (err) { /* ignore */ }
   applySize(savedSize === "lg" || savedSize === "xl" ? savedSize : "md");

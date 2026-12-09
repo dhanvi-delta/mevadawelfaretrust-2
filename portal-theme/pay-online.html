@@ -201,7 +201,7 @@
 
           <div class="pf-actions">
             <button type="button" class="mwt-btn mwt-btn--outline pf-back" data-go="1"><svg aria-hidden="true"><use href="#i-left"/></svg><span><span lang="gu">પાછળ</span><small>Back</small></span></button>
-            <button type="button" class="mwt-btn mwt-btn--lg pf-next" data-action="details-ok"><span><span lang="gu" data-bind="detailsNextGu">વિગત સાચી છે — આગળ વધો</span><small data-bind="detailsNextEn">Details are correct — continue</small></span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+            <button type="button" class="mwt-btn mwt-btn--lg pf-next" data-action="details-ok"><span class="pf-hold"><span data-label="ok"><span lang="gu">વિગત સાચી છે — આગળ વધો</span><small>Details are correct — continue</small></span><span data-label="save" class="is-off" aria-hidden="true"><span lang="gu">સુધારો સાચવો અને આગળ વધો</span><small>Save changes and continue</small></span></span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
           </div>
         </section>
 
@@ -329,7 +329,8 @@
       <aside class="mwt-stack mwt-no-print pf-aside">
         <section class="mwt-card pf-help" aria-labelledby="help-title">
           <h2 class="mwt-card__title" id="help-title"><span class="mwt-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-info"/></svg></span><span><span lang="gu">આ પગલામાં</span> · In this step</span></h2>
-          <ul class="pf-tips" data-bind="tips"></ul>
+          <!-- Every step's tips are here at once; only the current step's show, so the box keeps one size. -->
+          <div class="pf-hold" data-bind="tips"></div>
         </section>
 
         <section class="mwt-card pf-call" aria-labelledby="call-title">
