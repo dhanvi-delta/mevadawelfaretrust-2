@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, FileText, Info, Sparkles } from "lucide-react";
 import { ContributionTable } from "@/components/shared/ContributionTable";
 import { PageHero } from "@/components/shared/PageHero";
+import { PaymentSafety } from "@/components/shared/PaymentSafety";
 import { Reveal } from "@/components/shared/Reveal";
 import { AmendedBadge } from "@/components/rules/AmendedBadge";
 import { SectionHeading } from "@/components/shared/SectionHeading";
@@ -39,6 +40,7 @@ export default function DeathMembersPage() {
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.1fr] [&>*]:min-w-0">
           <Reveal>
             <ContributionLookup notices={deathAidNotices} crmUrl={site.crmUrl} />
+            <PaymentSafety className="mt-6" id="death-aid-payment-safety" />
           </Reveal>
 
           <Reveal delay={100}>

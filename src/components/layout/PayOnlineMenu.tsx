@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, PhoneCall, PlayCircle } from "lucide-react";
+import { ArrowRight, ChevronDown, PhoneCall, PlayCircle, ShieldCheck } from "lucide-react";
 import { contact, site } from "@/data/content";
 import { flowSteps, payStepHref } from "@/data/digitalFlow";
+import { paymentHost, paymentSafety } from "@/data/safety";
 import { openPayStep } from "@/lib/payStepLink";
 import { asciiToGuDigits, cn } from "@/lib/utils";
 
@@ -109,6 +110,13 @@ export function PayOnlineMenu() {
               <ArrowRight className="size-4.5" aria-hidden="true" />
             </span>
           </a>
+          <p className="flex gap-2 px-3 pt-2.5 text-xs leading-snug text-muted">
+            <ShieldCheck className="mt-px size-4 shrink-0 text-teal" aria-hidden="true" />
+            <span>
+              <span lang="gu">સત્તાવાર પોર્ટલ</span> · Official portal: <b className="text-navy">{paymentHost}</b>
+              <span lang="gu" className="block">{paymentSafety.neverAsks.gu}.</span>
+            </span>
+          </p>
 
           <p className="flex items-center gap-1.5 px-3 pt-3.5 pb-1.5 text-xs font-bold text-deep-teal">
             <PlayCircle className="size-4" aria-hidden="true" />

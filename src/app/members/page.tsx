@@ -1,6 +1,7 @@
 import { ArrowUpRight, Contact, FileSearch, MapPin, Phone, ReceiptText, RefreshCw, Search, UserRound } from "lucide-react";
 import { ButtonLink } from "@/components/shared/ButtonLink";
 import { PageHero } from "@/components/shared/PageHero";
+import { PaymentSafety } from "@/components/shared/PaymentSafety";
 import { Reveal } from "@/components/shared/Reveal";
 import { AmendedBadge } from "@/components/rules/AmendedBadge";
 import { SectionHeading } from "@/components/shared/SectionHeading";
@@ -99,6 +100,9 @@ export default function MembersPage() {
             </Reveal>
           </div>
         </div>
+        <Reveal className="container-page mt-10">
+          <PaymentSafety id="members-payment-safety" />
+        </Reveal>
       </section>
 
       <section className="relative overflow-hidden bg-mist/60 py-16 sm:py-20" aria-labelledby="address-change-heading">

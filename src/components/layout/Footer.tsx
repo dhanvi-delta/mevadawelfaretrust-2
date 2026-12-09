@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { contact, purposeGu, site } from "@/data/content";
 import { footerMemberLinks, footerQuickLinks } from "@/data/navigation";
+import { paymentHost, paymentSafety } from "@/data/safety";
 import type { NavLink } from "@/types";
 import { cacheLife } from "next/cache";
 import { newTabProps, opensInNewTab } from "@/lib/utils";
@@ -138,6 +139,22 @@ export async function Footer() {
           <circle cx="60" cy="18" r="3" fill="currentColor" />
           <circle cx="135" cy="22" r="3" fill="currentColor" />
         </svg>
+      </div>
+
+      {/* Payment safety, on every page */}
+      <div className="relative border-t border-white/10">
+        <p className="container-page flex gap-3 py-4 text-[0.82rem] leading-relaxed text-pale-teal/80">
+          <ShieldCheck className="mt-0.5 size-5 shrink-0 text-warm-gold" aria-hidden="true" />
+          <span>
+            <span lang="gu" className="font-semibold text-white">
+              ઓનલાઇન ફાળો ફક્ત <span className="whitespace-nowrap">{paymentHost}</span> પર ભરો. {paymentSafety.neverAsks.gu}.
+            </span>{" "}
+            <span>
+              Pay online only at <span className="whitespace-nowrap">{paymentHost}</span>. The Trust never asks for your OTP,
+              UPI PIN or password.
+            </span>
+          </span>
+        </p>
       </div>
 
       {/* Slim copyright bar */}

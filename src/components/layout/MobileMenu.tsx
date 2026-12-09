@@ -4,10 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, ChevronDown, ListOrdered, Mail, Menu, Phone, User, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ListOrdered, Mail, Menu, Phone, ShieldCheck, User, X } from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { contact, site } from "@/data/content";
 import { flowSteps, payStepHref } from "@/data/digitalFlow";
+import { paymentHost, paymentSafety } from "@/data/safety";
 import { openPayStep } from "@/lib/payStepLink";
 import { asciiToGuDigits, cn, newTabProps, opensInNewTab } from "@/lib/utils";
 
@@ -221,6 +222,13 @@ export function MobileMenu() {
                   <User className="size-3.5 text-warm-gold" aria-hidden="true" />
                   Member Portal (CRM)
                 </a>
+                <p className="flex gap-2 text-xs leading-snug text-muted">
+                  <ShieldCheck className="mt-px size-4 shrink-0 text-teal" aria-hidden="true" />
+                  <span>
+                    <span lang="gu">સત્તાવાર પોર્ટલ</span> · Official portal: <b className="text-navy">{paymentHost}</b>
+                    <span lang="gu" className="block">{paymentSafety.neverAsks.gu}.</span>
+                  </span>
+                </p>
                 <div className="flex flex-col gap-2 pt-2 text-xs text-muted">
                   <a href={contact.phoneHref} className="inline-flex items-center gap-2 hover:text-deep-teal">
                     <Phone className="size-3.5 text-deep-teal" aria-hidden="true" /> {contact.phoneDisplayEn}

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowRight, CirclePlay, CodeXml, Hash, PhoneCall, Smartphone, Sparkles, Wifi, type LucideIcon } from "lucide-react";
 import { DigitalFlowDemo, type FlowSample } from "@/components/home/DigitalFlowDemo";
 import { ButtonLink } from "@/components/shared/ButtonLink";
+import { PaymentSafety } from "@/components/shared/PaymentSafety";
 import { Reveal } from "@/components/shared/Reveal";
 import { contact, site } from "@/data/content";
 import { flowNeeds } from "@/data/digitalFlow";
@@ -153,6 +154,10 @@ export function DigitalFlow() {
               </a>
             </div>
           </div>
+        </Reveal>
+
+        <Reveal className="mx-auto mt-5 max-w-4xl" delay={80}>
+          <PaymentSafety tone="dark" id="home-payment-safety" />
         </Reveal>
 
         {/* Developer credit */}
