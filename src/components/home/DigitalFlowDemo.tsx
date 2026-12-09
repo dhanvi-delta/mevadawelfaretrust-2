@@ -29,7 +29,7 @@ import {
   UserRound,
   Wifi,
 } from "lucide-react";
-import { PAY_STEP_EVENT, PAY_STEPS_ID, flowNodes, flowSteps, type FlowNodeId, type FlowStepId } from "@/data/digitalFlow";
+import { PAY_STEP_EVENT, PAY_STEPS_ID, flowNodes, flowSteps, type FlowNodeId, type FlowStep, type FlowStepId } from "@/data/digitalFlow";
 import { asciiToGuDigits as gu, cn, formatINR } from "@/lib/utils";
 
 /* ------------------------------------------------------------------
@@ -258,7 +258,40 @@ export function DigitalFlowDemo({ sample }: { sample: FlowSample }) {
   const beat = plan.beats[beatIndex];
   const progress = reducedMotion ? 1 : Math.min(1, state.t / plan.duration);
   const isLast = state.active === STEP_COUNT - 1;
-  const StepIcon = step.icon;
+
+  /** "What to do now" for a step: all instructions as a list with reduced motion, else the current one, large. */
+  const instructions = (s: FlowStep, live: boolean) => {
+    const beats = timeline[s.id].beats;
+    if (reducedMotion) {
+      return (
+        <div className="mt-3">
+          <BeatList beats={beats} />
+        </div>
+      );
+    }
+    return (
+      <>
+        <HoldSize className="mt-2" sizers={beats.map((b) => <BeatLine key={b.at} beat={b} />)}>
+          {live && (
+            <div key={`${s.id}-${beatIndex}`} className="animate-fade-up">
+              <BeatLine beat={beat} />
+            </div>
+          )}
+        </HoldSize>
+        <div className="mt-3 flex gap-1.5" aria-hidden="true">
+          {beats.map((b, i) => (
+            <span
+              key={b.at}
+              className={cn(
+                "h-1.5 rounded-full transition-all duration-500",
+                live && i === beatIndex ? "w-7 bg-warm-gold" : live && i < beatIndex ? "w-1.5 bg-warm-gold/60" : "w-1.5 bg-white/20",
+              )}
+            />
+          ))}
+        </div>
+      </>
+    );
+  };
 
   const entrance = (animation: string, delay = 0) => ({
     className: seen ? animation : "opacity-0",
@@ -311,86 +344,29 @@ export function DigitalFlowDemo({ sample }: { sample: FlowSample }) {
               className={cn("size-2.5 rounded-full", running ? "animate-pulse bg-bright-teal" : "bg-pale-teal/40")}
               aria-hidden="true"
             />
-            {playingAll ? (
-              <>
-                <span lang="gu">ચાલુ છે</span> · Playing
-              </>
-            ) : (
-              <>
-                <span lang="gu">તમારી ઝડપે</span> · At your pace
-              </>
-            )}
+            <HoldSize inline sizers={[<PlayState key="playing" playing />, <PlayState key="pace" playing={false} />]}>
+              <PlayState playing={playingAll} />
+            </HoldSize>
           </p>
         </div>
 
-        {/* The current step */}
-        <div key={step.id} className="relative mt-6 animate-fade-up">
-          <div className="flex items-center gap-4">
-            <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-bright-teal via-teal to-deep-teal text-white shadow-[0_12px_32px_rgba(24,183,176,0.35)]">
-              <StepIcon className="size-8" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <h3 lang="gu" className="text-[1.85rem] leading-tight font-extrabold text-white sm:text-[2.2rem]">
-                {step.titleGu}
-              </h3>
-              <p className="text-lg font-semibold text-bright-teal">{step.title}</p>
-            </div>
-          </div>
-          <p lang="gu" className="mt-4 text-lg leading-relaxed text-pale-teal sm:text-[1.2rem]">
-            {step.textGu}
-          </p>
-          <p className="mt-1 text-base leading-relaxed text-pale-teal/65">{step.text}</p>
-        </div>
-
-        {/* What to do now */}
-        <div className="relative mt-6 rounded-2xl bg-[#04283a]/70 p-5 ring-1 ring-warm-gold/30 sm:p-6">
-          <p className="inline-flex items-center gap-2 text-sm font-bold text-warm-gold">
-            <Hand className="size-5" aria-hidden="true" />
-            <span lang="gu">હવે શું કરવું?</span>
-            <span className="text-xs tracking-[0.12em] text-warm-gold/75 uppercase">· What to do now</span>
-          </p>
-
-          {reducedMotion ? (
-            <ol className="mt-3 space-y-3">
-              {plan.beats.map((b, i) => (
-                <li key={b.at} className="flex gap-3">
-                  <span
-                    lang="gu"
-                    className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-white/10 text-base font-bold text-warm-gold"
-                  >
-                    {gu(i + 1)}
-                  </span>
-                  <span>
-                    <span lang="gu" className="block text-xl leading-snug font-bold text-white">
-                      {b.gu}
-                    </span>
-                    <span className="block text-base text-pale-teal/70">{b.en}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <>
-              <div key={`${step.id}-${beatIndex}`} className="mt-2 min-h-[6.5rem] animate-fade-up">
-                <p lang="gu" className="text-[1.6rem] leading-snug font-bold text-white sm:text-[1.9rem]">
-                  {beat.gu}
-                </p>
-                <p className="mt-1 text-lg text-pale-teal/75">{beat.en}</p>
-              </div>
-              <div className="mt-3 flex gap-1.5" aria-hidden="true">
-                {plan.beats.map((b, i) => (
-                  <span
-                    key={b.at}
-                    className={cn(
-                      "h-1.5 rounded-full transition-all duration-500",
-                      i === beatIndex ? "w-7 bg-warm-gold" : i < beatIndex ? "w-1.5 bg-warm-gold/60" : "w-1.5 bg-white/20",
-                    )}
-                  />
-                ))}
-              </div>
-            </>
-          )}
-        </div>
+        {/*
+          The current step and what to do now. The area keeps the height of the
+          longest step, so Next and Back never resize the card; spare room on a
+          shorter step goes to the bottom of the "What to do now" box.
+        */}
+        <HoldSize
+          className="relative mt-6"
+          sizers={flowSteps.map((s) => (
+            <GuideBody key={s.id} step={s}>
+              {instructions(s, false)}
+            </GuideBody>
+          ))}
+        >
+          <GuideBody step={step} live>
+            {instructions(step, true)}
+          </GuideBody>
+        </HoldSize>
 
         {/* Steps 1–5: progress, and a quick way to jump to a step */}
         <div className="relative mt-6 grid grid-cols-5 gap-2">
@@ -472,6 +448,129 @@ export function DigitalFlowDemo({ sample }: { sample: FlowSample }) {
   );
 }
 
+/**
+ * Keeps a box the size of the largest of `sizers`, whatever it is showing now.
+ * The sizers sit invisibly in the same grid cell as the content (hidden from
+ * screen readers too), so the box grows to fit the longest text at every
+ * screen width and text size, and changing step never resizes the card.
+ */
+function HoldSize({
+  sizers,
+  children,
+  className,
+  inline,
+}: {
+  sizers: ReactNode[];
+  children: ReactNode;
+  className?: string;
+  /** Inside a line of text (a <p>): uses spans and sizes the width too. */
+  inline?: boolean;
+}) {
+  const Box = inline ? "span" : "div";
+  return (
+    <Box className={cn(inline ? "inline-grid" : "grid", className)}>
+      {sizers.map((sizer, i) => (
+        <Box key={i} aria-hidden="true" className="invisible col-start-1 row-start-1">
+          {sizer}
+        </Box>
+      ))}
+      <Box className="col-start-1 row-start-1">{children}</Box>
+    </Box>
+  );
+}
+
+function PlayState({ playing }: { playing: boolean }) {
+  return playing ? (
+    <span>
+      <span lang="gu">ચાલુ છે</span> · Playing
+    </span>
+  ) : (
+    <span>
+      <span lang="gu">તમારી ઝડપે</span> · At your pace
+    </span>
+  );
+}
+
+/** A step's title and description, then the "What to do now" box, which stretches to fill the held height. */
+function GuideBody({ step, live, children }: { step: FlowStep; live?: boolean; children: ReactNode }) {
+  return (
+    <div className="flex h-full flex-col">
+      <div key={step.id} className={live ? "animate-fade-up" : undefined}>
+        <StepIntro step={step} heading={live} />
+      </div>
+      <div className="relative mt-6 flex-1 rounded-2xl bg-[#04283a]/70 p-5 ring-1 ring-warm-gold/30 sm:p-6">
+        <p className="inline-flex items-center gap-2 text-sm font-bold text-warm-gold">
+          <Hand className="size-5" aria-hidden="true" />
+          <span lang="gu">હવે શું કરવું?</span>
+          <span className="text-xs tracking-[0.12em] text-warm-gold/75 uppercase">· What to do now</span>
+        </p>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** Icon, title and description of a step. Only the copy on show is a heading; the size holders are not. */
+function StepIntro({ step, heading }: { step: FlowStep; heading?: boolean }) {
+  const Icon = step.icon;
+  const Title = heading ? "h3" : "p";
+  return (
+    <div>
+      <div className="flex items-center gap-4">
+        <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-bright-teal via-teal to-deep-teal text-white shadow-[0_12px_32px_rgba(24,183,176,0.35)]">
+          <Icon className="size-8" aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <Title lang="gu" className="text-[1.85rem] leading-tight font-extrabold text-white sm:text-[2.2rem]">
+            {step.titleGu}
+          </Title>
+          <p className="text-lg font-semibold text-bright-teal">{step.title}</p>
+        </div>
+      </div>
+      <p lang="gu" className="mt-4 text-lg leading-relaxed text-pale-teal sm:text-[1.2rem]">
+        {step.textGu}
+      </p>
+      <p className="mt-1 text-base leading-relaxed text-pale-teal/65">{step.text}</p>
+    </div>
+  );
+}
+
+/** The current instruction, large (while the guide plays). */
+function BeatLine({ beat }: { beat: Beat }) {
+  return (
+    <div>
+      <p lang="gu" className="text-[1.6rem] leading-snug font-bold text-white sm:text-[1.9rem]">
+        {beat.gu}
+      </p>
+      <p className="mt-1 text-lg text-pale-teal/75">{beat.en}</p>
+    </div>
+  );
+}
+
+/** All of a step's instructions as a numbered list (when motion is reduced). */
+function BeatList({ beats }: { beats: Beat[] }) {
+  return (
+    <ol className="space-y-3">
+      {beats.map((b, i) => (
+        <li key={b.at} className="flex gap-3">
+          <span
+            lang="gu"
+            className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-white/10 text-base font-bold text-warm-gold"
+          >
+            {gu(i + 1)}
+          </span>
+          <span>
+            <span lang="gu" className="block text-xl leading-snug font-bold text-white">
+              {b.gu}
+            </span>
+            <span className="block text-base text-pale-teal/70">{b.en}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function ControlButton({
   onClick,
   disabled,
@@ -495,19 +594,22 @@ function ControlButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "flex h-16 items-center justify-center gap-2 rounded-2xl px-2 transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-35",
+        // Phones: icon above the words, so even "Watch again" fits one line. Wider: icon beside them.
+        "flex h-16 flex-col items-center justify-center gap-0.5 rounded-2xl px-1.5 transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-35 sm:flex-row sm:gap-2 sm:px-2 [&>svg]:size-5 [&>svg]:shrink-0 sm:[&>svg]:size-6",
         primary
           ? "bg-gold text-navy shadow-[0_6px_20px_rgba(213,163,79,0.35)] hover:bg-warm-gold enabled:active:scale-[0.97]"
           : "bg-white/10 text-white ring-1 ring-white/15 enabled:hover:bg-white/[0.16] enabled:active:scale-[0.97]",
-        iconAfter && "flex-row-reverse",
+        iconAfter && "sm:flex-row-reverse",
       )}
     >
       {icon}
-      <span className="flex flex-col items-center leading-tight">
-        <span lang="gu" className="text-[1.05rem] leading-tight font-bold">
+      <span className="flex flex-col items-center leading-tight whitespace-nowrap">
+        <span lang="gu" className="text-base leading-tight font-bold sm:text-[1.05rem]">
           {labelGu}
         </span>
-        <span className={cn("text-[0.7rem] font-semibold", primary ? "text-navy/70" : "text-pale-teal/70")}>{en}</span>
+        <span className={cn("text-[0.68rem] leading-tight font-semibold sm:text-[0.7rem]", primary ? "text-navy/70" : "text-pale-teal/70")}>
+          {en}
+        </span>
       </span>
     </button>
   );
@@ -741,26 +843,50 @@ function FlowDiagram({
         </div>
       </div>
 
-      {/* Small screens: which Trust system this step talks to */}
+      {/* Small screens: which Trust system this step talks to. Sized for the longest wording, so it never changes size. */}
       <div className="mt-3 flex justify-center md:hidden">
-        <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-4 py-2.5 ring-1 ring-white/15">
-          <span lang="gu" className="text-sm text-pale-teal/75">
-            {plan.fromSystem ? "માહિતી અહીંથી" : "માહિતી જાય છે"}
-          </span>
-          <span className={cn("grid size-7 place-items-center rounded-full", sent ? "bg-bright-teal text-white" : "bg-white/10 text-pale-teal")}>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3.5 py-2.5 ring-1 ring-white/15 min-[360px]:gap-2 min-[360px]:px-4">
+          <HoldSize inline sizers={chipLeads.map((lead) => <ChipLead key={lead}>{lead}</ChipLead>)}>
+            <ChipLead>{plan.fromSystem ? chipLeads[0] : chipLeads[1]}</ChipLead>
+          </HoldSize>
+          <span className={cn("grid size-7 shrink-0 place-items-center rounded-full", sent ? "bg-bright-teal text-white" : "bg-white/10 text-pale-teal")}>
             <ActiveIcon className="size-4" />
           </span>
-          <span lang="gu" className="text-base font-bold text-white">
-            {flowNodes[activeNode].titleGu}
+          <HoldSize
+            inline
+            className="justify-items-center"
+            sizers={nodeOrder.map((id) => <ChipTitle key={id}>{flowNodes[id].titleGu}</ChipTitle>)}
+          >
+            <ChipTitle>{flowNodes[activeNode].titleGu}</ChipTitle>
+          </HoldSize>
+          <span className="grid size-5 shrink-0 place-items-center">
+            {received ? (
+              <CircleCheck className="size-5 animate-pop-in text-emerald-400" />
+            ) : (
+              sent && <span className="size-2.5 animate-ping rounded-full bg-warm-gold" />
+            )}
           </span>
-          {received ? (
-            <CircleCheck className="size-5 animate-pop-in text-emerald-400" />
-          ) : (
-            sent && <span className="size-2.5 animate-ping rounded-full bg-warm-gold" />
-          )}
         </span>
       </div>
     </>
+  );
+}
+
+const chipLeads = ["માહિતી અહીંથી", "માહિતી જાય છે"];
+
+function ChipLead({ children }: { children: ReactNode }) {
+  return (
+    <span lang="gu" className="text-[0.8rem] whitespace-nowrap text-pale-teal/75 min-[360px]:text-sm">
+      {children}
+    </span>
+  );
+}
+
+function ChipTitle({ children }: { children: ReactNode }) {
+  return (
+    <span lang="gu" className="text-[0.95rem] font-bold whitespace-nowrap text-white min-[360px]:text-base">
+      {children}
+    </span>
   );
 }
 
