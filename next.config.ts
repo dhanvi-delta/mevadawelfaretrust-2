@@ -30,6 +30,13 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  /**
+   * The practice copy of the payment page (sample data, no real payment) is a static page in
+   * public/pay-online-practice/, made by scripts/practice-page.mjs. This serves it at a clean address.
+   */
+  async rewrites() {
+    return [{ source: "/pay-online-practice", destination: "/pay-online-practice/index.html" }];
+  },
   async redirects() {
     return legacyRedirects.map(([source, destination]) => ({
       source,

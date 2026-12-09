@@ -864,3 +864,41 @@ html.pf-size-xl { font-size: 20px; }
   }
   .pf-topback:hover { border-color: var(--mwt-teal); background: var(--mwt-pale-teal); }
 }
+
+/* ------------------------------------------------------------------
+   Practice mode (<body class="... pf-practice">): the website's practice copy.
+   data-practice="show" parts appear only there; data-practice="hide" parts never do.
+------------------------------------------------------------------- */
+.pf:not(.pf-practice) [data-practice="show"],
+.pf.pf-practice [data-practice="hide"] { display: none !important; }
+
+.pf-practice-bar { padding: 0.85rem 0; background: var(--mwt-saffron); color: #fff; }
+.pf-practice-bar .mwt-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+.pf-practice-bar__text { display: flex; gap: 0.7rem; margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.pf-practice-bar__text svg { width: 1.5rem; height: 1.5rem; margin-top: 0.2rem; color: #ffe2b0; }
+.pf-practice-bar__text > span { display: flex; flex-direction: column; }
+.pf-practice-bar__text small { color: rgba(255, 255, 255, 0.88); font-size: 0.85rem; font-weight: 500; }
+.pf .pf-practice-bar__btn { flex-shrink: 0; background: #fff; color: var(--mwt-navy); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
+.pf .pf-practice-bar__btn:hover { background: var(--mwt-pale-cream); color: var(--mwt-navy); }
+@media (max-width: 639px) { .pf .pf-practice-bar__btn { width: 100%; } }
+
+.pf-practice-badge { background: var(--mwt-pale-cream); color: var(--mwt-saffron); }
+
+.pf-hero__tag {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 0.2rem 0.85rem;
+  border-radius: 9999px;
+  background: var(--mwt-warm-gold);
+  color: var(--mwt-navy);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.pf-success--practice .pf-success__tick circle { fill: var(--mwt-teal); }
