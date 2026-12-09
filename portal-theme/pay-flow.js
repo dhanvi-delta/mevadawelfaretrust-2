@@ -319,8 +319,9 @@
       else li.removeAttribute("aria-current");
     });
 
-    setText("stepCountGu", "પગલું " + toGuDigits(n) + " / ૫");
-    setText("stepCountEn", "Step " + n + " of 5");
+    var name = STEP_NAMES[n];
+    setText("stepNowGu", "પગલું " + toGuDigits(n) + " / ૫ · " + name.gu);
+    setText("stepNowEn", "Step " + n + " of 5 · " + name.en);
 
     $all("[data-tips-step]", bindAll("tips")[0]).forEach(function (list) {
       setShown(list, list.getAttribute("data-tips-step") === String(n));
@@ -330,8 +331,8 @@
     if (n === 3) loadDue();
     if (n === 4) renderPay();
     if (n === 5) renderReceipt();
+    renderSummary();
 
-    var name = STEP_NAMES[n];
     setText("announce", "પગલું " + toGuDigits(n) + " / ૫: " + name.gu + ". Step " + n + " of 5: " + name.en + ".");
 
     if (moved) {
@@ -607,6 +608,7 @@
     setText("amountTotal", rupees(due.total));
     bindAll("noticeLink").forEach(function (a) { a.href = due.notice.url; });
     countUp(amountEl, due.total, animate && !reducedMotion);
+    renderSummary();
   }
 
   function countUp(el, to, animate) {
@@ -706,6 +708,55 @@
   }
 
   /* ----------------------------------------------------------------
+     "Your payment" card in the side column: every row is always there
+     (with "—" until known), so the card keeps its size from step to step.
+  ----------------------------------------------------------------- */
+  var sumMember = bindAll("sumMember")[0];
+
+  function renderSummary() {
+    var m = state.member;
+    var due = state.due;
+    var r = state.receipt;
+    sumMember.classList.toggle("is-empty", !m);
+    sumMember.innerHTML =
+      '<span class="pf-result__avatar">' + icon("user") + "</span>" +
+      '<span class="pf-sum__who">' +
+        (m
+          ? '<span class="pf-sum__name" lang="gu">' + escapeHtml(m.name) + "</span>" +
+            '<span class="pf-sum__meta"><span lang="gu">સભાસદ નં.</span> <strong>' + memberNoLabel(m.memberNo) + "</strong> · " +
+            '<span lang="gu">' + escapeHtml(m.village) + "</span></span>"
+          : '<span class="pf-sum__name" lang="gu">હજી પસંદ કર્યું નથી</span><span class="pf-sum__meta">Not chosen yet</span>') +
+      "</span>";
+    setText("sumNotice", m && due ? due.notice.period : "—");
+    var method = r ? r.method : state.step >= 4 && due ? selectedMethod() : null;
+    setText("sumMethod", method ? METHOD_LABELS[method] || method : "—");
+    setText("sumTotal", r ? rupees(r.amount) : m && due ? rupees(due.total) : "—");
+    setShown($('[data-status="due"]'), !r);
+    setShown($('[data-status="paid"]'), !!r);
+  }
+
+  $all('input[name="method"]').forEach(function (input) {
+    input.addEventListener("change", renderSummary);
+  });
+
+  /* Share the receipt (WhatsApp, SMS, e-mail…) where the phone or browser offers sharing. */
+  var shareBtn = $('[data-action="share"]');
+  if (shareBtn && navigator.share) shareBtn.hidden = false;
+
+  function shareReceipt() {
+    var r = state.receipt;
+    if (!r || !navigator.share) return;
+    var text =
+      "શ્રી મેવાડા સુથાર સમાજ વેલફેર ટ્રસ્ટ, પાલનપુર — ડિજિટલ રસીદ\n" +
+      "રસીદ નં. " + r.receiptNo + "\n" +
+      "સભાસદ નં. " + memberNoLabel(state.member.memberNo) + " · " + state.member.name + "\n" +
+      "મૃત્યુ સહાય ફાળો, " + state.due.notice.period + ": " + rupees(r.amount) + " ભરાઈ ગયું (Paid)\n" +
+      "Transaction: " + r.txnId;
+    // CRM: once receipts can be opened by number (crm.getReceipt), add  url: "<portal>/pay-online.html?receipt=" + r.receiptNo + "#step-5"
+    navigator.share({ title: "Digital receipt " + r.receiptNo, text: text }).catch(function () { /* the member closed the share sheet */ });
+  }
+
+  /* ----------------------------------------------------------------
      Buttons that move between steps, and the other actions
   ----------------------------------------------------------------- */
   document.addEventListener("click", function (e) {
@@ -721,6 +772,7 @@
     if (action === "details-ok") detailsContinue();
     else if (action === "pay") pay();
     else if (action === "print") window.print();
+    else if (action === "share") shareReceipt();
   });
 
   /* ----------------------------------------------------------------

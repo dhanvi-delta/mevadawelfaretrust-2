@@ -58,15 +58,15 @@ html.pf-size-xl { font-size: 20px; }
 /* ------------------------------------------------------------------
    Title band and step tracker
 ------------------------------------------------------------------- */
-.pf-hero { padding-block: 2rem 2.25rem; }
-.pf-hero h1 { font-size: clamp(1.75rem, 4vw, 2.6rem); }
+.pf-hero { padding-block: 1.5rem 1.75rem; }
+.pf-hero h1 { font-size: clamp(1.6rem, 3.6vw, 2.35rem); }
 .pf-hero__en { position: relative; margin: 0.25rem 0 0; color: var(--mwt-bright-teal); font-size: 1.05rem; font-weight: 600; }
 
 .pf-stepper {
   position: relative;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 1.75rem 0 0;
+  margin: 1.4rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -125,28 +125,37 @@ html.pf-size-xl { font-size: 20px; }
   transform: scale(1.08);
 }
 
+.pf-stepnow { display: none; }
+
 @media (max-width: 639px) {
-  .pf-stepper__en { display: none; }
-  .pf-stepper__gu { font-size: 0.78rem; }
+  .pf-stepper__en,
+  .pf-stepper__gu { display: none; }
   .pf-stepper__dot { width: 2.4rem; height: 2.4rem; font-size: 1rem; }
   .pf-stepper li:not(:last-child)::after { top: 1.2rem; left: calc(50% + 1.4rem); right: calc(-50% + 1.4rem); }
+  .pf-stepnow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0.9rem 0 0;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .pf-stepnow [lang="gu"] { color: #fff; font-size: 1.1rem; font-weight: 700; line-height: 1.5; }
+  .pf-stepnow span + span { color: var(--mwt-bright-teal); font-size: 0.82rem; font-weight: 600; }
 }
 
 /* ------------------------------------------------------------------
    Toolbar: step counter and text size
 ------------------------------------------------------------------- */
-.pf-main { padding-top: 1.75rem; }
+.pf-main { padding-top: 1.25rem; }
 .pf-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.75rem 1.5rem;
   margin-bottom: 1.25rem;
 }
-.pf-toolbar__count { margin: 0; font-weight: 700; color: var(--mwt-deep-teal); }
-.pf-toolbar__count [lang="gu"] { font-size: 1.1rem; }
-.pf-toolbar__count span + span { margin-left: 0.4rem; color: var(--mwt-muted); font-size: 0.85rem; font-weight: 600; }
 
 .pf-size { display: inline-flex; align-items: center; gap: 0.4rem; }
 .pf-size__label { margin-right: 0.25rem; color: var(--mwt-muted); font-size: 0.82rem; font-weight: 600; }
@@ -172,14 +181,15 @@ html.pf-size-xl { font-size: 20px; }
    Step panel
 ------------------------------------------------------------------- */
 .pf-panel {
-  padding: 1.5rem;
+  --pf-pad: 1.5rem;
+  padding: var(--pf-pad);
   border: 1px solid var(--mwt-line);
   border-radius: 26px;
   background: #fff;
   box-shadow: var(--mwt-shadow-lift);
   animation: pf-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-@media (min-width: 640px) { .pf-panel { padding: 2.25rem; } }
+@media (min-width: 640px) { .pf-panel { --pf-pad: 2.25rem; } }
 .pf-panel[hidden] { display: none; }
 
 @keyframes pf-in {
@@ -461,6 +471,18 @@ html.pf-size-xl { font-size: 20px; }
 .pf-method__icon svg { width: 1.5rem; height: 1.5rem; }
 .pf-method__text { display: flex; flex: 1; flex-direction: column; line-height: 1.35; }
 .pf-method__text strong { color: var(--mwt-navy); font-size: 1.15rem; }
+.pf-method__tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.6rem;
+  border-radius: 9999px;
+  background: var(--mwt-pale-cream);
+  color: var(--mwt-saffron);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 700;
+  vertical-align: middle;
+}
 .pf-method__text span { color: var(--mwt-muted); font-size: 0.9rem; }
 .pf-method__tick {
   display: grid;
@@ -489,7 +511,7 @@ html.pf-size-xl { font-size: 20px; }
 @media (min-width: 640px) {
   .pf-actions { flex-direction: row; justify-content: space-between; align-items: center; }
 }
-.pf .pf-next { min-height: 4rem; padding-inline: 1.75rem; font-size: 1.15rem; white-space: normal; text-align: left; }
+.pf .pf-next { min-height: 4rem; padding: 0.6rem 1.75rem; font-size: 1.15rem; white-space: normal; text-align: left; }
 .pf .pf-next svg { width: 1.4rem; height: 1.4rem; }
 .pf .pf-back { min-height: 3.5rem; font-size: 1rem; }
 .pf .pf-pay { box-shadow: 0 10px 28px rgba(213, 163, 79, 0.45); }
@@ -523,19 +545,44 @@ html.pf-size-xl { font-size: 20px; }
 .pf-receipt__rows > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px dashed var(--mwt-line); font-size: 1rem; }
 .pf-receipt__rows dt { color: var(--mwt-muted); }
 .pf-receipt__rows dd { margin: 0; color: var(--mwt-navy); font-weight: 700; text-align: right; overflow-wrap: anywhere; }
-.pf-receipt__total { border-bottom: 0 !important; font-size: 1.2rem !important; }
-.pf-receipt__total dd { color: var(--mwt-deep-teal); font-size: 1.35rem; }
-.pf-receipt__status {
+.pf-receipt__rows > div:last-child { border-bottom: 0; }
+.pf-receipt__amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: 16px;
+  background: var(--mwt-pale-teal);
+}
+.pf-receipt__amount-label { margin: 0; color: var(--mwt-deep-teal); font-weight: 700; }
+.pf-receipt__amount-value {
+  margin: 0;
+  color: var(--mwt-navy);
+  font-size: clamp(2rem, 6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.pf-stamp {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin: 0.5rem 0 0;
-  padding: 0.35rem 0.9rem;
-  border-radius: 9999px;
-  background: #e9f7f0;
-  color: #0f8a5f;
-  font-weight: 700;
+  margin: 0;
+  padding: 0.45rem 0.95rem;
+  border: 2.5px solid var(--mwt-success);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--mwt-success);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  transform: rotate(-4deg);
+  animation: pf-stamp 0.5s 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
+.pf-stamp svg { width: 1.3rem; height: 1.3rem; }
+@keyframes pf-stamp { from { opacity: 0; transform: rotate(-4deg) scale(1.6); } to { opacity: 1; transform: rotate(-4deg); } }
 .pf-receipt__foot { margin: 1rem 0 0; color: var(--mwt-muted); font-size: 0.8rem; }
 
 /* Help column */
@@ -622,7 +669,8 @@ html.pf-size-xl { font-size: 20px; }
 /* Printing the receipt: only the receipt goes on paper */
 @media print {
   html, html.pf-size-lg, html.pf-size-xl { font-size: 14px; }
-  .pf-demo-strip, .pf-aside, .pf-toolbar, .pf-actions, .pf-success, .pf-overlay { display: none !important; }
+  .pf-demo-strip, .pf-aside, .pf-toolbar, .pf-actions, .pf-success, .pf-overlay, .pf-trust { display: none !important; }
+  .pf-stamp { animation: none; }
   .pf-main { padding: 0; }
   .pf-layout { display: block; }
   .pf-panel { border: 0; box-shadow: none; padding: 0; animation: none; }
@@ -648,7 +696,7 @@ html.pf-size-xl { font-size: 20px; }
 
 /* Small phones: more room for the values */
 @media (max-width: 479px) {
-  .pf-panel { padding: 1.25rem; border-radius: 22px; }
+  .pf-panel { --pf-pad: 1.25rem; border-radius: 22px; }
   .pf-panel__icon { width: 3.25rem; height: 3.25rem; border-radius: 16px; }
   .pf-detail__icon { display: none; }
   .pf-detail__value { font-size: 1.05rem; }
@@ -670,3 +718,149 @@ html.pf-size-xl { font-size: 20px; }
 .pf-hold > .is-off { visibility: hidden; }
 .pf .mwt-btn > .pf-hold { display: inline-grid; }
 .pf .mwt-btn > .pf-hold > span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
+
+/* ------------------------------------------------------------------
+   Step 1: what you need
+------------------------------------------------------------------- */
+.pf-need { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px dashed var(--mwt-line); }
+.pf-need__title { margin: 0 0 0.85rem; color: var(--mwt-navy); font-size: 1.05rem; font-weight: 700; }
+.pf-need ul { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .pf-need ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pf-need li { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 16px; background: var(--mwt-mist); line-height: 1.35; }
+.pf-need__icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--mwt-teal);
+  box-shadow: var(--mwt-shadow-soft);
+}
+.pf-need li > span:last-child { display: flex; flex-direction: column; color: var(--mwt-navy); font-size: 0.98rem; font-weight: 700; }
+.pf-need li [lang="gu"] { line-height: 1.5; }
+.pf-need small { color: var(--mwt-muted); font-size: 0.78rem; font-weight: 600; }
+
+/* ------------------------------------------------------------------
+   Safety strip under the step
+------------------------------------------------------------------- */
+.pf-trust { margin-top: 1.25rem; }
+.pf-trust__badges { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .pf-trust__badges { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pf-trust__badges li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--mwt-line);
+  border-radius: 16px;
+  background: #fff;
+  line-height: 1.3;
+}
+.pf-trust__badges svg { width: 1.45rem; height: 1.45rem; color: var(--mwt-success); }
+.pf-trust__badges li > span { display: flex; flex-direction: column; color: var(--mwt-navy); font-size: 0.95rem; font-weight: 700; }
+.pf-trust__badges li [lang="gu"] { line-height: 1.5; }
+.pf-trust__badges small { color: var(--mwt-muted); font-size: 0.76rem; font-weight: 600; }
+.pf-trust__warn {
+  display: flex;
+  gap: 0.8rem;
+  margin: 0.75rem 0 0;
+  padding: 0.95rem 1.1rem;
+  border-left: 4px solid var(--mwt-danger);
+  border-radius: 16px;
+  background: #fdf0ee;
+  color: #6e1a12;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.pf-trust__warn svg { width: 1.5rem; height: 1.5rem; margin-top: 0.2rem; color: var(--mwt-danger); }
+.pf-trust__warn > span { display: flex; flex-direction: column; }
+.pf-trust__warn small { color: #8a3b33; font-size: 0.85rem; font-weight: 500; }
+
+/* ------------------------------------------------------------------
+   Side column: your payment (wide screens only: on phones every step shows the member and amount itself)
+------------------------------------------------------------------- */
+.pf-sum { display: none; }
+@media (min-width: 1024px) { .pf-sum { display: block; } }
+.pf-sum__member {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.4rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: var(--mwt-mist);
+}
+.pf-sum__member .pf-result__avatar { width: 2.75rem; height: 2.75rem; background: #fff; }
+.pf-sum__member .pf-result__avatar svg { width: 1.35rem; height: 1.35rem; }
+.pf-sum__who { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.pf-sum__name { color: var(--mwt-navy); font-family: var(--mwt-font-gu); font-size: 1.05rem; font-weight: 700; overflow-wrap: anywhere; }
+.pf-sum__meta { color: var(--mwt-muted); font-size: 0.85rem; }
+.pf-sum__member.is-empty .pf-result__avatar { color: #9fb3b9; }
+.pf-sum__member.is-empty .pf-sum__name { color: var(--mwt-muted); font-weight: 600; }
+.pf-sum dd { overflow-wrap: anywhere; }
+.pf-sum__status { margin: 0.9rem 0 0; }
+.pf-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.pf-pill svg { width: 1.1rem; height: 1.1rem; }
+.pf-pill--due { background: var(--mwt-pale-cream); color: var(--mwt-saffron); }
+.pf-pill--paid { background: #e9f7f0; color: var(--mwt-success); }
+
+.pf-call__centres { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px dashed var(--mwt-line); }
+
+/* ------------------------------------------------------------------
+   Phones: Back and the main button stay at the bottom of the screen while the step is in view
+------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  .pf-panel:not([data-step="5"]) .pf-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.6rem;
+    margin: 1.5rem calc(-1 * var(--pf-pad)) calc(-1 * var(--pf-pad));
+    padding: 0.75rem var(--pf-pad) calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--mwt-line);
+    border-radius: 0 0 22px 22px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 -10px 24px -12px rgba(7, 54, 74, 0.18);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .pf-panel:not([data-step="5"]) .pf-actions .pf-back { display: none; }
+  .pf-panel:not([data-step="5"]) .pf-next { flex: 1 1 auto; min-width: 0; padding: 0.7rem 1.1rem; border-radius: 18px; justify-content: center; }
+}
+
+/* Back at the top of the step, phones only (wider screens keep it beside the main button) */
+.pf-topback { display: none; }
+@media (max-width: 639px) {
+  .pf-topback {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    margin: 0 0 1rem;
+    padding: 0.35rem 1rem 0.35rem 0.75rem;
+    border: 1.5px solid var(--mwt-line);
+    border-radius: 9999px;
+    background: #fff;
+    color: var(--mwt-deep-teal);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  .pf-topback:hover { border-color: var(--mwt-teal); background: var(--mwt-pale-teal); }
+}

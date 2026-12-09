@@ -39,6 +39,10 @@
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
     <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4"/><path d="M14 14h4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
   </defs>
 </svg>
@@ -96,14 +100,15 @@
       <li data-step-dot="4"><span class="pf-stepper__dot"><span>૪</span><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="pf-stepper__gu" lang="gu">ઓનલાઇન ભરો</span><span class="pf-stepper__en">Pay online</span></li>
       <li data-step-dot="5"><span class="pf-stepper__dot"><span>૫</span><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="pf-stepper__gu" lang="gu">રસીદ મેળવો</span><span class="pf-stepper__en">Get receipt</span></li>
     </ol>
+    <!-- Phones: the dots have no room for names, so the current step is named here (screen readers hear the step from the live line below). -->
+    <p class="pf-stepnow" aria-hidden="true"><span lang="gu" data-bind="stepNowGu">પગલું ૧ / ૫ · સભાસદ શોધો</span><span data-bind="stepNowEn">Step 1 of 5 · Find your record</span></p>
   </div>
 </section>
 
 <main class="mwt-content pf-main">
   <div class="mwt-container">
-    <!-- Step counter and text size -->
+    <!-- Text size -->
     <div class="pf-toolbar mwt-no-print">
-      <p class="pf-toolbar__count"><span lang="gu" data-bind="stepCountGu">પગલું ૧ / ૫</span> <span data-bind="stepCountEn">Step 1 of 5</span></p>
       <div class="pf-size" role="group" aria-label="અક્ષરનું કદ — Text size">
         <span class="pf-size__label"><span lang="gu">અક્ષરનું કદ</span> · Text size</span>
         <button type="button" data-size="md" aria-pressed="true">A</button>
@@ -113,7 +118,7 @@
     </div>
 
     <div class="mwt-layout pf-layout">
-      <div>
+      <div class="pf-col">
         <!-- ===================== Step 1: find your record ===================== -->
         <section class="pf-panel" data-step="1" aria-labelledby="s1-title">
           <header class="pf-panel__head">
@@ -141,10 +146,21 @@
           </form>
 
           <div class="pf-results" data-bind="results" aria-live="polite"></div>
+
+          <div class="pf-need">
+            <p class="pf-need__title"><span lang="gu">તમારે શું જોઈશે?</span> <span class="pf-label__en">What you need</span></p>
+            <ul>
+              <li><span class="pf-need__icon"><svg aria-hidden="true"><use href="#i-id"/></svg></span><span><span lang="gu">સભાસદ નંબર અથવા નામ</span><small>Member number or name</small></span></li>
+              <li><span class="pf-need__icon"><svg aria-hidden="true"><use href="#i-phone-pay"/></svg></span><span><span lang="gu">UPI, કાર્ડ કે નેટ બેંકિંગ</span><small>UPI, card or net banking</small></span></li>
+              <li><span class="pf-need__icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span><span lang="gu">આશરે ૩ મિનિટ</span><small>About 3 minutes</small></span></li>
+            </ul>
+          </div>
         </section>
 
         <!-- ===================== Step 2: check / update details ===================== -->
         <section class="pf-panel" data-step="2" aria-labelledby="s2-title" hidden>
+          <!-- Phones: Back sits here, so the bar at the bottom of the screen holds only the main button. -->
+          <button type="button" class="pf-topback" data-go="1"><svg aria-hidden="true"><use href="#i-left"/></svg><span><span lang="gu">પાછળ</span> · Back</span></button>
           <header class="pf-panel__head">
             <span class="pf-panel__icon"><svg aria-hidden="true"><use href="#i-user-pen"/></svg></span>
             <div>
@@ -207,6 +223,7 @@
 
         <!-- ===================== Step 3: amount due ===================== -->
         <section class="pf-panel" data-step="3" aria-labelledby="s3-title" hidden>
+          <button type="button" class="pf-topback" data-go="2"><svg aria-hidden="true"><use href="#i-left"/></svg><span><span lang="gu">પાછળ</span> · Back</span></button>
           <header class="pf-panel__head">
             <span class="pf-panel__icon"><svg aria-hidden="true"><use href="#i-calc"/></svg></span>
             <div>
@@ -239,6 +256,7 @@
 
         <!-- ===================== Step 4: pay online ===================== -->
         <section class="pf-panel" data-step="4" aria-labelledby="s4-title" hidden>
+          <button type="button" class="pf-topback" data-go="3"><svg aria-hidden="true"><use href="#i-left"/></svg><span><span lang="gu">પાછળ</span> · Back</span></button>
           <header class="pf-panel__head">
             <span class="pf-panel__icon"><svg aria-hidden="true"><use href="#i-phone-pay"/></svg></span>
             <div>
@@ -259,7 +277,7 @@
             <label class="pf-method">
               <input type="radio" name="method" value="upi" checked>
               <span class="pf-method__icon"><svg aria-hidden="true"><use href="#i-qr"/></svg></span>
-              <span class="pf-method__text"><strong>UPI</strong><span lang="gu">Google Pay, PhonePe, Paytm, BHIM</span></span>
+              <span class="pf-method__text"><strong>UPI <em class="pf-method__tag"><span lang="gu">સૌથી સરળ</span> · Easiest</em></strong><span lang="gu">Google Pay, PhonePe, Paytm, BHIM</span></span>
               <span class="pf-method__tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
             </label>
             <label class="pf-method">
@@ -304,6 +322,13 @@
               </div>
               <p class="pf-receipt__title"><span lang="gu">ડિજિટલ રસીદ</span><small>Digital receipt</small></p>
             </header>
+            <div class="pf-receipt__amount">
+              <div>
+                <p class="pf-receipt__amount-label"><span lang="gu">ભરેલ રકમ</span> · Amount paid</p>
+                <p class="pf-receipt__amount-value" data-bind="amountTotal"></p>
+              </div>
+              <p class="pf-stamp"><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span><span lang="gu">ભરાઈ ગયું</span> · PAID</span></p>
+            </div>
             <dl class="pf-receipt__rows">
               <div><dt><span lang="gu">રસીદ નંબર</span> · Receipt No.</dt><dd data-bind="receiptNo"></dd></div>
               <div><dt><span lang="gu">તારીખ</span> · Date</dt><dd data-bind="receiptDate"></dd></div>
@@ -312,21 +337,46 @@
               <div><dt><span lang="gu">ફાળો</span> · For</dt><dd><span lang="gu">મૃત્યુ સહાય ફાળો</span>, <span data-bind="noticePeriod"></span></dd></div>
               <div><dt><span lang="gu">ચુકવણી</span> · Paid by</dt><dd data-bind="methodLabel"></dd></div>
               <div><dt><span lang="gu">ટ્રાન્ઝેક્શન નંબર</span> · Transaction</dt><dd data-bind="txnId"></dd></div>
-              <div class="pf-receipt__total"><dt><span lang="gu">ભરેલ રકમ</span> · Amount paid</dt><dd data-bind="amountTotal"></dd></div>
             </dl>
-            <p class="pf-receipt__status"><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span lang="gu">ભરાઈ ગયું</span> · Paid</p>
             <p class="pf-receipt__foot" lang="gu">આ કમ્પ્યુટરથી બનેલી રસીદ છે, સહીની જરૂર નથી. · Computer-generated receipt; no signature needed.</p>
           </article>
 
           <div class="pf-actions pf-actions--receipt mwt-no-print">
             <button type="button" class="mwt-btn mwt-btn--lg pf-next" data-action="print"><svg aria-hidden="true"><use href="#i-print"/></svg><span><span lang="gu">રસીદ પ્રિન્ટ કરો / PDF સાચવો</span><small>Print or save as PDF</small></span></button>
+            <button type="button" class="mwt-btn mwt-btn--outline pf-back" data-action="share" hidden><svg aria-hidden="true"><use href="#i-share"/></svg><span><span lang="gu">રસીદ મોકલો (WhatsApp)</span><small>Share the receipt</small></span></button>
             <a class="mwt-btn mwt-btn--outline pf-back" href="https://mevadawelfaretrust.com/"><svg aria-hidden="true"><use href="#i-home"/></svg><span><span lang="gu">મુખ્ય વેબસાઇટ</span><small>Main website</small></span></a>
           </div>
         </section>
+
+        <!-- ===== Safety: shown under every step ===== -->
+        <section class="pf-trust mwt-no-print" aria-label="સુરક્ષા — Safety">
+          <ul class="pf-trust__badges">
+            <li><svg aria-hidden="true"><use href="#i-lock"/></svg><span><span lang="gu">સુરક્ષિત કનેક્શન</span><small>Secure (HTTPS) connection</small></span></li>
+            <li><svg aria-hidden="true"><use href="#i-bank"/></svg><span><span lang="gu">ચુકવણી બેંકના પેજ પર</span><small>You pay on the bank's own page</small></span></li>
+            <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span><span lang="gu">નોંધાયેલ ટ્રસ્ટ</span><small>Reg. No. F/1779, B.K.</small></span></li>
+            <!-- CRM: add the payment gateway's own "Secured by" logo here as a fourth item. -->
+          </ul>
+          <p class="pf-trust__warn"><svg aria-hidden="true"><use href="#i-alert"/></svg><span><span lang="gu"><strong>ધ્યાન રાખો:</strong> ટ્રસ્ટ ક્યારેય ફોન પર OTP, UPI PIN કે પાસવર્ડ માંગતું નથી. કોઈ માંગે તો ન આપો.</span><small>Be careful: the Trust never asks for your OTP, UPI PIN or password on the phone. Don't give them to anyone.</small></span></p>
+        </section>
       </div>
 
-      <!-- ===== Help for the current step ===== -->
       <aside class="mwt-stack mwt-no-print pf-aside">
+        <!-- ===== Your payment: fills in as the member goes (wide screens; on phones each step shows it) ===== -->
+        <section class="mwt-card pf-sum" aria-labelledby="sum-title">
+          <h2 class="mwt-card__title" id="sum-title"><span class="mwt-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-receipt"/></svg></span><span><span lang="gu">તમારી ચુકવણી</span> · Your payment</span></h2>
+          <div class="pf-sum__member" data-bind="sumMember"></div>
+          <dl class="mwt-summary">
+            <div><dt><span lang="gu">નોટિસ</span> · Notice</dt><dd data-bind="sumNotice">—</dd></div>
+            <div><dt><span lang="gu">ચુકવણી</span> · Pay by</dt><dd data-bind="sumMethod">—</dd></div>
+            <div class="mwt-summary__total"><dt><span lang="gu">કુલ</span> · Total</dt><dd data-bind="sumTotal">—</dd></div>
+          </dl>
+          <p class="pf-hold pf-sum__status">
+            <span class="pf-pill pf-pill--due" data-status="due"><svg aria-hidden="true"><use href="#i-clock"/></svg><span><span lang="gu">ભરવાનું બાકી</span> · Not paid yet</span></span>
+            <span class="pf-pill pf-pill--paid is-off" data-status="paid" aria-hidden="true"><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span><span lang="gu">ભરાઈ ગયું</span> · Paid</span></span>
+          </p>
+        </section>
+
+        <!-- ===== Help for the current step ===== -->
         <section class="mwt-card pf-help" aria-labelledby="help-title">
           <h2 class="mwt-card__title" id="help-title"><span class="mwt-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-info"/></svg></span><span><span lang="gu">આ પગલામાં</span> · In this step</span></h2>
           <!-- Every step's tips are here at once; only the current step's show, so the box keeps one size. -->
@@ -340,12 +390,7 @@
             <div><dt lang="gu">રમેશભાઇ મેવાડા (અમુઢ)</dt><dd><a href="tel:+919979057416">99790 57416</a></dd></div>
             <div><dt lang="gu">હિતેષ મેવાડા (ટાકરવાડા)</dt><dd><a href="tel:+919727795918">97277 95918</a></dd></div>
           </dl>
-        </section>
-
-        <section class="mwt-card" aria-labelledby="centre-title">
-          <h2 class="mwt-card__title" id="centre-title"><span class="mwt-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-map"/></svg></span><span><span lang="gu">રૂબરૂ ભરવો છે?</span> · Pay in person</span></h2>
-          <p class="pf-muted" lang="gu">૧૨ ગામ-શહેરનાં ૨૫ કલેકશન સેન્ટરમાં પણ ફાળો ભરી શકાય છે.</p>
-          <a class="mwt-btn mwt-btn--outline mwt-btn--block" href="https://mevadawelfaretrust.com/collection-centers"><span lang="gu">કલેકશન સેન્ટર જુઓ</span></a>
+          <p class="pf-link-line pf-call__centres"><svg aria-hidden="true"><use href="#i-map"/></svg><a href="https://mevadawelfaretrust.com/collection-centers"><span lang="gu">રૂબરૂ ભરવો છે? કલેકશન સેન્ટર જુઓ</span> · Pay in person</a></p>
         </section>
       </aside>
     </div>

@@ -120,8 +120,18 @@ Made for older members and first-time users:
 
 - Gujarati first everywhere, with English underneath.
 - Large text and buttons, and **A / A+ / A++** text-size buttons (remembered on that phone or computer).
-- A step tracker at the top, "step 2 of 5", and a "what to do" line on every screen.
-- A help column for each step (tips, office phone numbers, collection centres).
+- A step tracker at the top (on phones: the dots plus "પગલું ૨ / ૫" and the step's name), and a
+  "what to do" line on every screen. Step 1 also lists what the member needs: member number or name,
+  UPI / card / net banking, about 3 minutes.
+- On phones the main button stays at the bottom of the screen while the step is in view, and **પાછળ · Back**
+  sits at the top of the step, so the member never has to hunt for the next button.
+- A side column on wide screens: **તમારી ચુકવણી · Your payment** (member, notice, method, total, "not paid
+  yet" / "paid"), filling in as the member goes, then tips for the step, office phone numbers and collection centres.
+- A safety strip under every step: secure connection, "you pay on the bank's own page", registered Trust,
+  and the warning that the Trust never asks for OTP, UPI PIN or password. **CRM:** add the payment
+  gateway's own "Secured by" logo there as a fourth item (see the comment in the HTML).
+- The receipt shows the amount and a **PAID** stamp at the top. Where the phone can share, a
+  **રસીદ મોકલો (WhatsApp)** button sends the receipt details to WhatsApp, SMS or e-mail.
 - Clear messages in Gujarati and English: empty search, member not found, a wrong mobile number.
 - The browser's Back button goes back one step. After paying, it cannot go back to the payment screen, so
   nobody pays twice by mistake.
