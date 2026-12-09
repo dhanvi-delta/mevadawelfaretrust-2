@@ -401,7 +401,7 @@ export const photoCommitteeGroups: PhotoCommitteeGroup[] = [
         name: "મેવાડા સંદિપકુમાર અમૃતલાલ",
         village: "ગઢ",
         phone: "-",
-        photo: "/images/committee-2025/sandipkumar-a-mevada.jpg",
+        photo: "/images/committee-2025/sandipkumar-a-mevada-v2.jpg",
       },
     ],
   },
