@@ -62,12 +62,9 @@ export function DocumentCard({ doc }: { doc: ResourceDocument }) {
 
       <p className="mt-3 flex-1 text-xs leading-relaxed text-muted">{doc.description}</p>
 
-      {/* Clear action pill button */}
+      {/* Action label, with one arrow button on the right */}
       <div className="mt-6 border-t border-line/80 pt-4 flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-deep-teal group-hover:text-teal transition-colors">
-          <span>{doc.actionLabel}</span>
-          <ActionIcon className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-        </span>
+        <span className="text-xs font-bold text-deep-teal group-hover:text-teal transition-colors">{doc.actionLabel}</span>
         <span className="grid size-7 place-items-center rounded-full bg-mist text-deep-teal transition group-hover:bg-deep-teal group-hover:text-white">
           <ActionIcon className="size-3" aria-hidden="true" />
         </span>

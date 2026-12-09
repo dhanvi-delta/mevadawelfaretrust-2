@@ -35,14 +35,14 @@ export function OfficeBearerCard({ person, priority = false }: { person: OfficeB
       </h3>
 
       {/* Person Role (Gujarati) */}
-      <p lang="gu" className="mt-1 mb-4 text-xs font-semibold text-gold">
+      <p lang="gu" className="mt-1 mb-4 text-[0.95rem] font-semibold text-gold">
         {person.role}
       </p>
 
       {/* Village and tap-to-call button, pinned to the card's foot so rows line up */}
-      <div className="mt-auto flex w-full flex-col items-center gap-2 border-t border-line/80 pt-4 text-xs">
+      <div className="mt-auto flex w-full flex-col items-center gap-2 border-t border-line/80 pt-4 text-[0.95rem]">
         <span lang="gu" className="inline-flex items-center gap-1.5 text-muted">
-          <MapPin className="size-3.5 text-teal" aria-hidden="true" />
+          <MapPin className="size-4 text-teal" aria-hidden="true" />
           <span>{person.village}</span>
         </span>
 
@@ -52,13 +52,13 @@ export function OfficeBearerCard({ person, priority = false }: { person: OfficeB
             lang="gu"
             className="inline-flex items-center gap-1.5 rounded-full bg-deep-teal/10 px-3.5 py-1.5 font-bold text-deep-teal transition-all duration-200 hover:bg-deep-teal hover:text-white"
           >
-            <Phone className="size-3.5" aria-hidden="true" />
+            <Phone className="size-4" aria-hidden="true" />
             <span>{person.phone}</span>
           </a>
         ) : (
           // Empty slot the height of the call button, so cards without a phone keep the same footer.
           <span aria-hidden="true" lang="gu" className="invisible inline-flex items-center gap-1.5 px-3.5 py-1.5 font-bold">
-            <Phone className="size-3.5" />
+            <Phone className="size-4" />
             <span>૦</span>
           </span>
         )}
