@@ -26,9 +26,11 @@ const deltaServices = ["Website", "Member CRM", "Online payment", "Digital recei
 
 export function DigitalFlow() {
   return (
+    // overflow-clip, not overflow-hidden: the glows below reach past the edges, and a hidden-overflow
+    // section can still be scrolled, so jumping to the payment steps slid its top (and heading) out of view.
     <section
       aria-labelledby="digital-flow-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-navy via-[#06314a] to-[#052b3b] py-20 text-white sm:py-24"
+      className="relative overflow-clip bg-gradient-to-b from-navy via-[#06314a] to-[#052b3b] py-20 text-white sm:py-24"
     >
       {/* Digital grid, fading out towards the edges */}
       <div
