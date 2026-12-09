@@ -40,6 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 !.env.example
+!.env.development
 
 # original full-size photos (kept locally, not published or committed)
 /original-images/
+
+# local preview of the payment screens, copied from portal-theme/ by `npm run dev`
+/public/portal-preview/
