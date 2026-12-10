@@ -196,6 +196,20 @@
     ]
   ];
 
+  /* Practice mode: the website's practice copy (<body class="pf-practice">) ends with
+     "practice complete" and a link to the real portal, never with a receipt. */
+  var practice = document.body.classList.contains("pf-practice");
+  if (practice) {
+    STEP_NAMES[5] = { gu: "પ્રેક્ટિસ પૂરી", en: "Practice complete" };
+    TIPS[5] = [
+      ["સાચો ફાળો ભરવા ‘હવે સાચો ફાળો ભરો’ દબાવો.", "To pay for real, press ‘Now pay for real’."],
+      ["ફરી કરવું હોય તો ‘ફરી પ્રેક્ટિસ કરો’ દબાવો.", "To try again, press ‘Practise again’."],
+      ["સાચી ચુકવણી પછી રસીદ પ્રિન્ટ કે PDF તરીકે સાચવી શકાય છે.", "After a real payment the receipt can be printed or saved as a PDF."]
+    ];
+    var s5 = document.querySelector('.pf-panel[data-step="5"]');
+    if (s5) s5.setAttribute("aria-labelledby", "s5p-title");
+  }
+
   var METHOD_LABELS = {
     upi: "UPI",
     card: "ડેબિટ / ક્રેડિટ કાર્ડ · Card",
@@ -343,7 +357,7 @@
       var headerHeight = header && getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0;
       var top = stepper.getBoundingClientRect().top + window.pageYOffset - headerHeight - 16;
       window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? "auto" : "smooth" });
-      var heading = $('.pf-panel[data-step="' + n + '"] h2');
+      var heading = $all('.pf-panel[data-step="' + n + '"] h2').filter(function (h) { return h.offsetParent !== null; })[0];
       if (heading) heading.focus({ preventScroll: true });
     }
   }
@@ -732,7 +746,8 @@
     setText("sumMethod", method ? METHOD_LABELS[method] || method : "—");
     setText("sumTotal", r ? rupees(r.amount) : m && due ? rupees(due.total) : "—");
     setShown($('[data-status="due"]'), !r);
-    setShown($('[data-status="paid"]'), !!r);
+    setShown($('[data-status="paid"]'), !!r && !practice);
+    setShown($('[data-status="practice"]'), !!r && practice);
   }
 
   $all('input[name="method"]').forEach(function (input) {

@@ -47,11 +47,22 @@
   </defs>
 </svg>
 
+<!-- Practice mode: <body class="... pf-practice"> (set only on the website's practice copy, made by
+     scripts/practice-page.mjs) shows the data-practice="show" parts and hides the data-practice="hide" parts.
+     In the real CRM delete the sample strip, every data-practice="show" element and this comment. -->
+
 <!-- Remove this strip in the real CRM: it only marks the sample page. -->
-<p class="pf-demo-strip mwt-no-print">
+<p class="pf-demo-strip mwt-no-print" data-practice="hide">
   <span lang="gu">નમૂના પેજ — ઉદાહરણની માહિતી, સાચી ચુકવણી થતી નથી.</span>
   <span>Sample page with example data; no real payment is made. Try member number 425, 1876 or 7160.</span>
 </p>
+
+<div class="pf-practice-bar mwt-no-print" data-practice="show">
+  <div class="mwt-container">
+    <p class="pf-practice-bar__text"><svg aria-hidden="true"><use href="#i-alert"/></svg><span><span lang="gu"><strong>આ ફક્ત પ્રેક્ટિસ પેજ છે.</strong> અહીં સાચી ચુકવણી થતી નથી અને પૈસા કપાતા નથી.</span><small>Practice page only: no real payment is made and no money is taken.</small></span></p>
+    <a class="mwt-btn pf-practice-bar__btn" href="https://crm.mevadawelfaretrust.com/"><span><span lang="gu">સાચો ફાળો અહીં ભરો</span><small>Pay for real</small></span><svg aria-hidden="true"><use href="#i-right"/></svg></a>
+  </div>
+</div>
 
 <!-- ===== Header (same as header.html, with paths relative to this folder) ===== -->
 <div class="mwt-topbar mwt-no-print">
@@ -74,7 +85,8 @@
       </span>
     </a>
     <div class="mwt-header__actions">
-      <span class="mwt-secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-lock"/></svg>Secure portal</span>
+      <span class="mwt-secure" data-practice="hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-lock"/></svg>Secure portal</span>
+      <span class="mwt-secure pf-practice-badge" data-practice="show"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-info"/></svg><span><span lang="gu">પ્રેક્ટિસ</span> · Practice</span></span>
       <a class="mwt-back" href="https://mevadawelfaretrust.com/" aria-label="Main website">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-left"/></svg>
         <span class="mwt-back__long">Main website</span><span class="mwt-back__short">Website</span>
@@ -90,6 +102,7 @@
       <li><a href="https://mevadawelfaretrust.com/">Main website</a></li>
       <li aria-current="page"><span lang="gu">ઓનલાઇન ફાળો</span> · Pay online</li>
     </ol>
+    <p class="pf-hero__tag" data-practice="show"><span lang="gu">પ્રેક્ટિસ</span> · Practice — no real payment</p>
     <h1 lang="gu">મૃત્યુ સહાય ફાળો ઓનલાઇન ભરો</h1>
     <p class="pf-hero__en">Pay your death-aid contribution online — 5 easy steps</p>
 
@@ -131,6 +144,7 @@
           </header>
 
           <p class="pf-do"><svg aria-hidden="true"><use href="#i-hand"/></svg><span><span lang="gu">તમારો <strong>સભાસદ નંબર</strong> અથવા <strong>નામ</strong> લખો અને ‘શોધો’ દબાવો.</span><span class="pf-do__en">Type your member number or name, then press ‘Search’.</span></span></p>
+          <p class="pf-do pf-do--gold" data-practice="show"><svg aria-hidden="true"><use href="#i-info"/></svg><span><span lang="gu">પ્રેક્ટિસ માટે સભાસદ નંબર <strong>425</strong>, <strong>1876</strong> કે <strong>7160</strong> લખો. અહીં સાચાં નામ દેખાતાં નથી.</span><span class="pf-do__en">For practice, type member number 425, 1876 or 7160. Real names are not shown here.</span></span></p>
 
           <form class="pf-search" data-form="search" novalidate>
             <label for="q" class="pf-label"><span lang="gu">સભાસદ નંબર અથવા નામ</span> <span class="pf-label__en">Member number or name</span></label>
@@ -294,17 +308,34 @@
             </label>
           </fieldset>
 
-          <p class="pf-do pf-do--gold"><svg aria-hidden="true"><use href="#i-lock"/></svg><span><span lang="gu">‘ભરો’ દબાવતાં બેંકનું સુરક્ષિત પેજ ખુલશે. ચુકવણી પૂરી થાય ત્યાં સુધી પેજ બંધ ન કરો.</span><span class="pf-do__en">The bank's secure page opens next. Don't close the page until the payment is finished.</span></span></p>
+          <p class="pf-do pf-do--gold" data-practice="show"><svg aria-hidden="true"><use href="#i-info"/></svg><span><span lang="gu">પ્રેક્ટિસ: ‘ભરો’ દબાવતાં કોઈ ચુકવણી થતી નથી, ફક્ત છેલ્લું પગલું દેખાશે. સાચી ચુકવણીમાં અહીં બેંકનું સુરક્ષિત પેજ ખુલે છે.</span><span class="pf-do__en">Practice: pressing ‘Pay’ takes no money, it only shows the last step. In a real payment the bank's secure page opens here.</span></span></p>
+          <p class="pf-do pf-do--gold" data-practice="hide"><svg aria-hidden="true"><use href="#i-lock"/></svg><span><span lang="gu">‘ભરો’ દબાવતાં બેંકનું સુરક્ષિત પેજ ખુલશે. ચુકવણી પૂરી થાય ત્યાં સુધી પેજ બંધ ન કરો.</span><span class="pf-do__en">The bank's secure page opens next. Don't close the page until the payment is finished.</span></span></p>
 
           <div class="pf-actions">
             <button type="button" class="mwt-btn mwt-btn--outline pf-back" data-go="3"><svg aria-hidden="true"><use href="#i-left"/></svg><span><span lang="gu">પાછળ</span><small>Back</small></span></button>
-            <button type="button" class="mwt-btn mwt-btn--gold mwt-btn--lg pf-next pf-pay" data-action="pay"><svg aria-hidden="true"><use href="#i-lock"/></svg><span><span lang="gu"><span data-bind="amountTotal"></span> સુરક્ષિત રીતે ભરો</span><small>Pay securely</small></span></button>
+            <button type="button" class="mwt-btn mwt-btn--gold mwt-btn--lg pf-next pf-pay" data-action="pay"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-practice="hide"><span lang="gu"><span data-bind="amountTotal"></span> સુરક્ષિત રીતે ભરો</span><small>Pay securely</small></span><span data-practice="show"><span lang="gu">પ્રેક્ટિસ: <span data-bind="amountTotal"></span> ભરો</span><small>Practice: no money is taken</small></span></button>
           </div>
         </section>
 
         <!-- ===================== Step 5: digital receipt ===================== -->
         <section class="pf-panel" data-step="5" aria-labelledby="s5-title" hidden>
-          <div class="pf-success mwt-no-print">
+          <!-- Practice: no receipt, only the way to the real portal -->
+          <div data-practice="show">
+            <div class="pf-success pf-success--practice">
+              <span class="pf-success__tick"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="M15 27l7 7 15-15" pathLength="1"/></svg></span>
+              <div>
+                <h2 id="s5p-title" tabindex="-1" lang="gu">પ્રેક્ટિસ પૂરી થઈ! શાબાશ.</h2>
+                <p class="pf-panel__en">Practice complete — well done.</p>
+              </div>
+            </div>
+            <p class="pf-do pf-do--gold"><svg aria-hidden="true"><use href="#i-info"/></svg><span><span lang="gu">આ પ્રેક્ટિસ હતી: <strong>કોઈ ચુકવણી થઈ નથી</strong> અને રસીદ બની નથી. સાચી ચુકવણી પછી અહીં તમારી ડિજિટલ રસીદ દેખાય છે, જે પ્રિન્ટ કે PDF તરીકે સાચવી શકાય છે.</span><span class="pf-do__en">This was practice: no payment was made and no receipt was created. After a real payment your digital receipt appears here, ready to print or save as a PDF.</span></span></p>
+            <div class="pf-actions pf-actions--receipt">
+              <a class="mwt-btn mwt-btn--gold mwt-btn--lg pf-next" href="https://crm.mevadawelfaretrust.com/"><svg aria-hidden="true"><use href="#i-lock"/></svg><span><span lang="gu">હવે સાચો ફાળો ભરો</span><small>Now pay for real</small></span></a>
+              <button type="button" class="mwt-btn mwt-btn--outline pf-back" data-go="1"><svg aria-hidden="true"><use href="#i-left"/></svg><span><span lang="gu">ફરી પ્રેક્ટિસ કરો</span><small>Practise again</small></span></button>
+            </div>
+          </div>
+
+          <div class="pf-success mwt-no-print" data-practice="hide">
             <span class="pf-success__tick"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="M15 27l7 7 15-15" pathLength="1"/></svg></span>
             <div>
               <h2 id="s5-title" tabindex="-1" lang="gu">ચુકવણી સફળ થઈ! આભાર.</h2>
@@ -313,7 +344,7 @@
             </div>
           </div>
 
-          <article class="pf-receipt" aria-label="ડિજિટલ રસીદ — Digital receipt">
+          <article class="pf-receipt" aria-label="ડિજિટલ રસીદ — Digital receipt" data-practice="hide">
             <header class="pf-receipt__head">
               <img src="assets/logo.png" alt="" width="52" height="52">
               <div>
@@ -341,7 +372,7 @@
             <p class="pf-receipt__foot" lang="gu">આ કમ્પ્યુટરથી બનેલી રસીદ છે, સહીની જરૂર નથી. · Computer-generated receipt; no signature needed.</p>
           </article>
 
-          <div class="pf-actions pf-actions--receipt mwt-no-print">
+          <div class="pf-actions pf-actions--receipt mwt-no-print" data-practice="hide">
             <button type="button" class="mwt-btn mwt-btn--lg pf-next" data-action="print"><svg aria-hidden="true"><use href="#i-print"/></svg><span><span lang="gu">રસીદ પ્રિન્ટ કરો / PDF સાચવો</span><small>Print or save as PDF</small></span></button>
             <button type="button" class="mwt-btn mwt-btn--outline pf-back" data-action="share" hidden><svg aria-hidden="true"><use href="#i-share"/></svg><span><span lang="gu">રસીદ મોકલો (WhatsApp)</span><small>Share the receipt</small></span></button>
             <a class="mwt-btn mwt-btn--outline pf-back" href="https://mevadawelfaretrust.com/"><svg aria-hidden="true"><use href="#i-home"/></svg><span><span lang="gu">મુખ્ય વેબસાઇટ</span><small>Main website</small></span></a>
@@ -373,6 +404,7 @@
           <p class="pf-hold pf-sum__status">
             <span class="pf-pill pf-pill--due" data-status="due"><svg aria-hidden="true"><use href="#i-clock"/></svg><span><span lang="gu">ભરવાનું બાકી</span> · Not paid yet</span></span>
             <span class="pf-pill pf-pill--paid is-off" data-status="paid" aria-hidden="true"><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span><span lang="gu">ભરાઈ ગયું</span> · Paid</span></span>
+            <span class="pf-pill pf-pill--due is-off" data-status="practice" aria-hidden="true"><svg aria-hidden="true"><use href="#i-info"/></svg><span><span lang="gu">પ્રેક્ટિસ</span> · Practice only</span></span>
           </p>
         </section>
 
@@ -401,8 +433,8 @@
 <div class="pf-overlay" data-bind="overlay" role="alertdialog" aria-modal="true" aria-labelledby="ov-title" hidden>
   <div class="pf-overlay__box">
     <span class="pf-spinner" aria-hidden="true"><svg><use href="#i-lock"/></svg></span>
-    <p id="ov-title" class="pf-overlay__title" lang="gu">ચુકવણી થઈ રહી છે…</p>
-    <p class="pf-overlay__en">Processing your payment</p>
+    <p id="ov-title" class="pf-overlay__title" lang="gu"><span data-practice="hide">ચુકવણી થઈ રહી છે…</span><span data-practice="show">પ્રેક્ટિસ: છેલ્લું પગલું ખુલે છે…</span></p>
+    <p class="pf-overlay__en"><span data-practice="hide">Processing your payment</span><span data-practice="show">Practice: no money is taken</span></p>
     <span class="pf-overlay__bar" aria-hidden="true"><span></span></span>
     <p class="pf-overlay__warn"><span lang="gu">પેજ બંધ ન કરો</span> · Don't close this page</p>
   </div>

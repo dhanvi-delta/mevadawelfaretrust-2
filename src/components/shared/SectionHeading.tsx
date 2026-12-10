@@ -25,7 +25,14 @@ export function SectionHeading({
   flourish = false,
 }: SectionHeadingProps) {
   return (
-    <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
+    <div
+      className={cn(
+        // Gold-line titles get a wider box so the title stays on one line and the lines sit close to it.
+        flourish ? "max-w-3xl" : "max-w-2xl",
+        align === "center" && "mx-auto text-center",
+        className,
+      )}
+    >
       {eyebrow && (
         <p className={cn("eyebrow mb-3", align === "center" && "justify-center")}>
           {eyebrow}
@@ -36,7 +43,7 @@ export function SectionHeading({
         <div className="flex justify-center">
           <H
             id={id}
-            className="flourish-heading text-[1.85rem] font-extrabold tracking-tight text-navy sm:text-[2.35rem]"
+            className="flourish-heading text-[1.85rem] font-extrabold tracking-tight text-balance text-navy sm:text-[2.35rem]"
           >
             {title}
           </H>

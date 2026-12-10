@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Copies of portal-theme/ made by scripts/ (lint the source, not the copies):
+    "public/pay-online-practice/**",
+    "public/portal-preview/**",
   ]),
 ]);
 

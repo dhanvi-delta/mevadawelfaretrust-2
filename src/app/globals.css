@@ -333,6 +333,13 @@
     border-radius: 2px;
     flex-shrink: 0;
   }
+  /* Phones and small tablets: the title wraps there, which would leave the lines far from the words. */
+  @media (max-width: 47.99rem) {
+    .flourish-heading::before,
+    .flourish-heading::after {
+      display: none;
+    }
+  }
 
   /* Arch shape utility */
   .arch-top {

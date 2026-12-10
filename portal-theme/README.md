@@ -138,6 +138,22 @@ Made for older members and first-time users:
 - Works with keyboard and screen readers; plays no motion when the phone asks for reduced motion.
 - Printing shows only the receipt.
 
+### Practice page on the website
+
+The website serves a **practice copy** at `https://mevadawelfaretrust.com/pay-online-practice`, so members
+can try the five steps before paying for real. `scripts/practice-page.mjs` makes it from this folder into
+`public/pay-online-practice/` (committed; `npm run dev` remakes it, so commit the copy after changing these files).
+The copy adds `pf-practice` to `<body>`, which:
+
+- shows the parts marked `data-practice="show"`: a "practice only, no real payment" banner with a
+  **Pay for real** button, practice labels on the title, step 1, the Pay button and the processing box;
+- hides the parts marked `data-practice="hide"`: the sample strip, "payment successful" and the receipt.
+  Step 5 says "practice complete" and offers **હવે સાચો ફાળો ભરો · Now pay for real** (the real portal)
+  and **ફરી પ્રેક્ટિસ કરો · Practise again**.
+
+It is marked `noindex`, so search engines do not list it. In the real CRM, delete every
+`data-practice="show"` element and the `pf-practice` rules; they are only for the website's copy.
+
 **Try it:** open `pay-online.html` in a browser (double-click it). It runs on sample data and no money
 moves: try member number 425, 1876 or 7160, or the name સભાસદ.
 
