@@ -781,6 +781,15 @@ html.pf-size-xl { font-size: 20px; }
 .pf-trust__warn > span { display: flex; flex-direction: column; }
 .pf-trust__warn small { color: #8a3b33; font-size: 0.85rem; font-weight: 500; }
 
+.pf-safety { margin-top: 0.75rem; padding: 1.1rem 1.2rem; border: 1px solid var(--mwt-line); border-radius: 16px; background: #fff; }
+.pf-safety__title { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.8rem; color: var(--mwt-navy); font-size: 1.05rem; }
+.pf-safety svg { flex: none; width: 1.3rem; height: 1.3rem; color: var(--mwt-success); }
+.pf-safety ul { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+.pf-safety li { display: flex; gap: 0.7rem; line-height: 1.5; }
+.pf-safety li svg { margin-top: 0.15rem; }
+.pf-safety li > span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; color: var(--mwt-navy); font-weight: 600; }
+.pf-safety li small { color: var(--mwt-muted); font-size: 0.82rem; font-weight: 500; }
+
 /* ------------------------------------------------------------------
    Side column: your payment (wide screens only: on phones every step shows the member and amount itself)
 ------------------------------------------------------------------- */
