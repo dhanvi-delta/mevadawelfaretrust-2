@@ -267,6 +267,8 @@ html.pf-size-xl { font-size: 20px; }
 @media (min-width: 640px) { .pf-search__row { flex-direction: row; } }
 .pf-btn-search { min-height: 4rem; padding-inline: 1.75rem; font-size: 1.2rem; }
 
+.pf-or { margin: 1.25rem 0; color: var(--mwt-muted); font-weight: 700; text-align: center; }
+.pf-filter { margin-top: 1.5rem; }
 .pf-results { margin-top: 1.5rem; }
 .pf-results:empty { display: none; }
 .pf-results__title { margin: 0 0 0.75rem; color: var(--mwt-navy); font-size: 1.05rem; font-weight: 700; }
