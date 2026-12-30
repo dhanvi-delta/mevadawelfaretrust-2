@@ -10,7 +10,7 @@ const target = new URL("../public/portal-preview/", import.meta.url);
 rmSync(target, { recursive: true, force: true });
 mkdirSync(target, { recursive: true });
 
-for (const file of ["pay-online.html", "pay-flow.css", "pay-flow.js", "mwt-portal.css"]) {
+for (const file of ["pay-online.html", "profile-update.html", "pay-flow.css", "pay-flow.js", "mwt-portal.css"]) {
   const text = readFileSync(new URL(file, source), "utf8");
   // Links to the main website stay on the local site, so the round trip can be tried.
   writeFileSync(new URL(file, target), text.replaceAll("https://mevadawelfaretrust.com/", "/"));
@@ -18,3 +18,4 @@ for (const file of ["pay-online.html", "pay-flow.css", "pay-flow.js", "mwt-porta
 cpSync(new URL("assets/", source), new URL("assets/", target), { recursive: true });
 
 console.log("Payment screens preview: /portal-preview/pay-online.html");
+console.log("Member update preview: /portal-preview/profile-update.html");

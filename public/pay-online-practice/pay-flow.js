@@ -76,32 +76,6 @@
     },
 
     /**
-     * Step 1. The villages for the "Search by village" list.
-     * Resolves to a list of { village, villageEn }.
-     * CRM: return fetch("/api/villages").then(r => r.json());
-     */
-    listVillages: function () {
-      return Promise.resolve(SAMPLE_VILLAGES.map(function (v) { return { village: v[0], villageEn: v[1] }; }));
-    },
-
-    /**
-     * Step 1. The members of one village. The page is open without a login, so
-     * return ONLY { memberNo, name, village }: never addresses or mobile numbers.
-     * CRM: return fetch("/api/members?village=" + encodeURIComponent(village)).then(r => r.json());
-     */
-    searchByVillage: function (village) {
-      return wait(450).then(function () {
-        var index = SAMPLE_VILLAGES.map(function (v) { return v[0]; }).indexOf(village);
-        var list = SAMPLE_MEMBERS.filter(function (m) { return m.village === village; })
-          .map(function (m) { return { memberNo: m.memberNo, name: m.name, village: m.village }; });
-        for (var i = 1; index !== -1 && i <= 6; i++) {
-          list.push({ memberNo: 100 * i + index, name: "નમૂના સભાસદ", village: village });
-        }
-        return list.sort(function (a, b) { return a.memberNo - b.memberNo; });
-      });
-    },
-
-    /**
      * Step 2. Save corrected contact details. Resolves to the updated member.
      * CRM: POST { address, mobile, email } to /api/members/{memberNo}/contact
      */
@@ -245,9 +219,6 @@
   var MESSAGES = {
     searchEmpty: ["સભાસદ નંબર અથવા નામ લખો.", "Please type a member number or name."],
     searchNone: ["આ નંબર કે નામથી કોઈ સભાસદ મળ્યું નહીં. નંબર ફરી તપાસો અથવા 02742 255733 પર ફોન કરો.", "No member found. Check the number, or call 02742 255733."],
-    villageEmpty: ["ગામ પસંદ કરો.", "Please choose a village."],
-    villageNone: ["આ ગામમાં કોઈ સભાસદ મળ્યું નહીં.", "No member found in this village."],
-    filterNone: ["આ યાદીમાં કોઈ મળ્યું નહીં.", "No one in this list matches."],
     searchFailed: ["હમણાં શોધી શકાયું નહીં. થોડી વાર પછી ફરી પ્રયત્ન કરો.", "Search didn't work just now. Please try again."],
     address: ["સરનામું લખો.", "Please type your address."],
     mobile: ["મોબાઇલ નંબર ૧૦ આંકડાનો હોવો જોઈએ.", "The mobile number needs 10 digits."],
@@ -399,29 +370,8 @@
   var searchError = $("#q-error");
   var results = bindAll("results")[0];
 
-  function showResults(list) {
-    results.innerHTML =
-      '<p class="pf-results__title"><span lang="gu">' + toGuDigits(list.length) + " સભાસદ મળ્યાં — તમારું નામ દબાવો</span> <small>" +
-      list.length + (list.length === 1 ? " member" : " members") + " found — tap your name</small></p>" +
-      list.map(function (m, i) {
-        return (
-          '<button type="button" class="pf-result" data-index="' + i + '" style="animation-delay:' + Math.min(i, 8) * 70 + 'ms">' +
-            '<span class="pf-result__avatar">' + icon("user") + "</span>" +
-            '<span class="pf-result__body">' +
-              '<span class="pf-result__name" lang="gu">' + escapeHtml(m.name) + "</span>" +
-              '<span class="pf-result__meta"><span lang="gu">સભાસદ નં.</span> <strong>' + memberNoLabel(m.memberNo) + "</strong> · " +
-                '<span lang="gu">' + escapeHtml(m.village) + "</span></span>" +
-            "</span>" +
-            '<span class="pf-result__cta"><span><span lang="gu">આ હું છું</span><small>This is me</small></span>' + icon("right") + "</span>" +
-          "</button>"
-        );
-      }).join("");
-    results._list = list;
-  }
-
   function onSearch(e) {
     e.preventDefault();
-    clearVillage();
     var query = toAsciiDigits(searchInput.value).trim().replace(/\s+/g, " ");
     hideNote(searchError);
     searchInput.removeAttribute("aria-invalid");
@@ -444,7 +394,23 @@
         showNote(searchError, message("searchNone"));
         return;
       }
-      showResults(list);
+      results.innerHTML =
+        '<p class="pf-results__title"><span lang="gu">' + toGuDigits(list.length) + " સભાસદ મળ્યાં — તમારું નામ દબાવો</span> <small>" +
+        list.length + (list.length === 1 ? " member" : " members") + " found — tap your name</small></p>" +
+        list.map(function (m, i) {
+          return (
+            '<button type="button" class="pf-result" data-index="' + i + '" style="animation-delay:' + i * 70 + 'ms">' +
+              '<span class="pf-result__avatar">' + icon("user") + "</span>" +
+              '<span class="pf-result__body">' +
+                '<span class="pf-result__name" lang="gu">' + escapeHtml(m.name) + "</span>" +
+                '<span class="pf-result__meta"><span lang="gu">સભાસદ નં.</span> <strong>' + memberNoLabel(m.memberNo) + "</strong> · " +
+                  '<span lang="gu">' + escapeHtml(m.village) + "</span></span>" +
+              "</span>" +
+              '<span class="pf-result__cta"><span><span lang="gu">આ હું છું</span><small>This is me</small></span>' + icon("right") + "</span>" +
+            "</button>"
+          );
+        }).join("");
+      results._list = list;
       $(".pf-result", results).focus();
     }, function () {
       results.innerHTML = "";
@@ -465,102 +431,16 @@
     });
   }
 
-  /* Search by village: choose a village, then pick yourself from its list. */
-  var villageBox = $('[data-form="village"]');
-  var villageSelect = $("#village");
-  var villageError = $("#village-error");
-  var villageFilter = bindAll("villageFilter")[0];
-  var villageQuery = $("#village-q");
-  var villageList = [];
-
-  function clearVillage() {
-    villageList = [];
-    villageFilter.hidden = true;
-    villageQuery.value = "";
-    hideNote(villageError);
-  }
-
-  crm.listVillages().then(function (villages) {
-    villages.forEach(function (v) {
-      villageSelect.add(new Option(v.village + (v.villageEn ? " · " + v.villageEn : ""), v.village));
-    });
-  }, function () {
-    showNote(villageError, message("searchFailed"));
-  });
-
-  $("button", villageBox).addEventListener("click", function () {
-    var village = villageSelect.value;
-    var button = this;
-    clearVillage();
-    hideNote(searchError);
-    searchInput.removeAttribute("aria-invalid");
-    results.innerHTML = "";
-    results._list = null;
-
-    if (!village) {
-      showNote(villageError, message("villageEmpty"));
-      villageSelect.focus();
-      return;
-    }
-
-    button.disabled = true;
-    results.innerHTML = '<p class="pf-results__title"><span lang="gu">શોધી રહ્યા છીએ…</span> <small>Searching…</small></p>';
-
-    crm.searchByVillage(village).then(function (list) {
-      if (!list.length) {
-        results.innerHTML = "";
-        showNote(villageError, message("villageNone"));
-        return;
-      }
-      villageList = list;
-      villageFilter.hidden = list.length <= 5;
-      showResults(list);
-      $(".pf-result", results).focus();
-    }, function () {
-      results.innerHTML = "";
-      showNote(villageError, message("searchFailed"));
-    }).then(function () {
-      button.disabled = false;
-    });
-  });
-
-  villageQuery.addEventListener("input", function () {
-    var q = toAsciiDigits(villageQuery.value).trim().toLowerCase();
-    var list = villageList.filter(function (m) {
-      return (memberNoLabel(m.memberNo) + " " + m.name).toLowerCase().indexOf(q) !== -1;
-    });
-    hideNote(villageError);
-    showResults(list);
-    if (!list.length) {
-      results.innerHTML = "";
-      showNote(villageError, message("filterNone"));
-    }
-  });
-
-  function chooseMember(member) {
+  results.addEventListener("click", function (e) {
+    var btn = e.target.closest(".pf-result");
+    if (!btn || !results._list) return;
+    var member = results._list[parseInt(btn.getAttribute("data-index"), 10)];
     if (!state.member || state.member.memberNo !== member.memberNo) {
       state.due = null;
       $all(".pf-detail.is-changed").forEach(function (row) { row.classList.remove("is-changed"); });
     }
     state.member = member;
     go(2);
-  }
-
-  results.addEventListener("click", function (e) {
-    var btn = e.target.closest(".pf-result");
-    if (!btn || !results._list) return;
-    var picked = results._list[parseInt(btn.getAttribute("data-index"), 10)];
-    // A village list holds no contact details: load the chosen member first.
-    if (picked.address !== undefined) return chooseMember(picked);
-    btn.disabled = true;
-    crm.searchMembers(String(picked.memberNo)).then(function (list) {
-      btn.disabled = false;
-      if (list.length) chooseMember(list[0]);
-      else showNote(villageError, message("searchFailed"));
-    }, function () {
-      btn.disabled = false;
-      showNote(villageError, message("searchFailed"));
-    });
   });
 
   /* ----------------------------------------------------------------

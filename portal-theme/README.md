@@ -167,8 +167,6 @@ method). The rest of the file, the HTML and the CSS do not need to change.
 | Function | Called when | Must return (a Promise of) |
 | --- | --- | --- |
 | `searchMembers(query)` | Step 1, on Search | A list of `{ memberNo, name, village, address, mobile, email }`. `query` arrives with Gujarati digits already changed to 0–9 |
-| `listVillages()` | Page load | A list of `{ village, villageEn }` |
-| `searchByVillage(village)` | Step 1, on Search by village | A list of `{ memberNo, name, village }` only: the page is open without a login, so no addresses or mobiles. Picking a name then calls `searchMembers(memberNo)` |
 | `saveDetails(member, details)` | Step 2, when the member edited something | The updated member. `details` is `{ address, mobile, email }`; the mobile is already checked to be 10 digits |
 | `getAmountDue(memberNo)` | Step 3 | `{ amount, lateFee, total, notice: { period, periodGu, deceasedCount, url }, slab: { from, to } }` |
 | `startPayment({ memberNo, amount, method })` | Step 4, on Pay | Usually: create the gateway order and send the browser to the bank's page (see below) |
