@@ -57,4 +57,10 @@ for (const file of ["logo.png", "delta-infosoft-logo.webp"]) {
   cpSync(new URL(`assets/${file}`, source), new URL(`assets/${file}`, target));
 }
 
+// The sample member update page (village search), served at /pay-online-practice/member-update.html.
+const update = readFileSync(new URL("profile-update.html", source), "utf8")
+  .replaceAll('href="mwt-portal.css"', `href="${BASE}mwt-portal.css"`)
+  .replaceAll('src="assets/', `src="${BASE}assets/`);
+writeFileSync(new URL("member-update.html", target), siteLinks(update));
+
 console.log("Practice payment page: /pay-online-practice");
