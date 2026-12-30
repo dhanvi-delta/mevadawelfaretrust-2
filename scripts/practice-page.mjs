@@ -25,7 +25,8 @@ function replace(text, find, replacement, count = 1, file = "pay-online.html") {
 // Links to the main website stay on this site (www, previews), not the bare domain.
 const siteLinks = (text) => text.replaceAll("https://mevadawelfaretrust.com/", "/");
 
-let html = readFileSync(new URL("pay-online.html", source), "utf8");
+// Git on Windows may check files out with CRLF line endings; the matching below expects LF.
+let html = readFileSync(new URL("pay-online.html", source), "utf8").replaceAll("\r\n", "\n");
 html = replace(
   html,
   "<!DOCTYPE html>\n",
